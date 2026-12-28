@@ -15,6 +15,16 @@ export function collide(p, r) { let hit = false; for (const o of near(p.x, p.y))
 export function blocked(x, y, pad = 0) { for (const o of near(x, y)) { if (o.off || o.low) continue; if (o.hw ? Math.abs(x - o.x) < o.hw + pad && Math.abs(y - o.y) < o.hd + pad : Math.hypot(x - o.x, y - o.y) < o.cr + pad) return o; } return null; }
 // Adventure: the zone decides what is town and what is rock
 let ADV = null; export const setAdv = a => { ADV = a; WORLD = a ? 400 : 76; }, clear = () => { grid.clear(); for (const a of [solids, statics, nodes, lamps, emitters, pools]) a.length = 0; }, wall = (x, y) => !!ADV && ADV.wall(x, y);
+// Dreams: a round square on the clouds (home), and the Delirium wasteland without a town, with only the gate in it (away)
+export const DREAM = { r: 9.15, moon: { x: 0, y: 0 }, healer: { x: -3.61, y: 1.63 }, tree: { x: -6.08, y: 2.4 } }; let bare = false;
+const cu = (u, w) => [(u - w) / Math.SQRT2, -(u + w) / Math.SQRT2]; // u right, w up on the screen
+export function dreamTown() { clear(); bare = false; setAdv({ town: true, wall: (x, y) => Math.hypot(x, y) > DREAM.r }); WORLD = DREAM.r + 1; addSolid({ x: 0, y: 0, cr: 3.15, big: 1 }); addSolid({ x: DREAM.tree.x, y: DREAM.tree.y, cr: 1.25 }); st('tree', DREAM.tree.x, DREAM.tree.y, { dr: 1 });
+  for (const a of [15, 62, 118, 208, 252, 298, 342]) { const q = a * Math.PI / 180, x = Math.cos(q) * 8.3, y = -Math.sin(q) * 8.3; st('dlamp', x, y, { cr: .16, thin: 1, dr: 1 }); lamps.push({ x, y, z: 3.05, r: 6.5, c: [1, .68, .3], i: 1.1, fl: a }); }
+  [[-3.4, -6.0], [5.4, -4.2], [5.6, 5.2]].forEach(([u, w], i) => { const [x, y] = cu(u, w); st('bench', x, y, { cr: .62, low: 1, dr: 1, dir: i }); });
+  lamps.push({ x: DREAM.tree.x + .5, y: DREAM.tree.y + .5, z: 3.6, r: 7, c: [1, .78, .48], i: .8, fl: 3 }, { x: 1.9, y: 1.9, z: 4.2, r: 12, c: [1, .88, .68], i: .8, fl: 5 }, { x: 0, y: 0, z: 7, r: 11, c: [.8, .82, 1], i: .4, fl: 8 }); }
+// room for the gate: nothing stands closer than d
+export function openSpot(x, y, d) { for (let i = statics.length - 1; i >= 0; i--) { const s = statics[i]; if (s.town || Math.hypot(s.x - x, s.y - y) > d + (s.cr || s.hw || 0) * .5) continue; if (s.cr || s.hw) rmSolid(s); statics.splice(i, 1); const j = nodes.indexOf(s); if (j >= 0) nodes.splice(j, 1); } for (const L of [lamps, emitters, pools]) for (let i = L.length - 1; i >= 0; i--) if (Math.hypot(L[i].x - x, L[i].y - y) < d) L.splice(i, 1); }
+export function wild(seed) { build(seed); const far = (o, d) => Math.max(Math.abs(o.x), Math.abs(o.y)) > d; for (let i = statics.length - 1; i >= 0; i--) if (statics[i].town || !far(statics[i], TOWN + 1.5)) { if (statics[i].cr || statics[i].hw) rmSolid(statics[i]); statics.splice(i, 1); } for (const L of [lamps, emitters]) for (let i = L.length - 1; i >= 0; i--) if (!far(L[i], TOWN + 1)) L.splice(i, 1); bare = true; setAdv({ town: false, wall: () => false }); WORLD = 76; }
 export const inTown = (x, y, m = 0) => ADV ? ADV.town : Math.abs(x) < TOWN + m && Math.abs(y) < TOWN + m;
 
 export const PLOTS = [[-6, -12.3], [6, -12.3], [12.6, -12.3], [12.4, 6.3], [-12.6, -12.3], [-12.6, -5.6], [12.4, -5.6], [-12.6, 6], [12.4, 12.4]].map(p => ({ x: p[0], y: p[1] }));
@@ -29,7 +39,7 @@ export function addBuilding(b) { const p = PLOTS[b.plot], [hw, hd] = BSIZE[b.typ
 function clearSpot(x, y, r) { for (const s of statics) { const d = s.hw ? Math.hypot(Math.max(0, Math.abs(x - s.x) - s.hw), Math.max(0, Math.abs(y - s.y) - s.hd)) : Math.hypot(x - s.x, y - s.y) - (s.cr || .3); if (d < r) return false; } return true; }
 const onRoad = (x, y, m = 3.2) => (Math.abs(x) < m && Math.abs(y) < 44) || (Math.abs(y) < m && Math.abs(x) < 44);
 export function build(seed) {
-  setAdv(null); srand(seed); grid.clear(); for (const a of [solids, statics, nodes, lamps, emitters]) a.length = 0;
+  bare = false; setAdv(null); srand(seed); grid.clear(); for (const a of [solids, statics, nodes, lamps, emitters]) a.length = 0;
   st('engine', 0, 0, { cr: 2.75, big: 1, town: 1 }); emitters.push({ x: -.2, y: -.25, z: 5.9, k: 'fsmoke', rate: 5, acc: 0 }, { x: 1.35, y: -.75, z: 3.6, k: 'steam', rate: 4, acc: 0 }, { x: -1.7, y: -.8, z: 3.9, k: 'smoke', rate: 2, acc: 0 }); lamps.push({ x: 1.6, y: 2.4, z: 1.2, r: 9, c: [1, .42, .12], i: 3.0, fl: 1 }, { x: 0, y: 0, z: 6, r: 7, c: [1, .5, .2], i: .9, fl: 4 });
   for (let i = -4; i <= 4; i++) { if (i === 0) continue; for (const s of [-1, 1]) { st('wall_x', i * 4, s * TOWN, { hw: 2, hd: .38, low: 1, town: 1 }); st('wall_y', s * TOWN, i * 4, { hw: .38, hd: 2, low: 1, town: 1 }); } }
   for (const [x, y] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) st('tower', x * TOWN, y * TOWN, { cr: .85, town: 1 });
@@ -53,7 +63,7 @@ export function strip() { const gone = s => s.n === 'engine' || s.n === 'tent' |
 const h2 = (x, y) => { let h = (Math.imul(x, 374761393) + Math.imul(y, 668265263) + SEED) | 0; h = Math.imul(h ^ h >>> 13, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967296; }, vn = (x, y) => { const i = Math.floor(x), j = Math.floor(y), f = x - i, g = y - j, u = f * f * (3 - 2 * f), v = g * g * (3 - 2 * g); return lerp(lerp(h2(i, j), h2(i + 1, j), u), lerp(h2(i, j + 1), h2(i + 1, j + 1), u), v); };
 export const pools = [];
 export function splat() { // R cobble, G plates, B slag and pools, A darkness
-  const n = SPLAT, d = new Uint8Array(n * n * 4); 
+  const n = SPLAT, d = new Uint8Array(n * n * 4), TOWN = bare ? -9 : 18; 
   const ss = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const x = ((i + .5) / n - .5) * SPLAT_W, y = ((j + .5) / n - .5) * SPLAT_W, m = Math.max(Math.abs(x), Math.abs(y)), v = vn(x * .22, y * .22), v2 = vn(x * .09 + 7, y * .09 + 3); let c = 1 - ss(TOWN - .6, TOWN + 1.2, m); if (m < TOWN) c = Math.hypot(x, y) < 6.5 || Math.abs(x) < 2.4 || Math.abs(y) < 2.4 ? 1 : .42 + v * .55; const rd = Math.min(Math.abs(x), Math.abs(y)); c = Math.max(c, (1 - ss(1.4, 2.6, rd)) * (1 - ss(26, 48, m)) * (.45 + v * .6)); let g = ss(.66, .74, v2) * (m > TOWN + 3 ? 1 : 0); let b = ss(.35, .22, vn(x * .07 + 40, y * .07)) * .5; if (m < TOWN + 2) b = 0; let k = 0; for (const p of pools) { const q = Math.hypot(x - p.x, y - p.y); if (q < p.r + 3) { b = Math.max(b, 1 - ss(p.r * .55, p.r + 2.4, q)); g *= ss(p.r, p.r + 2, q); } }
     for (const s of near(x, y)) if (s.big) { const q = s.hw ? Math.hypot(Math.max(0, Math.abs(x - s.x) - s.hw), Math.max(0, Math.abs(y - s.y) - s.hd)) : Math.max(0, Math.hypot(x - s.x, y - s.y) - s.cr); k = Math.max(k, .55 * (1 - ss(0, 1.6, q))); } const o = (j * n + i) * 4; d[o] = c * 255; d[o + 1] = g * 255; d[o + 2] = b * 255; d[o + 3] = k * 255; } return d; }

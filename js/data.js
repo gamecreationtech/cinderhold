@@ -223,7 +223,7 @@ Object.assign(EN, {
   dgod: { n: 'The Hollow God', hp: 1280, dmg: 44, spd: 2.5, r: 1.2, range: 3.4, boss: 1, kind: 'gore', ai: 'boss', atk: 1.25, mass: 40, h: 4.2, step: 2.7, as: 'colossus' },
 });
 for (const k in EN) { if (!EN[k].as) EN[k].as = k; else EN[k].dem = 1; } EN.hank.dem = 0;
-export const LVL_MAX = 100, wname = w => w > LVL_MAX ? `Delirium ${w - LVL_MAX}` : `Wave ${w}`;
+export const LVL_MAX = 100, wname = w => w > LVL_MAX ? `Delirium ${w - LVL_MAX}` : `Wave ${w}`, DREAM_AT = 500; // the last Delirium wave. After it the gate to Dreams opens
 // a Delirium Crystal makes one stat of an item 20% better, up to 5 times on the same stat
 export const CRYS = { up: .2, max: 5, re: 3 }; // re: how many times a Mythic Crystal can reroll the same place on an item
 // ---- Artifacts: one of a kind items with a rainbow name. The stats are always the same, only their strength is rolled.
