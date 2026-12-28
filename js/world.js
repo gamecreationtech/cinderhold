@@ -16,7 +16,7 @@ export function blocked(x, y, pad = 0) { for (const o of near(x, y)) { if (o.off
 // Adventure: the zone decides what is town and what is rock
 let ADV = null; export const setAdv = a => { ADV = a; WORLD = a ? 400 : 76; }, clear = () => { grid.clear(); for (const a of [solids, statics, nodes, lamps, emitters, pools]) a.length = 0; }, wall = (x, y) => !!ADV && ADV.wall(x, y);
 // Dreams: a round square on the clouds (home), and the Delirium wasteland without a town, with only the gate in it (away)
-export const DREAM = { r: 9.15, moon: { x: 0, y: 0 }, healer: { x: -3.61, y: 1.63 }, tree: { x: -6.08, y: 2.4 } }; let bare = false;
+export const DREAM = { r: 9.15, moon: { x: 0, y: 0 }, tree: { x: -6.08, y: 2.4 } }; let bare = false;
 const cu = (u, w) => [(u - w) / Math.SQRT2, -(u + w) / Math.SQRT2]; // u right, w up on the screen
 export function dreamTown() { clear(); bare = false; setAdv({ town: true, wall: (x, y) => Math.hypot(x, y) > DREAM.r }); WORLD = DREAM.r + 1; addSolid({ x: 0, y: 0, cr: 3.15, big: 1 }); addSolid({ x: DREAM.tree.x, y: DREAM.tree.y, cr: 1.25 }); st('tree', DREAM.tree.x, DREAM.tree.y, { dr: 1 });
   for (const a of [15, 62, 118, 208, 252, 298, 342]) { const q = a * Math.PI / 180, x = Math.cos(q) * 8.3, y = -Math.sin(q) * 8.3; st('dlamp', x, y, { cr: .16, thin: 1, dr: 1 }); lamps.push({ x, y, z: 3.05, r: 6.5, c: [1, .68, .3], i: 1.1, fl: a }); }

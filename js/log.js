@@ -1,6 +1,9 @@
 // The change log. Newest version first: [title, date, [[heading, [lines]]]]
-export const VER = 'Beta 2.5';
+export const VER = 'Beta 2.5.1';
 export const LOG = [
+  ['Beta 2.5.1', 'December 2026', [
+    ['Dreams', ['You are fully healed every time you come back to Dreams from a wave.', 'The Healer is gone from Dreams.']],
+  ]],
   ['Beta 2.5', 'December 2026', [
     ['A new realm: Dreams', ['When you win Delirium 500, a big gate comes out of the ground. Walk through it and you leave Delirium for good.', 'Dreams is a small town on the clouds. There are no monsters. Nothing can hurt you there.', 'The Moon Engine takes you back to any Delirium wave, from 1 to 500. The loot is the same as the first time, and it keeps your best time for each wave.', 'When the wave ends, or if you die, you wake up in Dreams. A hardcore hero still has only one life.', 'Look up: five kinds of sky whales swim around the town.']],
     ['If you were already past Delirium 500', ['Your gate is open. It stands behind the north gate of the old town.']],
