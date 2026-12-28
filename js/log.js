@@ -1,6 +1,9 @@
 // The change log. Newest version first: [title, date, [[heading, [lines]]]]
-export const VER = 'Beta 2.4.5';
+export const VER = 'Beta 2.4.6';
 export const LOG = [
+  ['Beta 2.4.6', 'December 2026', [
+    ['View Filter', ['It only highlights the stats of the item itself, not the list of what you win or lose if you replace yours.']],
+  ]],
   ['Beta 2.4.5', 'December 2026', [
     ['All classes', ['Your third spell opens at level 10 (it was 15), and your last spell at level 15 (it was 20).', 'The two extra spells of the Boilerheart and the Bellringer open at levels 12 and 13 (they were 17 and 18).']],
   ]],
