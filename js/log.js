@@ -1,6 +1,9 @@
 // The change log. Newest version first: [title, date, [[heading, [lines]]]]
-export const VER = 'Beta 2.4';
+export const VER = 'Beta 2.4.1';
 export const LOG = [
+  ['Beta 2.4.1', 'December 2026', [
+    ['Better on phones', ['Buttons, bars and windows no longer sit under the clock or the camera of the phone.', 'The Back button no longer covers the first hero.']],
+  ]],
   ['Beta 2.4', 'December 2026', [
     ['New Artifact trinket for every class: Dead Beat', ['A heart that still beats. Your summons cannot die and stay with you forever, but you cannot have more than 10.', 'It always has 200-300% Summon damage, move speed, and two new stats: attack speed and move speed for summons.', 'It works for Rewind monsters, ghosts, the shadows of Shadow Army and Madness, and your Doppelganger.', 'When you have 10, a new summon takes the place of the oldest one. Ghosts always make room first.', 'A monster you keep with Rewind counts as killed right away, so you get its loot.', 'If you take Dead Beat off, or change the path of the spell, those summons leave.']],
     ['Lamplighter', ['The shadows of Madness now use your Summon damage.']],
