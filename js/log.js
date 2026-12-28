@@ -1,6 +1,9 @@
 // The change log. Newest version first: [title, date, [[heading, [lines]]]]
-export const VER = 'Beta 2.4.1';
+export const VER = 'Beta 2.4.2';
 export const LOG = [
+  ['Beta 2.4.2', 'December 2026', [
+    ['All classes', ['Your first spell is ready from level 1. It used to open at level 5.', 'You can put your first spell point in it right away.']],
+  ]],
   ['Beta 2.4.1', 'December 2026', [
     ['Better on phones', ['Buttons, bars and windows no longer sit under the clock or the camera of the phone.', 'The Back button no longer covers the first hero.']],
   ]],
