@@ -1,6 +1,9 @@
 // The change log. Newest version first: [title, date, [[heading, [lines]]]]
-export const VER = 'Beta 2.4.3';
+export const VER = 'Beta 2.4.4';
 export const LOG = [
+  ['Beta 2.4.4', 'December 2026', [
+    ['Lamplighter', ['The screen gets darker while you are hidden, and bright again when monsters can see you.']],
+  ]],
   ['Beta 2.4.3', 'December 2026', [
     ['All classes', ['Your second spell opens at level 5. It used to open at level 10.']],
   ]],
