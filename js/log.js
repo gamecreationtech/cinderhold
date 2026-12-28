@@ -1,6 +1,9 @@
 // The change log. Newest version first: [title, date, [[heading, [lines]]]]
-export const VER = 'Beta 2.4.2';
+export const VER = 'Beta 2.4.3';
 export const LOG = [
+  ['Beta 2.4.3', 'December 2026', [
+    ['All classes', ['Your second spell opens at level 5. It used to open at level 10.']],
+  ]],
   ['Beta 2.4.2', 'December 2026', [
     ['All classes', ['Your first spell is ready from level 1. It used to open at level 5.', 'You can put your first spell point in it right away.']],
   ]],
