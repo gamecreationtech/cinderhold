@@ -1,6 +1,9 @@
 // The change log. Newest version first: [title, date, [[heading, [lines]]]]
-export const VER = 'Beta 2.4.4';
+export const VER = 'Beta 2.4.5';
 export const LOG = [
+  ['Beta 2.4.5', 'December 2026', [
+    ['All classes', ['Your third spell opens at level 10 (it was 15), and your last spell at level 15 (it was 20).', 'The two extra spells of the Boilerheart and the Bellringer open at levels 12 and 13 (they were 17 and 18).']],
+  ]],
   ['Beta 2.4.4', 'December 2026', [
     ['Lamplighter', ['The screen gets darker while you are hidden, and bright again when monsters can see you.']],
   ]],

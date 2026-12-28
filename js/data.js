@@ -180,9 +180,9 @@ export const PASSIVES = {
 export const BASIC = { test: null, boiler: null, bell: null, jack: 'legs', lamp: 'thrust' };
 export const PICON = { gun: 'revolver', rate: 'gatling', sregen: 'valve', gcrit: 'goggles', tank: 'weave', melee: 't_blade', mrate: 'gloves', cleave: 's_axe', hp: 'heart', armor: 'cuirass', speed: 'boots', hpregen: 't_moss', wavehp: 's_band', leech: 't_skull', hithp: 'duster', swind: 'helm', mhp: 't_shield', mdmg: 'rifle', mrally: 'hat', mgath: 'gauntlet', mrevive: 's_key', gwood: 'wood', gstone: 'stone', giron: 'iron', magf: 't_dice', thunter: 's_box', bfire: 's_flame', bgain: 'coal', bred: 'greaves', bcd: 's_gauge', rspell: 's_bell', rmark: 't_sand', rslow: 't_anchor', rcd: 's_spring', pspell: 't_shells', pfly: 's_feather', pmag: 'blunder', prel: 'cog', pcd: 's_fuse', lspell: 't_blade', lcrit: 'lucky', loil: 's_oil', lhide: 's_moon', lcd: 's_candle' };
 // the four spell keys and the level that opens each one
-export const KEYS4 = ['Q', 'R', 'F', 'V'], SLOT_LVL = [1, 5, 15, 20];
+export const KEYS4 = ['Q', 'R', 'F', 'V'], SLOT_LVL = [1, 5, 10, 15];
 // the level that opens each spell, by its letter in the class lists
-export const KEY_LVL = { Q: 1, R: 5, F: 15, C: 17, X: 18, V: 20 }, CSPELLS = { boiler: BSPELLS, bell: RSPELLS, jack: JSPELLS, lamp: LSPELLS, test: [] };
+export const KEY_LVL = { Q: 1, R: 5, F: 10, C: 12, X: 13, V: 15 }, CSPELLS = { boiler: BSPELLS, bell: RSPELLS, jack: JSPELLS, lamp: LSPELLS, test: [] };
 export const DUMMY = { n: 'Training Dummy', hp: 1, dmg: 0, spd: 0, r: .5, range: 0, pow: 1, kind: 'mech', ai: 'dummy', mass: 1e6, h: 1.9, step: 1 };
 // speeds in m/s. pow = threat cost used to build a wave
 export const EN = {
