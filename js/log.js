@@ -1,6 +1,9 @@
 // The change log. Newest version first: [title, date, [[heading, [lines]]]]
-export const VER = 'Beta 2.4.6';
+export const VER = 'Beta 2.4.7';
 export const LOG = [
+  ['Beta 2.4.7', 'December 2026', [
+    ['Lamplighter', ['Fixed: you stayed invisible after Flashpoint if your first hit killed the monster. Now the first hit always ends it.', 'Fixed: after a hit showed you to the monsters, you could turn invisible again a second later.']],
+  ]],
   ['Beta 2.4.6', 'December 2026', [
     ['View Filter', ['It only highlights the stats of the item itself, not the list of what you win or lose if you replace yours.']],
   ]],
