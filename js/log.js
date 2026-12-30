@@ -1,6 +1,9 @@
 // The change log. Newest version first: [title, date, [[heading, [lines]]]]
-export const VER = 'Beta 2.6';
+export const VER = 'Beta 2.6.1';
 export const LOG = [
+  ['Beta 2.6.1', 'December 2026', [
+    ['Dead Beat', ['The card is now correct on the Hivekeeper: you can keep 1 Queen forever, and Dead Beat does not limit your wasps.']],
+  ]],
   ['Beta 2.6', 'December 2026', [
     ['New class: Scrapfather', ['A small old man with one giant machine, Big Tom.', 'Your wrench shows Big Tom whom to hit. Wake Up calls him, and makes him jump and slam when he is awake.', 'Switch Fluid fills him with cold or poison, or empties him: Physical, and 20% stronger.', 'Spare Parts changes his weapon: a hammer that stuns, a bardiche that cuts everyone, or a cannon.', 'All Aboard: you climb inside and drive him yourself. All your summon stats still count.', 'Passive: every element effect happens three times as often, and Big Tom grows with every kill.']],
     ['New class: Hivekeeper', ['His body is a beehive. Up to 20 poison wasps fight for him.', 'Swarm sends them all at one place. Wax Shell turns five of them into a shield.', 'Nest is a strong poison curse that jumps to three more monsters when the first one dies.', 'The Queen fights for you and lays a new wasp every second.', 'Passive: a poisoned monster that dies gives you a new wasp.']],

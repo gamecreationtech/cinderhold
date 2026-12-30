@@ -290,7 +290,7 @@ Object.assign(BASES, { a_furn: { slot: 'core', cls: 'boiler', name: 'Heart of th
 Object.assign(ART, { t_stache: { cls: '', only: 1, ic: 'art_stache', p: [100, 100], fx: { hpp: [30, 50] }, af: ['hpp', 'thorns'], more: 3, neg: [], bad: 'A bigger hero is easier to hit', t: () => `Every kill in a wave makes you bigger, with ${HSTA.hp * 100}% more life and ${+(HSTA.red * 100).toFixed(1)}% less damage taken, up to ${HSTA.max} kills. A boss counts as ${HSTA.boss}. Back in town you are your normal size again.` } });
 // Dead Beat: summons stay until you take it off. max = how many you can have, reach = how far from you they look for a fight
 export const BEAT = { max: 10, reach: 13, every: 1.15 };
-Object.assign(ART, { t_beat: { cls: '', ic: 'art_beat', p: [100, 100], fx: { summon: [200, 300], sas: [30, 50], smv: [30, 50], move: [15, 25] }, af: ['summon', 'sas', 'smv', 'move'], more: 3, neg: [], bad: `You cannot have more than ${BEAT.max} summons`, t: () => 'Your summons cannot die and stay with you forever.' } });
+Object.assign(ART, { t_beat: { cls: '', ic: 'art_beat', p: [100, 100], fx: { summon: [200, 300], sas: [30, 50], smv: [30, 50], move: [15, 25] }, af: ['summon', 'sas', 'smv', 'move'], more: 3, neg: [], bad: `You cannot have more than ${BEAT.max} summons`, badH: 'You can keep only 1 Queen (2 with Two Queens). Dead Beat does not limit your wasps', t: () => 'Your summons cannot die and stay with you forever.' } });
 BASES.t_beat = { slot: 't', name: 'Dead Beat', art: 1 };
 // only: never a random drop. Hank drops the first one, Angry Hank the second one
 Object.assign(BASES, { t_fluid: { slot: 't', name: 'Mustache Fluid', only: 1, ic: 'art_fluid' }, t_stache: { slot: 't', name: 'Hank\u2019s Mustache', art: 1, only: 1 } });
