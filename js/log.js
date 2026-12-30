@@ -1,6 +1,9 @@
 // The change log. Newest version first: [title, date, [[heading, [lines]]]]
-export const VER = 'Beta 2.8.2';
+export const VER = 'Beta 2.9';
 export const LOG = [
+  ['Beta 2.9', 'December 2026', [
+    ['The Illusionist is alive', ['New look for the old man: real cloth, warmer colors, old skin, a white beard, bare feet with bandages.', 'His robe, cape, beard, rope and blindfold move with him.', 'New animations: a bent walk with his staff, breathing, shaking his bowl when he stands still, whispering into the bowl, raising his staff to cast, getting hurt and dying.']],
+  ]],
   ['Beta 2.8.2', 'December 2026', [
     ['The Illusionist: new passive', ['Never There: when you take damage, you leave a fake copy of yourself behind and become invisible for 2 seconds. Monsters attack the copy.', 'It can happen every 6 seconds, but not while you are the Nightmare.', 'It replaces the old passive (1 second unseen and a sure critical after Fear).', 'Second Look now makes you invisible for longer. Cracked Mask now makes the copy explode.']],
   ]],

@@ -166,8 +166,8 @@ button.pk,button.quiet.pk{border-color:var(--gold);background:#5a3a14;color:#ffe
 .sl.pas u{font-size:var(--t4);line-height:1;color:#ffe27a;text-shadow:0 0 4px #000,0 0 4px #000,0 1px 2px #000}
 #tpas[data-n]:not([data-n=""])::after{content:attr(data-n);position:absolute;right:2px;bottom:0;font-weight:700;font-size:15px;line-height:1.1;color:#ffe27a;text-shadow:0 0 3px #000,0 0 3px #000,0 1px 2px #000}
 
-.svc i.illus,.who i.illus,.cls i.illus{background-image:url(a/doll_i.webp)}.svc i.illus,.who i.illus{background-position:50% 3%;background-size:210% auto}
-.dolli{background:url(a/doll_i.webp) 50% 24px/auto 470px no-repeat,radial-gradient(#2a1840,#0c0806 72%)!important}
+.svc i.illus,.who i.illus,.cls i.illus{background-image:url(a/doll_ib.webp)}.svc i.illus,.who i.illus{background-position:50% 3%;background-size:210% auto}
+.dolli{background:url(a/doll_ib.webp) 50% 24px/auto 470px no-repeat,radial-gradient(#2a1840,#0c0806 72%)!important}
 .cls{grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
 @media(max-width:1100px){.cls{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .touch .cls{grid-template-columns:repeat(7,minmax(150px,1fr))}
