@@ -66,6 +66,17 @@ boiler: { n: 'Steamlord', c: '#ff6f45', cls: 'Boilerheart', d: 'Heat, fire and i
  ['Scorched Earth', 3, .5, 4, [5], 'Your Fire spells leave burning ground for {1,2,3} seconds.', 'ground'],
  ['Pressure Burst', 3, 1.5, 4, [6], 'At full Heat, your next wrench hit explodes for {100,150,200}% spell damage. Once every 5s.', 'burst'],
  ['Overpressure', 3, 1, 5, [7, 8], 'When your Heat gets full, your spells cost no Heat for {2,3,4} seconds. Once every 20s.', 'gauge']] },
+illus: { n: 'Dreamer', c: '#b88cff', cls: 'The Illusionist', d: 'Fear, tricks and the Nightmare', p: [
+ ['Dark Words', 5, .5, 1, [], '+{4}% damage with everything.', 'skull'],
+ ['Long Fear', 5, 1.5, 1, [], 'Fear lasts {4}% longer.', 'clock'],
+ ['Quick Tongue', 5, 0, 2, [0], '+{5}% attack speed.', 'bladeF'],
+ ['Easy Prey', 5, 1, 2, [0, 1], 'Scared monsters take {4}% more damage.', 'fang'],
+ ['Thick Rags', 5, 2, 2, [1], '+{4}% max life.', 'heart'],
+ ['Big Shadow', 5, .5, 3, [2, 3], 'Your spells are {4}% bigger.', 'swing'],
+ ['Light Feet', 5, 1.5, 3, [3, 4], '+{2}% move speed.', 'boot'],
+ ['Second Look', 3, .5, 4, [5], 'The sure critical hit of Never There does {20}% more damage.', 'star'],
+ ['Everybody Runs', 3, 1.5, 4, [6], 'When a scared monster dies, there is a {20,35,50}% chance that the closest one gets scared.', 'jump'],
+ ['Behind You', 3, 1, 5, [7, 8], 'Once per wave, when your life falls under 30%, Boo casts itself and nothing can hurt you for {1,1.5,2}s.', 'ghostH']] },
 scrap: { n: 'Machinist', c: '#ffa04a', cls: 'Scrapfather', d: 'Big Tom, his fluids and his weapons', p: [
  ['Loaded Springs', 5, .5, 1, [], '+{4}% damage with everything.', 'coil'],
  ['Thick Steel', 5, 1.5, 1, [], 'Big Tom has +{6}% max life.', 'plate'],

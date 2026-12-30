@@ -1,6 +1,10 @@
 // The change log. Newest version first: [title, date, [[heading, [lines]]]]
-export const VER = 'Beta 2.6.2';
+export const VER = 'Beta 2.7';
 export const LOG = [
+  ['Beta 2.7', 'December 2026', [
+    ['New class: The Illusionist', ['A weak old beggar from another world, with very strong Shadow spells.', 'New effect, Fear: monsters walk around, do not see you and do not attack. They take 30% more Shadow damage.', '8 spells, more than any other class. You choose which 4 go on Q, R, F and V.', 'Boo, Paper Man, Panic, Sheep Trick, Wrong Face, Bad Dream and Closing Room.', 'The Real Me: he becomes the Nightmare. Wide claws, half the damage taken, and he eats small monsters whole to heal.', 'Passive: after Fear, monsters still do not see you for 1 second, and your first hit is a sure critical.']],
+    ['For him', ['24 paths, 72 upgrades, 10 passives and 5 Cores.', 'You need a new hero to play him. Your old heroes did not change.']],
+  ]],
   ['Beta 2.6.2', 'December 2026', [
     ['Hivekeeper', ['The passive icon now shows how many wasps you have, on computer and on phone.']],
   ]],

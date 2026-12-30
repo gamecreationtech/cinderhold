@@ -17,6 +17,7 @@ export const BASES = {
   greaves: { slot: 't', name: 'Iron Padlock' }, duster: { slot: 't', name: 'Hound Fang' }, boots: { slot: 't', name: 'Runner\u2019s Compass' }, gauntlet: { slot: 't', name: 'Miner\u2019s Charm' }, hat: { slot: 't', name: 'Captain\u2019s Whistle' },
   t_crown: { slot: 't', name: 'Broken Crown' }, t_sand: { slot: 't', name: 'Sand Timer' }, t_anchor: { slot: 't', name: 'Lead Anchor' }, t_skull: { slot: 't', name: 'Skull Token' }, t_dice: { slot: 't', name: 'Loaded Dice' },
   c_s0: { slot: 'core', cls: 'scrap', name: 'Old Spring', imp: 'summon', iv: 12, starter: 1, ic: 'art_s0' }, c_s1: { slot: 'core', cls: 'scrap', name: 'Spare Arm', imp: 'dmg', iv: 14, ic: 'art_s1' }, c_s2: { slot: 'core', cls: 'scrap', name: 'Engine Block', imp: 'summon', iv: 20, ic: 'art_s2' }, c_s3: { slot: 'core', cls: 'scrap', name: 'Mixer Valve', imp: 'summon', iv: 20, ic: 'art_s3' }, c_s4: { slot: 'core', cls: 'scrap', name: 'Captain\u2019s Seat', imp: 'dmg', iv: 14, ic: 'art_s4' },
+  c_i0: { slot: 'core', cls: 'illus', name: 'Empty Bowl', imp: 'dmg', iv: 10, starter: 1, ic: 'art_i0' }, c_i1: { slot: 'core', cls: 'illus', name: 'Black Candle', imp: 'dmg', iv: 14, ic: 'art_i1' }, c_i2: { slot: 'core', cls: 'illus', name: 'Paper Doll', imp: 'cdr', iv: 11, ic: 'art_i2' }, c_i3: { slot: 'core', cls: 'illus', name: 'Cracked Mask', imp: 'dmg', iv: 14, ic: 'art_i3' }, c_i4: { slot: 'core', cls: 'illus', name: 'Baby Tooth', imp: 'dmg', iv: 14, ic: 'art_i4' },
   c_h0: { slot: 'core', cls: 'hive', name: 'Old Smoker', imp: 'summon', iv: 12, starter: 1, ic: 'art_h0' }, c_h1: { slot: 'core', cls: 'hive', name: 'Queen Cell', imp: 'summon', iv: 20, ic: 'art_h1' }, c_h2: { slot: 'core', cls: 'hive', name: 'Venom Sac', imp: 'dmg', iv: 14, ic: 'art_h2' }, c_h3: { slot: 'core', cls: 'hive', name: 'Wax Press', imp: 'cdr', iv: 11, ic: 'art_h3' }, c_h4: { slot: 'core', cls: 'hive', name: 'Royal Crown', imp: 'dmg', iv: 14, ic: 'art_h4' },
   // class Cores: iv is the main bonus at level 1. The first of each class is the one you start with.
   c_l0: { slot: 'core', cls: 'lamp', name: 'Pilot Flame', imp: 'crit', iv: 10, starter: 1 }, c_l1: { slot: 'core', cls: 'lamp', name: 'Black Candle', imp: 'dmg', iv: 14 }, c_l2: { slot: 'core', cls: 'lamp', name: 'New Moon', imp: 'crit', iv: 11 }, c_l3: { slot: 'core', cls: 'lamp', name: 'Twin Flame', imp: 'cdmg', iv: 28 }, c_l4: { slot: 'core', cls: 'lamp', name: 'Golden Oil', imp: 'dmg', iv: 14 },
@@ -26,7 +27,7 @@ export const BASES = {
 };
 // built-in melee weapon of every class; it grows with the player's level
 export const ARM = { slot: 'melee', name: 'Wrench', dmg: 16, cd: .5, range: 2.1, arc: 1.05, kb: 4, harvest: { wood: 1.5, stone: 1.5, iron: 1.3 } };
-export const STARTER = { test: 'pistol', boiler: 'c_b0', bell: 'c_r0', jack: 'c_j0', lamp: 'c_l0', scrap: 'c_s0', hive: 'c_h0' };
+export const STARTER = { test: 'pistol', boiler: 'c_b0', bell: 'c_r0', jack: 'c_j0', lamp: 'c_l0', scrap: 'c_s0', hive: 'c_h0', illus: 'c_i0' };
 // n name, t text, v value at level 1 and at level 100 (Common, average roll). dmg is only the main bonus of some Cores.
 export const AFFIX = {
   hp: { n: 'Max life', t: '+{} life', v: [20, 170] },
@@ -84,23 +85,24 @@ for (const k of EFK) { const e = EF[k], ty = e.ty;
   if (e.dot) { AFFIX['x_' + k] = { n: e.n + ' damage', t: `+{}% ${e.n} damage`, v: [20, 70], ty }; AFFIX['s_' + k] = { n: e.n + ' stacks', t: `+{} ${e.n} stack`, v: [1, 1], int: 1, ty }; }
   if (e.k) AFFIX['w_' + k] = k === 'dark' ? { n: 'Darkness life', t: '+{}% Darkness life limit', v: [1.2, 4], ty } : { n: 'Slow strength', t: '+{}% Slow strength', v: [4, 11], ty }; }
 // which types drop for a class, and how often one comes compared to the others
-export const TYW = { test: { phys: 1, fire: 1, light: 1 }, boiler: { fire: 6, phys: 3, shad: 1 }, bell: { light: 6, phys: 3, cold: 2, shad: 1 }, jack: { phys: 1, fire: 1 }, lamp: { shad: 6, phys: 3, fire: 1 }, scrap: { phys: 3, cold: 3, pois: 3 }, hive: { pois: 8, phys: 2 } };
+export const TYW = { test: { phys: 1, fire: 1, light: 1 }, boiler: { fire: 6, phys: 3, shad: 1 }, bell: { light: 6, phys: 3, cold: 2, shad: 1 }, jack: { phys: 1, fire: 1 }, lamp: { shad: 6, phys: 3, fire: 1 }, scrap: { phys: 3, cold: 3, pois: 3 }, hive: { pois: 8, phys: 2 }, illus: { shad: 9, fire: 1, cold: 1 } };
 // the type of every spell; the second part is for a path that changes it (null: no damage, no type)
 export const SPT = {
   vent: ['fire'], schain: ['fire', { 0: 'phys', 1: 'phys' }], swallow: ['fire', { 2: 'phys' }], chimney: [null, { 1: 'shad' }], forge: ['fire', { 2: null }], melt: ['fire'],
   shackle: ['light', { 2: 'cold' }], toll: ['light', { 0: 'shad', 1: 'cold' }], hour: [null, { 0: 'light', 2: 'light' }], hush: [null], rewind: ['light', { 1: 'cold' }], slowd: [null],
   legs: ['phys'], kickb: ['phys', { 2: 'fire' }], ptrail: ['fire'], skysh: ['phys', { 0: 'fire' }], lastb: [null, { 0: 'fire' }],
   wthrow: ['phys'], wake: ['phys'], fluid: ['phys'], parts: ['phys'], aboard: ['phys'], // Big Tom does the damage of the fluid that is in him, see tomTy in game.js
+  whisp: ['shad'], boo: ['shad'], paper: ['shad'], panic: ['shad'], sheep: ['shad'], wface: ['shad'], dream: ['shad'], room: ['shad'], realme: ['shad'],
   stingr: ['phys'], swarm: ['pois'], wshell: [null, { 0: 'pois', 1: 'pois' }], hnest: ['pois'], hqueen: ['pois'],
   thrust: ['phys'], snuff: [null, { 2: 'shad' }], wick: ['shad'], flashp: [null, { 2: 'shad' }], blkout: [null, { 0: 'shad', 1: 'fire' }],
 };
 // what every class gets back for spells that can no longer crit, at level 100
-export const SPX = { test: .3, boiler: .4, bell: .35, jack: .35, lamp: .5, scrap: .4, hive: .4 };
+export const SPX = { test: .3, boiler: .4, bell: .35, jack: .35, lamp: .5, scrap: .4, hive: .4, illus: .4 };
 export const OIL_SHAD = 30; // % more Shadow damage at full oil
 // how many stats an item has at its level; from level 100 a stat can rarely come twice
 export const ITEM_MAX = 100, STATS_AT = [[100, 7], [70, 6], [50, 5], [30, 4], [20, 3], [10, 2], [1, 1]], statsAt = l => STATS_AT.find(q => l >= q[0])[1], DOUBLE = .075, DBL_MORE = .35, DBL_AT = [[20, 2], [40, 3], [60, 4], [80, 5], [100, 6], [150, 7]];
 // stats a class cannot use never roll for it
-export const NO_USE = { test: [], boiler: ['summon'], bell: [], jack: ['summon'], lamp: [], scrap: [], hive: [] }, SUMC = ['scrap', 'hive']; // SUMC: the classes that live from their summons
+export const NO_USE = { test: [], boiler: ['summon'], bell: [], jack: ['summon'], lamp: [], scrap: [], hive: [], illus: [] }, SUMC = ['scrap', 'hive']; // SUMC: the classes that live from their summons
 // ---- Big Tom ---- hp: his life compared to yours, dead: seconds until you can wake him again, grow: how much each kill gives, up to cap; light: more damage without fluid. T: seconds for one attack, hit: when in the attack it lands, m: damage, r: reach or size of the blast
 export const TOM = { hp: 3, dead: 10, grow: .01, cap: .5, light: .2, reg: .01, up: .12, ab: 1.4, ef: 3, reach: 12,
   wp: [{ k: 'hammer', n: 'Hammer', T: 1.7, hit: .56, m: 3.3, r: 2.3, d: 2.1, stun: .6 }, { k: 'bardiche', n: 'Bardiche', T: 1.1, hit: .5, m: 1.8, r: 3.3, arc: 1.5 }, { k: 'cannon', n: 'Cannon', T: 1.35, hit: .22, m: 2.1, r: 1.7, d: 7 }],
@@ -115,6 +117,7 @@ export const POWERS = {
   gloves: ['The Stopped Hour', 'Spells recharge 25% faster.'], gauntlet: ['Hand of Industry', 'Gathering is twice as fast.'], boots: ['Hellwalker\u2019s Compass', 'Leave a trail of fire behind you that does {{140|zone}}.'], greaves: ['The Immovable', 'Take 20% less damage while standing still.'], cog: ['Heart of the Engine', '+20% damage while above half steam.'], valve: ['Endless Pressure', 'Kills refill 12 steam.'], lucky: ['The Thirteenth Leaf', 'Monsters drop twice as many items.'], heart: ['Second Heart', 'Once per wave, survive a killing blow at 40% life.'], t_blade: ['The Last Word', 'Every 5th basic attack hit does double damage: {{200|hit}}.'], t_shells: ['Last Round', 'Every 5th basic attack hit does double damage: {{200|hit}}.'], t_crown: ['Kingslayer', 'Bosses do 20% less damage to you.'], t_horn: ['The Loudest Voice', 'Every spell also sends a shockwave around you that does {{80|wave}}.'], t_sand: ['Borrowed Time', 'Casting a spell makes you 35% faster for 2 seconds.'], t_shield: ['The Unbroken', 'Blocks one melee hit every 8 seconds.'], t_bullet: ['Miss Fortune', '25% of shots that hit you do nothing.'], t_anchor: ['Dead Weight', 'After a slow, stun or root you are immune to them for 5 seconds.'], t_burr: ['Bed of Nails', 'Monsters that hit you up close are stunned for half a second.'], t_skull: ['Grave Robber', 'Kills have a 10% chance to heal 15% of your life.'], t_moss: ['Green Mercy', 'Regeneration is doubled while you are below half life.'], t_dice: ['Snake Eyes', 'Bosses and elites drop one more item.'], coil: ['Perpetual Motion', 'Casting a spell has a 30% chance to reset its cooldown.'],
   t_fluid: ['Mustache Fluid', `The less life you have, the smaller you get. You run up to ${Math.round(HSTA.move * 100)}% faster and evade up to ${Math.round(HSTA.evade * 100)}% of all hits.`],
   c_s1: ['Spare Arm', 'Big Tom\u2019s attacks have a 25% chance to hit a second time.'], c_s2: ['Engine Block', 'Big Tom has 50% more life and repairs himself three times as fast.'], c_s3: ['Mixer Valve', 'After Switch Fluid or Spare Parts, Big Tom attacks 40% faster for 5 seconds.'], c_s4: ['Captain\u2019s Seat', 'All Aboard lasts 5 seconds longer, and you do 20% more damage inside.'],
+  c_i1: ['Black Candle', 'Fear lasts 1.5 seconds longer.'], c_i2: ['Paper Doll', 'The paper copy stays 2 seconds longer, and it bursts for 50% more damage.'], c_i3: ['Cracked Mask', 'The sure critical hit of Never There also explodes for 200% spell damage.'], c_i4: ['Baby Tooth', 'The Real Me lasts 5 seconds longer, and every bite heals twice as much.'],
   c_h1: ['Queen Cell', 'You can have 5 more wasps.'], c_h2: ['Venom Sac', 'Your wasps cause Toxicity twice as often.'], c_h3: ['Wax Press', 'Wax Shell does not use up any wasps.'], c_h4: ['Royal Crown', 'The Queen stays 5 seconds longer and does 30% more damage.'],
   c_l1: ['Black Candle', 'Snuff is 30% wider and lasts 3 seconds longer.'], c_l2: ['New Moon', 'Each kill during Blackout makes it last 1 second longer, up to 6.'], c_l3: ['Twin Flame', 'Thrusts from the dark stab a second time for {{40|twin}}.'], c_l4: ['Golden Oil', 'Your oil never drops below half.'],
   c_j1: ['Double Load', '2 more shots before a reload.'], c_j2: ['Slow Match', 'Powder Trail burns twice as long.'], c_j3: ['Recoil Piston', 'Kickback is ready twice as fast.'], c_j4: ['Iron Feather', 'The flight bonus grows 50% faster and goes up to +150%.'],
@@ -186,7 +189,14 @@ Object.assign(SKILLS, {
 export const HSPELLS = [['swarm', 'KeyQ', 'Q'], ['wshell', 'KeyR', 'R'], ['hnest', 'KeyF', 'F'], ['hqueen', 'KeyV', 'V']];
 export const HPOW = { cog: '+20% damage while you have 15 wasps or more.', valve: 'Kills have a 25% chance to hatch a wasp.', goggles: 'Critical hits of your basic attack hatch a wasp.' };
 export const HAFF = { regen: '+{}% wasp hatching speed' };
-export const CLASSES = { test: { n: 'TestClass', d: 'The original hero. His Core is his gun. Runs on steam.' }, boiler: { n: 'Boilerheart', d: 'Close-range fire mage and tank. Getting hit fills him with Heat. Heat protects him and fuels his spells. Each kill heals him.' }, bell: { n: 'Bellringer', d: 'Melee controller. Every hit leaves a bell mark that slows. Spend the marks on his spells. Marked monsters that die cut a cooldown.' }, jack: { n: 'Powderjack', d: 'Long-range gunner with shotguns for legs. High damage, low life. Flying makes his next shot stronger. Double damage to a lone target.' }, lamp: { n: 'Lamplighter', d: 'Assassin with a lantern for a head. Hides in the dark, then kills with one huge hit. Oil gives critical chance and Shadow damage.' }, scrap: { n: 'Scrapfather', d: 'A small old man with one giant machine. Big Tom changes his weapon and his fluid, and you can climb inside him. Element effects happen three times as often.' }, hive: { n: 'Hivekeeper', d: 'His body is a beehive. A swarm of poison wasps fights for him, and every poisoned monster that dies gives him one more.' } };
+// ---- The Illusionist. fear: seconds, boss: how much of it a boss gets, up: more Shadow damage to scared monsters, aft: seconds they still do not see you. eat: life back for a bite ----
+export const ILL = { fear: 4, boss: .25, up: .3, aft: 1, nt: 3, eat: .06, bite: 2.2, red: .5 };
+Object.assign(SKILLS, {
+  whisp: ['Whisper', 'A small shadow flies out of your empty bowl and into a monster.', 1, 2], boo: ['Boo', 'Your shadow grows behind you and screams. Everything around you is scared.', 5, 2], paper: ['Paper Man', 'You were never there. The monsters attack a paper copy while you appear where you aim. Then the copy bursts.', 5, 2], panic: ['Panic', 'Every scared monster close to you runs into another one and explodes. More than one explosion on the same monster does 35% damage. If nobody is scared, it first scares the closest ones.', 5, 2], sheep: ['Sheep Trick', 'A monster becomes a small wind-up sheep. Walk into it to kick it at the others. It explodes on the first one it hits.', 5, 2], wface: ['Wrong Face', 'A monster suddenly looks like you, and all the others attack it.', 5, 2], dream: ['Bad Dream', 'A monster falls asleep, and its nightmare comes out to fight for you.', 5, 2], room: ['Closing Room', 'Four walls of shadow hands close in and crush everything between them.', 5, 2], realme: ['The Real Me', 'The weak old man was the illusion. You become the Nightmare: wide claws, half the damage taken, and everything close to you is scared. It eats small monsters whole, and that heals you.', 5, 2] });
+export const ISPELLS = [['boo', 'KeyQ', 'Q'], ['paper', 'KeyR', 'R'], ['panic', 'KeyF', 'F'], ['sheep', 'KeyH', 'H'], ['wface', 'KeyC', 'C'], ['dream', 'KeyX', 'X'], ['room', 'KeyG', 'G'], ['realme', 'KeyV', 'V']];
+export const IPOW = { cog: '+20% damage to scared monsters.', valve: 'Kills have a 25% chance to scare the closest monster.', goggles: 'Critical hits of your basic attack cut all cooldowns by 0.3 seconds.' };
+export const IAFF = { regen: '+{}% Fear time' };
+export const CLASSES = { test: { n: 'TestClass', d: 'The original hero. His Core is his gun. Runs on steam.' }, boiler: { n: 'Boilerheart', d: 'Close-range fire mage and tank. Getting hit fills him with Heat. Heat protects him and fuels his spells. Each kill heals him.' }, bell: { n: 'Bellringer', d: 'Melee controller. Every hit leaves a bell mark that slows. Spend the marks on his spells. Marked monsters that die cut a cooldown.' }, jack: { n: 'Powderjack', d: 'Long-range gunner with shotguns for legs. High damage, low life. Flying makes his next shot stronger. Double damage to a lone target.' }, lamp: { n: 'Lamplighter', d: 'Assassin with a lantern for a head. Hides in the dark, then kills with one huge hit. Oil gives critical chance and Shadow damage.' }, scrap: { n: 'Scrapfather', d: 'A small old man with one giant machine. Big Tom changes his weapon and his fluid, and you can climb inside him. Element effects happen three times as often.' }, hive: { n: 'Hivekeeper', d: 'His body is a beehive. A swarm of poison wasps fights for him, and every poisoned monster that dies gives him one more.' }, illus: { n: 'Illusionist', d: 'A weak old beggar from another world. His Shadow spells scare monsters until they no longer see him. Then he shows them his real face.' } };
 export const RSPELLS = [['shackle', 'KeyQ', 'Q'], ['toll', 'KeyR', 'R'], ['hour', 'KeyF', 'F'], ['hush', 'KeyC', 'C'], ['rewind', 'KeyX', 'X'], ['slowd', 'KeyV', 'V']];
 export const RPOW = { cog: '+20% damage to marked monsters.', valve: 'Kills cut all cooldowns by 1 second.', goggles: 'Critical hits of your basic attack cut all cooldowns by 0.3 seconds.' };
 export const RAFF = { regen: '+{}% bell mark duration' };
@@ -200,15 +210,15 @@ export const PASSIVES = {
   boiler: [['Medic', '#6fe0a0', ['hpregen', 'wavehp', 'leech', 'hithp', 'swind']], ['Fighter', '#ff7a5a', ['mrate', 'cleave', 'hp', 'armor', 'speed']], ['Stoker', '#ffb04c', ['bfire', 'melee', 'bgain', 'bred', 'bcd', 'gcrit']], ['Commander', '#d9a0ff', ['mhp', 'mdmg', 'mrally', 'mgath', 'mrevive']], ['Prospector', '#c9cf6a', ['gwood', 'gstone', 'giron', 'magf', 'thunter']]],
   bell: [['Medic', '#6fe0a0', ['hpregen', 'wavehp', 'leech', 'hithp', 'swind']], ['Fighter', '#ff7a5a', ['mrate', 'cleave', 'hp', 'armor', 'speed']], ['Keeper', '#6fe3dc', ['rspell', 'melee', 'rmark', 'rslow', 'rcd', 'gcrit']], ['Commander', '#d9a0ff', ['mhp', 'mdmg', 'mrally', 'mgath', 'mrevive']], ['Prospector', '#c9cf6a', ['gwood', 'gstone', 'giron', 'magf', 'thunter']]],
   jack: [['Medic', '#6fe0a0', ['hpregen', 'wavehp', 'leech', 'hithp', 'swind']], ['Survivor', '#7ec8ff', ['hp', 'armor', 'speed', 'pcd', 'gcrit']], ['Gunner', '#ffb35c', ['pspell', 'rate', 'pfly', 'pmag', 'prel']], ['Commander', '#d9a0ff', ['mhp', 'mdmg', 'mrally', 'mgath', 'mrevive']], ['Prospector', '#c9cf6a', ['gwood', 'gstone', 'giron', 'magf', 'thunter']]],
-  scrap: [], hive: [],
+  scrap: [], hive: [], illus: [],
   lamp: [['Medic', '#6fe0a0', ['hpregen', 'wavehp', 'leech', 'hithp', 'swind']], ['Survivor', '#7ec8ff', ['hp', 'armor', 'speed', 'mrate', 'gcrit']], ['Assassin', '#ffcf6a', ['lspell', 'lcrit', 'loil', 'lhide', 'lcd']], ['Commander', '#d9a0ff', ['mhp', 'mdmg', 'mrally', 'mgath', 'mrevive']], ['Prospector', '#c9cf6a', ['gwood', 'gstone', 'giron', 'magf', 'thunter']]],
 };
-export const BASIC = { test: null, boiler: null, bell: null, jack: 'legs', lamp: 'thrust', scrap: 'wthrow', hive: 'stingr' };
+export const BASIC = { test: null, boiler: null, bell: null, jack: 'legs', lamp: 'thrust', scrap: 'wthrow', hive: 'stingr', illus: 'whisp' };
 export const PICON = { gun: 'revolver', rate: 'gatling', sregen: 'valve', gcrit: 'goggles', tank: 'weave', melee: 't_blade', mrate: 'gloves', cleave: 's_axe', hp: 'heart', armor: 'cuirass', speed: 'boots', hpregen: 't_moss', wavehp: 's_band', leech: 't_skull', hithp: 'duster', swind: 'helm', mhp: 't_shield', mdmg: 'rifle', mrally: 'hat', mgath: 'gauntlet', mrevive: 's_key', gwood: 'wood', gstone: 'stone', giron: 'iron', magf: 't_dice', thunter: 's_box', bfire: 's_flame', bgain: 'coal', bred: 'greaves', bcd: 's_gauge', rspell: 's_bell', rmark: 't_sand', rslow: 't_anchor', rcd: 's_spring', pspell: 't_shells', pfly: 's_feather', pmag: 'blunder', prel: 'cog', pcd: 's_fuse', lspell: 't_blade', lcrit: 'lucky', loil: 's_oil', lhide: 's_moon', lcd: 's_candle' };
 // the four spell keys and the level that opens each one
 export const KEYS4 = ['Q', 'R', 'F', 'V'], SLOT_LVL = [1, 5, 10, 15];
 // the level that opens each spell, by its letter in the class lists
-export const KEY_LVL = { Q: 1, R: 5, F: 10, C: 12, X: 13, V: 15 }, CSPELLS = { boiler: BSPELLS, bell: RSPELLS, jack: JSPELLS, lamp: LSPELLS, scrap: SSPELLS, hive: HSPELLS, test: [] };
+export const KEY_LVL = { Q: 1, R: 5, F: 10, H: 11, C: 12, X: 13, G: 14, V: 15 }, CSPELLS = { boiler: BSPELLS, bell: RSPELLS, jack: JSPELLS, lamp: LSPELLS, scrap: SSPELLS, hive: HSPELLS, illus: ISPELLS, test: [] };
 export const DUMMY = { n: 'Training Dummy', hp: 1, dmg: 0, spd: 0, r: .5, range: 0, pow: 1, kind: 'mech', ai: 'dummy', mass: 1e6, h: 1.9, step: 1 };
 // speeds in m/s. pow = threat cost used to build a wave
 export const EN = {
@@ -443,6 +453,39 @@ export const PATHS = {
     ['Dragon Breath', n => `Every shot sets monsters on fire for ${dm(70 + 12 * pn(n), 'burn')} and does full damage at any distance.`],
     ['Gun Dance', n => `You move ${40 + 4 * pn(n)}% faster and shoot by yourself at the closest monster. Hold the attack to aim yourself.`],
     ['Four Barrels', n => `Every shot also fires behind you and to both sides, for ${dm(50 + 8 * pn(n), 'legs')}.`]],
+  // ---- The Illusionist ----
+  boo: [
+    ['Echo', n => `He screams again 1.2s later. The echo does ${60 + 8 * pn(n)}% of the damage.`],
+    ['Long Night', n => `This Fear lasts ${P1(1.5 + .3 * pn(n))}s longer and reaches 15% farther.`],
+    ['Face in the Dark', n => `Only scares what is in front of you, but reaches twice as far and does ${100 + 20 * pn(n)}% more damage.`]],
+  paper: [
+    ['Paper Army', n => `2 more copies appear around the first one. They burst for ${50 + 5 * pn(n)}% of the damage.`],
+    ['Paper Cuts', n => `The copy throws 3 paper blades a second. Each one does ${dm(60 + 12 * pn(n), 'sp:shad')}.`],
+    ['Now You See Me', n => `Monsters cannot see you for ${P1(1.5 + .2 * pn(n))}s after it, and your next hit does double damage.`]],
+  panic: [
+    ['Chain Panic', n => `The explosions also scare every monster they hit for ${P1(2 + .3 * pn(n))}s.`],
+    ['Stampede', n => `The monsters run farther and trample everything in their way for ${dm(100 + 20 * pn(n), 'sp:shad')}.`],
+    ['Heart Stop', n => `The explosions are 30% bigger and do ${25 + 6 * pn(n)}% more damage.`]],
+  sheep: [
+    ['Flock', n => `${2 + Math.floor(n / 2)} more monsters close to it become sheep too.`],
+    ['Ticking Sheep', n => `After 2.5s the sheep explodes by itself for ${dm(250 + 50 * pn(n), 'sp:shad')}.`],
+    ['Heavy Toy', n => `A kicked sheep stays a sheep, so you can kick it again. It does ${25 + 7 * pn(n)}% more damage.`]],
+  wface: [
+    ['New Face', n => `When it dies or gets its own face back, your face jumps to another monster. ${1 + Math.floor(n / 2)} time${n > 1 ? 's' : ''}.`],
+    ['Wanted', n => `The monster takes ${40 + 6 * pn(n)}% more damage from everything.`],
+    ['Explosive Face', n => `At the end the face explodes for ${dm(300 + 60 * pn(n), 'sp:shad')}.`]],
+  dream: [
+    ['Two Nightmares', n => `Two nightmares come out. Each one does ${60 + 5 * pn(n)}% of the damage.`],
+    ['Night Terror', n => `The nightmare\u2019s hits scare monsters for ${P1(1.5 + .2 * pn(n))}s.`],
+    ['Sleep Tight', n => `The monster sleeps 2s longer and takes ${50 + 8 * pn(n)}% more damage while it sleeps.`]],
+  room: [
+    ['Second Room', n => `The walls close a second time for ${50 + 6 * pn(n)}% of the damage.`],
+    ['Big Room', n => `The room is ${30 + 5 * pn(n)}% bigger.`],
+    ['Haunted Room', n => `The hands scratch everything inside for ${dm(80 + 15 * pn(n), 'sp:shad/s')}, and what survives is scared for 3s.`]],
+  realme: [
+    ['Bottomless', n => `Every bite makes you do ${6 + pn(n)}% more damage until the end, up to 10 times.`],
+    ['Never Wake Up', n => `Each kill adds ${P1(.4 + .08 * pn(n))}s, up to 15s more.`],
+    ['Too Many Arms', n => `Your claws hit all around you and do ${5 + 3 * pn(n)}% more damage.`]],
   // ---- Scrapfather ----
   wake: [
     ['Twin Toms', n => `Two smaller Toms fight for you. Each one has ${60 + 4 * pn(n)}% of the damage and life.`],
