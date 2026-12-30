@@ -162,3 +162,6 @@ button.pk,button.quiet.pk{border-color:var(--gold);background:#5a3a14;color:#ffe
 .touch .cls{grid-template-columns:repeat(6,minmax(150px,1fr))}.touch .cls i{height:min(130px,32vh)}
 @media(orientation:portrait){.touch .cls{grid-template-columns:repeat(2,minmax(0,1fr))}.touch .cls i{height:min(150px,13vh)}}
 @media(max-width:700px) and (orientation:portrait){.touch .cls i{height:min(96px,12vh)!important}.touch .cls span{font-size:11.5px}.touch .cls s svg{width:17px;height:17px}}
+
+.sl.pas u{font-size:var(--t4);line-height:1;color:#ffe27a;text-shadow:0 0 4px #000,0 0 4px #000,0 1px 2px #000}
+#tpas[data-n]:not([data-n=""])::after{content:attr(data-n);position:absolute;right:2px;bottom:0;font-weight:700;font-size:15px;line-height:1.1;color:#ffe27a;text-shadow:0 0 3px #000,0 0 3px #000,0 1px 2px #000}

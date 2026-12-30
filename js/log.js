@@ -1,6 +1,9 @@
 // The change log. Newest version first: [title, date, [[heading, [lines]]]]
-export const VER = 'Beta 2.6.1';
+export const VER = 'Beta 2.6.2';
 export const LOG = [
+  ['Beta 2.6.2', 'December 2026', [
+    ['Hivekeeper', ['The passive icon now shows how many wasps you have, on computer and on phone.']],
+  ]],
   ['Beta 2.6.1', 'December 2026', [
     ['Dead Beat', ['The card is now correct on the Hivekeeper: you can keep 1 Queen forever, and Dead Beat does not limit your wasps.']],
   ]],
