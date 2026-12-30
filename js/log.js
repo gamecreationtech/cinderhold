@@ -1,6 +1,9 @@
 // The change log. Newest version first: [title, date, [[heading, [lines]]]]
-export const VER = 'Beta 2.8.1';
+export const VER = 'Beta 2.8.2';
 export const LOG = [
+  ['Beta 2.8.2', 'December 2026', [
+    ['The Illusionist: new passive', ['Never There: when you take damage, you leave a fake copy of yourself behind and become invisible for 2 seconds. Monsters attack the copy.', 'It can happen every 6 seconds, but not while you are the Nightmare.', 'It replaces the old passive (1 second unseen and a sure critical after Fear).', 'Second Look now makes you invisible for longer. Cracked Mask now makes the copy explode.']],
+  ]],
   ['Beta 2.8.1', 'December 2026', [
     ['Phone', ['Scrapfather, Hivekeeper and Illusionist: the attack button now aims at monsters as far as the basic attack reaches (8m, it was 6m).']],
   ]],

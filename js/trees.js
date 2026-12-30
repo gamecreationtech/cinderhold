@@ -74,7 +74,7 @@ illus: { n: 'Dreamer', c: '#b88cff', cls: 'The Illusionist', d: 'Fear, tricks an
  ['Thick Rags', 5, 2, 2, [1], '+{4}% max life.', 'heart'],
  ['Big Shadow', 5, .5, 3, [2, 3], 'Your spells are {4}% bigger.', 'swing'],
  ['Light Feet', 5, 1.5, 3, [3, 4], '+{2}% move speed.', 'boot'],
- ['Second Look', 3, .5, 4, [5], 'The sure critical hit of Never There does {20}% more damage.', 'star'],
+ ['Second Look', 3, .5, 4, [5], 'Never There hides you for {0.3}s longer, and its copy stays as long.', 'star'],
  ['Everybody Runs', 3, 1.5, 4, [6], 'When a scared monster dies, there is a {20,35,50}% chance that the closest one gets scared.', 'jump'],
  ['Behind You', 3, 1, 5, [7, 8], 'Once per wave, when your life falls under 30%, Boo casts itself and nothing can hurt you for {1,1.5,2}s.', 'ghostH']] },
 scrap: { n: 'Machinist', c: '#ffa04a', cls: 'Scrapfather', d: 'Big Tom, his fluids and his weapons', p: [
