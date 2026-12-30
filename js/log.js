@@ -1,6 +1,9 @@
 // The change log. Newest version first: [title, date, [[heading, [lines]]]]
-export const VER = 'Beta 2.8';
+export const VER = 'Beta 2.8.1';
 export const LOG = [
+  ['Beta 2.8.1', 'December 2026', [
+    ['Phone', ['Scrapfather, Hivekeeper and Illusionist: the attack button now aims at monsters as far as the basic attack reaches (8m, it was 6m).']],
+  ]],
   ['Beta 2.8', 'December 2026', [
     ['The Illusionist: new Nightmare', ['The Nightmare is a third bigger, and his claws and his bite reach further.', 'While you are the Nightmare, your other three keys are new spells. They are ready every time you change.', 'BOO!: an even bigger Nightmare rises behind you and screams. Everything around you is Petrified.', 'Bad Nightmares: 8 small nightmares come out and attack everyone.', 'Stay With Me: takes you and one monster into another world for 10 seconds, alone. Time stops outside, and you do 50% more damage to it.', 'These spells need no points. They get stronger with The Real Me.']],
     ['New effect: Petrified', ['It has all the effects of Fear, but the monster cannot move at all.', 'Bosses are Petrified for a quarter of the time.']],

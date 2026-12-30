@@ -22,6 +22,7 @@ function group(r) { const P = M.P, L = foes(r); let b = null, bs = -1e9; for (co
 function node(r) { const P = M.P; if (P.inTown || M.adv() || M.enemies.some(e => e.hp > 0 && !e.gone)) return null; /* resources only once every monster is dead */ let b = null, bd = r; for (const q of W.nodes) { if (q.off) continue; const d = hyp(q.x - P.x, q.y - P.y); if (d < bd) { bd = d; b = q; } } return b && { e: b, d: bd }; }
 const at = (d, l) => ({ x: M.P.x + d.x * l, y: M.P.y + d.y * l });
 function dragAim(h, r) { const l = hyp(h.dx, h.dy); return at(ground(h.dx, h.dy), r * Math.min(1, l / 80)); }
+const FAR = new Set(['scrap', 'hive', 'illus']); // their basic attack reaches 8m
 const NEAR = new Set(['rewind', 'flashp']);
 function spellAim(h) { if (h.drag) return dragAim(h, 9); const n = nearest(NEAR.has(h.k) ? 9 : 5.5), b = NEAR.has(h.k) ? n && n.e : group(9); return b ? { x: b.x, y: b.y } : at(dir, 5); }
 
@@ -29,7 +30,7 @@ function spellAim(h) { if (h.drag) return dragAim(h, 9); const n = nearest(NEAR.
 export function update() {
   if (!I.touch) return; const P = M.P, open = UI.isOpen(); if (open || P.dead) { if (stick || I.l || I.r || Object.keys(held).length) reset(); I.aim = at(dir, 5); return; }
   const a = held.LMB, r = held.RMB, h = a || r; I.l = !!a; I.r = !!r; I.show = null; I.aim = at(dir, 5);
-  if (h) { if (h.drag) I.aim = at(ground(h.dx, h.dy), 7); else { const n = nearest(M.noGun() && !M.isJ() ? 6 : 12), q = node(M.isJ() ? 5 : 2.4), t = q && !(n && n.d < 4.5) ? q : n; if (t) { I.aim = { x: t.e.x, y: t.e.y }; if (t === q && a && !M.noGun()) { I.l = false; I.r = true; } } } }
+  if (h) { if (h.drag) I.aim = at(ground(h.dx, h.dy), 7); else { const n = nearest(FAR.has(M.S.cls) ? 8.5 : M.noGun() && !M.isJ() ? 6 : 12), q = node(M.isJ() ? 5 : 2.4), t = q && !(n && n.d < 4.5) ? q : n; if (t) { I.aim = { x: t.e.x, y: t.e.y }; if (t === q && a && !M.noGun()) { I.l = false; I.r = true; } } } }
   for (const c in held) { const s = held[c]; if (c === 'LMB' || c === 'RMB') continue; if (s.hold) I.aim = spellAim(s); else if (s.drag) I.show = dragAim(s, 9); }
 }
 function cast(h) { const P = M.P, t = spellAim(h); I.aim = t; I.wx = t.x; I.wy = t.y; P.face = Math.atan2(t.y - P.y, t.x - P.x); use(h.code); }
