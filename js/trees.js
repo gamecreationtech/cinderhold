@@ -66,6 +66,28 @@ boiler: { n: 'Steamlord', c: '#ff6f45', cls: 'Boilerheart', d: 'Heat, fire and i
  ['Scorched Earth', 3, .5, 4, [5], 'Your Fire spells leave burning ground for {1,2,3} seconds.', 'ground'],
  ['Pressure Burst', 3, 1.5, 4, [6], 'At full Heat, your next wrench hit explodes for {100,150,200}% spell damage. Once every 5s.', 'burst'],
  ['Overpressure', 3, 1, 5, [7, 8], 'When your Heat gets full, your spells cost no Heat for {2,3,4} seconds. Once every 20s.', 'gauge']] },
+scrap: { n: 'Machinist', c: '#ffa04a', cls: 'Scrapfather', d: 'Big Tom, his fluids and his weapons', p: [
+ ['Loaded Springs', 5, .5, 1, [], '+{4}% damage with everything.', 'coil'],
+ ['Thick Steel', 5, 1.5, 1, [], 'Big Tom has +{6}% max life.', 'plate'],
+ ['Fast Arms', 5, 0, 2, [0], 'You and Big Tom attack {5}% faster.', 'piston'],
+ ['Good Oil', 5, 1, 2, [0, 1], 'Big Tom moves {5}% faster.', 'oil'],
+ ['Repair Kit', 5, 2, 2, [1], 'Big Tom repairs {0.4}% of his life every second.', 'wrench'],
+ ['Worse Pipes', 5, .5, 3, [2, 3], 'All element effects happen more often: +{1}% chance.', 'valve'],
+ ['Hungry Machine', 5, 1.5, 3, [3, 4], 'Big Tom can grow {5}% more in a wave.', 'burst'],
+ ['Long Arms', 3, .5, 4, [5], 'Big Tom\u2019s attacks reach {6}% farther and wider.', 'swing'],
+ ['Emergency Spring', 3, 1.5, 4, [6], 'Once per wave, when Big Tom would break, he stands up again with {30,50,70}% of his life.', 'angel'],
+ ['Overload', 3, 1, 5, [7, 8], 'Every eighth hit of Big Tom explodes for {200,300,400}% spell damage.', 'gauge']] },
+hive: { n: 'Beekeeper', c: '#b7d84a', cls: 'Hivekeeper', d: 'Wasps, wax and poison', p: [
+ ['Strong Venom', 5, .5, 1, [], '+{4}% damage with everything.', 'drop'],
+ ['Warm Eggs', 5, 1.5, 1, [], 'New wasps come {8}% faster.', 'echo'],
+ ['Quick Trigger', 5, 0, 2, [0], '+{5}% attack speed.', 'bladeF'],
+ ['Fast Wings', 5, 1, 2, [0, 1], 'Your wasps fly {5}% faster and sting {3}% faster.', 'wing'],
+ ['Big Hive', 5, 2, 2, [1], 'You can have {1} more wasps.', 'comb'],
+ ['Sharp Stings', 5, .5, 3, [2, 3], 'Your wasps do {5}% more damage.', 'wasp'],
+ ['Thick Wax', 5, 1.5, 3, [3, 4], 'Your shields are {8}% bigger.', 'shield'],
+ ['Rotten Blood', 3, .5, 4, [5], 'Toxicity does {15}% more damage.', 'drain'],
+ ['Twins', 3, 1.5, 4, [6], 'When a poisoned monster dies, there is a {20,35,50}% chance that two wasps come out.', 'jump'],
+ ['Full House', 3, 1, 5, [7, 8], 'While you have all your wasps, they do {20,35,50}% more damage.', 'crown']] },
 lamp: { n: 'Assassin', c: '#ffcf5c', cls: 'Lamplighter', d: 'Oil, shadow and one clean stab', p: [
  ['Sharp Edge', 5, .5, 1, [], '+{4}% damage with everything.', 'blade'],
  ['Slow Burn', 5, 1.5, 1, [], 'Your oil lasts {8}% longer.', 'oil'],
@@ -89,6 +111,7 @@ const ghost = 'M7 33V17a11 11 0 0 1 22 0v16l-4-4-3.500 4-3.500-4-3.500 4-3.500-4
 const plus = L('M32 4v10M27 9h10', 3), fast = L('M27 5l5 5-5 5M33 5l5 5-5 5', 2.4), sword = L('M26 15L37 4M26 9l6 6', 2.8), many = L('M27 4h10M29 9h8M31 14h6', 2.4);
 const boot = 'M12 5h11v15l10 5c3 1.500 3 4 3 7H8c0-9 4-12 4-17z', skull = 'M20 5c-9 0-14 6-14 13 0 5 2 8 5 10v6h18v-6c3-2 5-5 5-10 0-7-5-13-14-13z', sEye = F(O(14, 19, 3.6) + O(26, 19, 3.6)) + C('M17 34v-4M23 34v-4'), drop = 'M20 4c7 10 11 14 11 20a11 11 0 0 1-22 0c0-6 4-10 11-20z', bell = 'M20 5c-7 0-8 6-9 13-.5 5-2 7-4 10h26c-2-3-3.500-5-4-10-1-7-2-13-9-13z', bellB = F(O(20, 31.5, 3.2)) + S(O(20, 32, 3)), shield = 'M20 4l14 5v10c0 9-6 14-14 18C12 33 6 28 6 19V9z', shell = (x, y) => `M${x} ${y}h7v14h-7z`, blade = 'M5 36l4-10L31 5l5-1-1 5-21 22z', bullet = 'M14 34V16c0-6 3-10 6-12 3 2 6 6 6 12v18z', clock = L(O(20, 21, 13), 3.4) + L('M20 13v8l6 4', 3) + L('M16 4h8', 3), flame = 'M20 3c2 8 11 11 11 21a11 11 0 0 1-22 0c0-6 4-8 5-13 3 2 4 5 4 7 2-4 3-9 2-15z', star = 'M20 3l5 11 12 1.500-9 8 2.500 12L20 29.500 9.500 35.500l2.500-12-9-8L15 14z';
 return {
+ coil: L('M8 34h24M10 28l20-5M10 22l20-5M10 16l20-5M12 6h16', 3.6), comb: S('M20 2l8 4.600v9.200L20 20.400l-8-4.600V6.600zM10.500 20l8 4.600v9.200L10.500 38.400l-8-4.600v-9.200zM29.500 20l8 4.600v9.200L29.500 38.400l-8-4.600v-9.200z') + F(O(20, 11.200, 3.600) + O(10.500, 29.200, 3.600)), wasp: S('M27 14a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM22 15c-8-2-15 3-19 14 9 0 17-1 20-7z') + C('M13 18l3 9M8 22l3 7') + L('M22 14C20 4 12 3 10 6c-1 4 6 8 12 8M31 14l4-5M33 17l5-2', 2.2), crown: S('M4 12l8 7 8-13 8 13 8-7-4 20H8z') + S('M8 34h24v3H8z') + F(O(20, 25, 2.600)),
  hand: S('M11 37V24L6 17c-1-3 2-4 4-2l4 4L12 7c0-3 4-3 4 0l3 9V4c0-3 4-3 4 0v12l4-8c1-3 5-2 4 1l-3 11 4-3c3-1 4 2 2 4l-7 9v7z') + C('M15 27c4-2 8-2 11 1'), scythe: L('M9 37L25 5', 3.4) + S('M22 3c10 0 16 6 16 18-5-6-11-9-19-10z') + C('M24 7c5 1 8 3 11 7'), sun: S(O(20, 20, 8)) + L('M20 2v6M20 32v6M2 20h6M32 20h6M7 7l4.500 4.500M28.500 28.500L33 33M33 7l-4.500 4.500M11.500 28.500L7 33', 3), sting: S(blade) + C('M12 29L31 9') + S('M31 22c3 4 5 6 5 9a5 5 0 0 1-10 0c0-3 2-5 5-9z'),
  heart: S('M20 35C6 25 4 18 4 13a8 8 0 0 1 16-2 8 8 0 0 1 16 2c0 5-2 12-16 22z') + C('M10 13c0-2 1-3 3-3'), pulse: S('M20 35C6 25 4 18 4 13a8 8 0 0 1 16-2 8 8 0 0 1 16 2c0 5-2 12-16 22z') + C('M5 20h8l3-6 5 12 3-6h11'),
  shield: S(shield) + C('M20 8v25M10 18h20'), boot: S(boot) + C('M12 13h11') + L('M2 14h6M1 20h7M2 26h4', 2.2), cross: S('M14 5h12v9h9v12h-9v9H14v-9H5V14h9z') + C('M20 12v16M12 20h16'), fang: S('M5 7c10-3 20-3 30 0-1 5-3 7-5 8l-4 14-4-13h-4l-4 13-4-14C8 14 6 12 5 7z') + F(O(12, 34, 2)) + S(O(28, 34, 2.4)),

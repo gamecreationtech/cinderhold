@@ -16,6 +16,8 @@ export const BASES = {
   helm: { slot: 't', name: 'Ember Flask' }, weave: { slot: 't', name: 'Storm Vial' }, valve: { slot: 't', name: 'Pressure Valve' }, heart: { slot: 't', name: 'Clockwork Heart' }, cuirass: { slot: 't', name: 'Boiler Plate' },
   greaves: { slot: 't', name: 'Iron Padlock' }, duster: { slot: 't', name: 'Hound Fang' }, boots: { slot: 't', name: 'Runner\u2019s Compass' }, gauntlet: { slot: 't', name: 'Miner\u2019s Charm' }, hat: { slot: 't', name: 'Captain\u2019s Whistle' },
   t_crown: { slot: 't', name: 'Broken Crown' }, t_sand: { slot: 't', name: 'Sand Timer' }, t_anchor: { slot: 't', name: 'Lead Anchor' }, t_skull: { slot: 't', name: 'Skull Token' }, t_dice: { slot: 't', name: 'Loaded Dice' },
+  c_s0: { slot: 'core', cls: 'scrap', name: 'Old Spring', imp: 'summon', iv: 12, starter: 1, ic: 'art_s0' }, c_s1: { slot: 'core', cls: 'scrap', name: 'Spare Arm', imp: 'dmg', iv: 14, ic: 'art_s1' }, c_s2: { slot: 'core', cls: 'scrap', name: 'Engine Block', imp: 'summon', iv: 20, ic: 'art_s2' }, c_s3: { slot: 'core', cls: 'scrap', name: 'Mixer Valve', imp: 'summon', iv: 20, ic: 'art_s3' }, c_s4: { slot: 'core', cls: 'scrap', name: 'Captain\u2019s Seat', imp: 'dmg', iv: 14, ic: 'art_s4' },
+  c_h0: { slot: 'core', cls: 'hive', name: 'Old Smoker', imp: 'summon', iv: 12, starter: 1, ic: 'art_h0' }, c_h1: { slot: 'core', cls: 'hive', name: 'Queen Cell', imp: 'summon', iv: 20, ic: 'art_h1' }, c_h2: { slot: 'core', cls: 'hive', name: 'Venom Sac', imp: 'dmg', iv: 14, ic: 'art_h2' }, c_h3: { slot: 'core', cls: 'hive', name: 'Wax Press', imp: 'cdr', iv: 11, ic: 'art_h3' }, c_h4: { slot: 'core', cls: 'hive', name: 'Royal Crown', imp: 'dmg', iv: 14, ic: 'art_h4' },
   // class Cores: iv is the main bonus at level 1. The first of each class is the one you start with.
   c_l0: { slot: 'core', cls: 'lamp', name: 'Pilot Flame', imp: 'crit', iv: 10, starter: 1 }, c_l1: { slot: 'core', cls: 'lamp', name: 'Black Candle', imp: 'dmg', iv: 14 }, c_l2: { slot: 'core', cls: 'lamp', name: 'New Moon', imp: 'crit', iv: 11 }, c_l3: { slot: 'core', cls: 'lamp', name: 'Twin Flame', imp: 'cdmg', iv: 28 }, c_l4: { slot: 'core', cls: 'lamp', name: 'Golden Oil', imp: 'dmg', iv: 14 },
   c_j0: { slot: 'core', cls: 'jack', name: 'Flint Striker', imp: 'dmg', iv: 10, starter: 1 }, c_j1: { slot: 'core', cls: 'jack', name: 'Double Load', imp: 'aspd', iv: 10 }, c_j2: { slot: 'core', cls: 'jack', name: 'Slow Match', imp: 'sdmg', iv: 20 }, c_j3: { slot: 'core', cls: 'jack', name: 'Recoil Piston', imp: 'sdmg', iv: 20 }, c_j4: { slot: 'core', cls: 'jack', name: 'Iron Feather', imp: 'dmg', iv: 14 },
@@ -24,7 +26,7 @@ export const BASES = {
 };
 // built-in melee weapon of every class; it grows with the player's level
 export const ARM = { slot: 'melee', name: 'Wrench', dmg: 16, cd: .5, range: 2.1, arc: 1.05, kb: 4, harvest: { wood: 1.5, stone: 1.5, iron: 1.3 } };
-export const STARTER = { test: 'pistol', boiler: 'c_b0', bell: 'c_r0', jack: 'c_j0', lamp: 'c_l0' };
+export const STARTER = { test: 'pistol', boiler: 'c_b0', bell: 'c_r0', jack: 'c_j0', lamp: 'c_l0', scrap: 'c_s0', hive: 'c_h0' };
 // n name, t text, v value at level 1 and at level 100 (Common, average roll). dmg is only the main bonus of some Cores.
 export const AFFIX = {
   hp: { n: 'Max life', t: '+{} life', v: [20, 170] },
@@ -54,9 +56,10 @@ export const AFFIX = {
   gather: { n: 'Gathering', t: '+{}% resources gathered', v: [20, 55] },
   merc: { n: 'Mercenary damage', t: '+{}% mercenary damage', v: [15, 55] },
   summon: { n: 'Summon damage', t: '+{}% summon damage', v: [20, 75] },
+  // only for the two summoner classes (and on Dead Beat)
+  sas: { n: 'Summon attack speed', t: '+{}% attack speed for summons', v: [7, 13], sum: 1 },
+  smv: { n: 'Summon move speed', t: '+{}% move speed for summons', v: [6, 11], sum: 1 },
   // only on Artifacts
-  sas: { n: 'Summon attack speed', t: '+{}% attack speed for summons', v: [15, 30], art: 1 },
-  smv: { n: 'Summon move speed', t: '+{}% move speed for summons', v: [15, 30], art: 1 },
   barc: { n: 'Basic attack arc', t: '+{}% basic attack arc', v: [8, 15], art: 1 },
   brng: { n: 'Basic attack range', t: '+{}% basic attack range', v: [8, 15], art: 1 },
   dmg: { n: 'All damage', t: '+{}% damage', v: [10, 25] },
@@ -80,22 +83,30 @@ for (const k of EFK) { const e = EF[k], ty = e.ty;
   if (e.t) AFFIX['t_' + k] = { n: e.n + ' duration', t: `+{}% ${e.n} duration`, v: [10, 24], ty };
   if (e.dot) { AFFIX['x_' + k] = { n: e.n + ' damage', t: `+{}% ${e.n} damage`, v: [20, 70], ty }; AFFIX['s_' + k] = { n: e.n + ' stacks', t: `+{} ${e.n} stack`, v: [1, 1], int: 1, ty }; }
   if (e.k) AFFIX['w_' + k] = k === 'dark' ? { n: 'Darkness life', t: '+{}% Darkness life limit', v: [1.2, 4], ty } : { n: 'Slow strength', t: '+{}% Slow strength', v: [4, 11], ty }; }
-// which types drop for a class, and how often one comes compared to the others. Nobody finds Poison yet
-export const TYW = { test: { phys: 1, fire: 1, light: 1 }, boiler: { fire: 6, phys: 3, shad: 1 }, bell: { light: 6, phys: 3, cold: 2, shad: 1 }, jack: { phys: 1, fire: 1 }, lamp: { shad: 6, phys: 3, fire: 1 } };
+// which types drop for a class, and how often one comes compared to the others
+export const TYW = { test: { phys: 1, fire: 1, light: 1 }, boiler: { fire: 6, phys: 3, shad: 1 }, bell: { light: 6, phys: 3, cold: 2, shad: 1 }, jack: { phys: 1, fire: 1 }, lamp: { shad: 6, phys: 3, fire: 1 }, scrap: { phys: 3, cold: 3, pois: 3 }, hive: { pois: 8, phys: 2 } };
 // the type of every spell; the second part is for a path that changes it (null: no damage, no type)
 export const SPT = {
   vent: ['fire'], schain: ['fire', { 0: 'phys', 1: 'phys' }], swallow: ['fire', { 2: 'phys' }], chimney: [null, { 1: 'shad' }], forge: ['fire', { 2: null }], melt: ['fire'],
   shackle: ['light', { 2: 'cold' }], toll: ['light', { 0: 'shad', 1: 'cold' }], hour: [null, { 0: 'light', 2: 'light' }], hush: [null], rewind: ['light', { 1: 'cold' }], slowd: [null],
   legs: ['phys'], kickb: ['phys', { 2: 'fire' }], ptrail: ['fire'], skysh: ['phys', { 0: 'fire' }], lastb: [null, { 0: 'fire' }],
+  wthrow: ['phys'], wake: ['phys'], fluid: ['phys'], parts: ['phys'], aboard: ['phys'], // Big Tom does the damage of the fluid that is in him, see tomTy in game.js
+  stingr: ['phys'], swarm: ['pois'], wshell: [null, { 0: 'pois', 1: 'pois' }], hnest: ['pois'], hqueen: ['pois'],
   thrust: ['phys'], snuff: [null, { 2: 'shad' }], wick: ['shad'], flashp: [null, { 2: 'shad' }], blkout: [null, { 0: 'shad', 1: 'fire' }],
 };
 // what every class gets back for spells that can no longer crit, at level 100
-export const SPX = { test: .3, boiler: .4, bell: .35, jack: .35, lamp: .5 };
+export const SPX = { test: .3, boiler: .4, bell: .35, jack: .35, lamp: .5, scrap: .4, hive: .4 };
 export const OIL_SHAD = 30; // % more Shadow damage at full oil
 // how many stats an item has at its level; from level 100 a stat can rarely come twice
 export const ITEM_MAX = 100, STATS_AT = [[100, 7], [70, 6], [50, 5], [30, 4], [20, 3], [10, 2], [1, 1]], statsAt = l => STATS_AT.find(q => l >= q[0])[1], DOUBLE = .075, DBL_MORE = .35, DBL_AT = [[20, 2], [40, 3], [60, 4], [80, 5], [100, 6], [150, 7]];
 // stats a class cannot use never roll for it
-export const NO_USE = { test: [], boiler: ['summon'], bell: [], jack: ['summon'], lamp: [] };
+export const NO_USE = { test: [], boiler: ['summon'], bell: [], jack: ['summon'], lamp: [], scrap: [], hive: [] }, SUMC = ['scrap', 'hive']; // SUMC: the classes that live from their summons
+// ---- Big Tom ---- hp: his life compared to yours, dead: seconds until you can wake him again, grow: how much each kill gives, up to cap; light: more damage without fluid. T: seconds for one attack, hit: when in the attack it lands, m: damage, r: reach or size of the blast
+export const TOM = { hp: 3, dead: 10, grow: .01, cap: .5, light: .2, reg: .01, up: .12, ab: 1.4, ef: 3, reach: 12,
+  wp: [{ k: 'hammer', n: 'Hammer', T: 1.7, hit: .56, m: 3.3, r: 2.3, d: 2.1, stun: .6 }, { k: 'bardiche', n: 'Bardiche', T: 1.1, hit: .5, m: 1.8, r: 3.3, arc: 1.5 }, { k: 'cannon', n: 'Cannon', T: 1.35, hit: .22, m: 2.1, r: 1.7, d: 7 }],
+  fl: [{ n: 'Empty', ty: 'phys' }, { n: 'Cold', ty: 'cold' }, { n: 'Poison', ty: 'pois' }, { n: 'Cold and Poison', ty: 'pois' }] };
+// ---- the wasps ---- max: how many, every: seconds for a new one, m: damage of one sting, T: seconds between two stings
+export const HIVE = { max: 20, every: 1.6, m: .17, T: 1, reach: 9, queen: 10 };
 // What Hank and Angry Hank drop. Mustache Fluid: what you have when your life is almost gone. Hank's Mustache: what every kill in a wave gives, up to max kills. boss = how many kills a boss counts for
 export const HSTA = { small: .5, move: .4, evade: .3, max: 100, boss: 10, size: .006, hp: .01, red: .002 };
 export const POWERS = {
@@ -103,6 +114,8 @@ export const POWERS = {
   hat: ['The Ringmaster', 'Mercenaries attack 40% faster.'], goggles: ['Clockmaker\u2019s Eye', 'Critical hits refill 6 steam.'], helm: ['Bottled Inferno', 'Enemies near you catch fire and take {{60|burn}}.'], duster: ['Fang of the Smogwalker', 'After taking a hit, gain +35% move speed for 2 seconds.'], weave: ['Storm in a Bottle', 'Lightning strikes a nearby enemy every 1.5 seconds for {{200|storm}}.'], cuirass: ['Boilermaster\u2019s Plate', 'Dropping below 35% life releases a steam blast that does {{250|plate}} (every 15s).'],
   gloves: ['The Stopped Hour', 'Spells recharge 25% faster.'], gauntlet: ['Hand of Industry', 'Gathering is twice as fast.'], boots: ['Hellwalker\u2019s Compass', 'Leave a trail of fire behind you that does {{140|zone}}.'], greaves: ['The Immovable', 'Take 20% less damage while standing still.'], cog: ['Heart of the Engine', '+20% damage while above half steam.'], valve: ['Endless Pressure', 'Kills refill 12 steam.'], lucky: ['The Thirteenth Leaf', 'Monsters drop twice as many items.'], heart: ['Second Heart', 'Once per wave, survive a killing blow at 40% life.'], t_blade: ['The Last Word', 'Every 5th basic attack hit does double damage: {{200|hit}}.'], t_shells: ['Last Round', 'Every 5th basic attack hit does double damage: {{200|hit}}.'], t_crown: ['Kingslayer', 'Bosses do 20% less damage to you.'], t_horn: ['The Loudest Voice', 'Every spell also sends a shockwave around you that does {{80|wave}}.'], t_sand: ['Borrowed Time', 'Casting a spell makes you 35% faster for 2 seconds.'], t_shield: ['The Unbroken', 'Blocks one melee hit every 8 seconds.'], t_bullet: ['Miss Fortune', '25% of shots that hit you do nothing.'], t_anchor: ['Dead Weight', 'After a slow, stun or root you are immune to them for 5 seconds.'], t_burr: ['Bed of Nails', 'Monsters that hit you up close are stunned for half a second.'], t_skull: ['Grave Robber', 'Kills have a 10% chance to heal 15% of your life.'], t_moss: ['Green Mercy', 'Regeneration is doubled while you are below half life.'], t_dice: ['Snake Eyes', 'Bosses and elites drop one more item.'], coil: ['Perpetual Motion', 'Casting a spell has a 30% chance to reset its cooldown.'],
   t_fluid: ['Mustache Fluid', `The less life you have, the smaller you get. You run up to ${Math.round(HSTA.move * 100)}% faster and evade up to ${Math.round(HSTA.evade * 100)}% of all hits.`],
+  c_s1: ['Spare Arm', 'Big Tom\u2019s attacks have a 25% chance to hit a second time.'], c_s2: ['Engine Block', 'Big Tom has 50% more life and repairs himself three times as fast.'], c_s3: ['Mixer Valve', 'After Switch Fluid or Spare Parts, Big Tom attacks 40% faster for 5 seconds.'], c_s4: ['Captain\u2019s Seat', 'All Aboard lasts 5 seconds longer, and you do 20% more damage inside.'],
+  c_h1: ['Queen Cell', 'You can have 5 more wasps.'], c_h2: ['Venom Sac', 'Your wasps cause Toxicity twice as often.'], c_h3: ['Wax Press', 'Wax Shell does not use up any wasps.'], c_h4: ['Royal Crown', 'The Queen stays 5 seconds longer and does 30% more damage.'],
   c_l1: ['Black Candle', 'Snuff is 30% wider and lasts 3 seconds longer.'], c_l2: ['New Moon', 'Each kill during Blackout makes it last 1 second longer, up to 6.'], c_l3: ['Twin Flame', 'Thrusts from the dark stab a second time for {{40|twin}}.'], c_l4: ['Golden Oil', 'Your oil never drops below half.'],
   c_j1: ['Double Load', '2 more shots before a reload.'], c_j2: ['Slow Match', 'Powder Trail burns twice as long.'], c_j3: ['Recoil Piston', 'Kickback is ready twice as fast.'], c_j4: ['Iron Feather', 'The flight bonus grows 50% faster and goes up to +150%.'],
   c_r1: ['Cathedral Bell', 'Toll rings a second time for {{60|toll2}}.'], c_r2: ['Tuning Fork', 'Your bell also marks monsters within 3m of the ones you hit.'], c_r3: ['Mainspring', 'When a marked monster dies, every spell gets 1 second back, not just one.'], c_r4: ['Winding Key', 'Rewind also takes the monster closest to your target.'],
@@ -161,7 +174,19 @@ Object.assign(SKILLS, {
 export const LSPELLS = [['snuff', 'KeyQ', 'Q'], ['wick', 'KeyR', 'R'], ['flashp', 'KeyF', 'F'], ['blkout', 'KeyV', 'V']];
 export const LPOW = { fist: 'Thrusts stun for 1 second.', axe: 'Each thrust throws a cutting wave.', hammer: 'Thrusts from the dark explode.', cog: '+20% damage while you are in the dark.', valve: 'Kills give 12 oil.', goggles: 'Critical hits of your basic attack give 6 oil.' };
 export const LAFF = { regen: '+{}% oil duration' };
-export const CLASSES = { test: { n: 'TestClass', d: 'The original hero. His Core is his gun. Runs on steam.' }, boiler: { n: 'Boilerheart', d: 'Close-range fire mage and tank. Getting hit fills him with Heat. Heat protects him and fuels his spells. Each kill heals him.' }, bell: { n: 'Bellringer', d: 'Melee controller. Every hit leaves a bell mark that slows. Spend the marks on his spells. Marked monsters that die cut a cooldown.' }, jack: { n: 'Powderjack', d: 'Long-range gunner with shotguns for legs. High damage, low life. Flying makes his next shot stronger. Double damage to a lone target.' }, lamp: { n: 'Lamplighter', d: 'Assassin with a lantern for a head. Hides in the dark, then kills with one huge hit. Oil gives critical chance and Shadow damage.' } };
+// ---- Scrapfather. Big Tom fights for him: one machine with three fluids and three weapons. ----
+Object.assign(SKILLS, {
+  wthrow: ['Wrench Throw', 'Throw your wrench. Big Tom attacks the monster it hits.', 1, 2], wake: ['Wake Up', 'Wakes Big Tom. He fights for you until he breaks. If he is awake, he jumps where you aim and slams the ground.', 5, 2], fluid: ['Switch Fluid', 'Big Tom changes his fluid: empty, Cold, then Poison. The new one sprays out all around him. Empty, he does Physical damage, 20% more of it.', 5, 2], parts: ['Spare Parts', 'Big Tom changes his weapon: the hammer stuns, the bardiche cuts everyone in front, the cannon shoots. His next hit does double damage.', 5, 2], aboard: ['All Aboard', 'Climb inside Big Tom and drive him. You are the summon now: everything that helps summons helps you. You cannot die inside. Press it again to climb out.', 5, 2] });
+export const SSPELLS = [['wake', 'KeyQ', 'Q'], ['fluid', 'KeyR', 'R'], ['parts', 'KeyF', 'F'], ['aboard', 'KeyV', 'V']];
+export const SPOW = { cog: '+20% damage while you are inside Big Tom.', valve: 'Kills repair 3% of Big Tom\u2019s life.', goggles: 'Critical hits of your basic attack cut all cooldowns by 0.3 seconds.' };
+export const SAFF = { regen: '+{}% life for Big Tom' };
+// ---- Hivekeeper. His body is a hive: the wasps come by themselves, fight for him, and some spells use them up. ----
+Object.assign(SKILLS, {
+  stingr: ['Stinger', 'Shoot a stinger. Your wasps attack the monster it hits.', 1, 2], swarm: ['Swarm', 'All your wasps dive on the place you aim at. Each one that hits also poisons.', 5, 2], wshell: ['Wax Shell', 'Up to 5 wasps turn into wax and shield you.', 5, 2], hnest: ['Nest', 'A strong poison curse on one monster. When it dies, the curse jumps to 3 monsters close to it.', 5, 2], hqueen: ['The Queen', 'A giant wasp fights for you. She lays a new wasp every second, and you can have 10 more of them.', 5, 2] });
+export const HSPELLS = [['swarm', 'KeyQ', 'Q'], ['wshell', 'KeyR', 'R'], ['hnest', 'KeyF', 'F'], ['hqueen', 'KeyV', 'V']];
+export const HPOW = { cog: '+20% damage while you have 15 wasps or more.', valve: 'Kills have a 25% chance to hatch a wasp.', goggles: 'Critical hits of your basic attack hatch a wasp.' };
+export const HAFF = { regen: '+{}% wasp hatching speed' };
+export const CLASSES = { test: { n: 'TestClass', d: 'The original hero. His Core is his gun. Runs on steam.' }, boiler: { n: 'Boilerheart', d: 'Close-range fire mage and tank. Getting hit fills him with Heat. Heat protects him and fuels his spells. Each kill heals him.' }, bell: { n: 'Bellringer', d: 'Melee controller. Every hit leaves a bell mark that slows. Spend the marks on his spells. Marked monsters that die cut a cooldown.' }, jack: { n: 'Powderjack', d: 'Long-range gunner with shotguns for legs. High damage, low life. Flying makes his next shot stronger. Double damage to a lone target.' }, lamp: { n: 'Lamplighter', d: 'Assassin with a lantern for a head. Hides in the dark, then kills with one huge hit. Oil gives critical chance and Shadow damage.' }, scrap: { n: 'Scrapfather', d: 'A small old man with one giant machine. Big Tom changes his weapon and his fluid, and you can climb inside him. Element effects happen three times as often.' }, hive: { n: 'Hivekeeper', d: 'His body is a beehive. A swarm of poison wasps fights for him, and every poisoned monster that dies gives him one more.' } };
 export const RSPELLS = [['shackle', 'KeyQ', 'Q'], ['toll', 'KeyR', 'R'], ['hour', 'KeyF', 'F'], ['hush', 'KeyC', 'C'], ['rewind', 'KeyX', 'X'], ['slowd', 'KeyV', 'V']];
 export const RPOW = { cog: '+20% damage to marked monsters.', valve: 'Kills cut all cooldowns by 1 second.', goggles: 'Critical hits of your basic attack cut all cooldowns by 0.3 seconds.' };
 export const RAFF = { regen: '+{}% bell mark duration' };
@@ -175,14 +200,15 @@ export const PASSIVES = {
   boiler: [['Medic', '#6fe0a0', ['hpregen', 'wavehp', 'leech', 'hithp', 'swind']], ['Fighter', '#ff7a5a', ['mrate', 'cleave', 'hp', 'armor', 'speed']], ['Stoker', '#ffb04c', ['bfire', 'melee', 'bgain', 'bred', 'bcd', 'gcrit']], ['Commander', '#d9a0ff', ['mhp', 'mdmg', 'mrally', 'mgath', 'mrevive']], ['Prospector', '#c9cf6a', ['gwood', 'gstone', 'giron', 'magf', 'thunter']]],
   bell: [['Medic', '#6fe0a0', ['hpregen', 'wavehp', 'leech', 'hithp', 'swind']], ['Fighter', '#ff7a5a', ['mrate', 'cleave', 'hp', 'armor', 'speed']], ['Keeper', '#6fe3dc', ['rspell', 'melee', 'rmark', 'rslow', 'rcd', 'gcrit']], ['Commander', '#d9a0ff', ['mhp', 'mdmg', 'mrally', 'mgath', 'mrevive']], ['Prospector', '#c9cf6a', ['gwood', 'gstone', 'giron', 'magf', 'thunter']]],
   jack: [['Medic', '#6fe0a0', ['hpregen', 'wavehp', 'leech', 'hithp', 'swind']], ['Survivor', '#7ec8ff', ['hp', 'armor', 'speed', 'pcd', 'gcrit']], ['Gunner', '#ffb35c', ['pspell', 'rate', 'pfly', 'pmag', 'prel']], ['Commander', '#d9a0ff', ['mhp', 'mdmg', 'mrally', 'mgath', 'mrevive']], ['Prospector', '#c9cf6a', ['gwood', 'gstone', 'giron', 'magf', 'thunter']]],
+  scrap: [], hive: [],
   lamp: [['Medic', '#6fe0a0', ['hpregen', 'wavehp', 'leech', 'hithp', 'swind']], ['Survivor', '#7ec8ff', ['hp', 'armor', 'speed', 'mrate', 'gcrit']], ['Assassin', '#ffcf6a', ['lspell', 'lcrit', 'loil', 'lhide', 'lcd']], ['Commander', '#d9a0ff', ['mhp', 'mdmg', 'mrally', 'mgath', 'mrevive']], ['Prospector', '#c9cf6a', ['gwood', 'gstone', 'giron', 'magf', 'thunter']]],
 };
-export const BASIC = { test: null, boiler: null, bell: null, jack: 'legs', lamp: 'thrust' };
+export const BASIC = { test: null, boiler: null, bell: null, jack: 'legs', lamp: 'thrust', scrap: 'wthrow', hive: 'stingr' };
 export const PICON = { gun: 'revolver', rate: 'gatling', sregen: 'valve', gcrit: 'goggles', tank: 'weave', melee: 't_blade', mrate: 'gloves', cleave: 's_axe', hp: 'heart', armor: 'cuirass', speed: 'boots', hpregen: 't_moss', wavehp: 's_band', leech: 't_skull', hithp: 'duster', swind: 'helm', mhp: 't_shield', mdmg: 'rifle', mrally: 'hat', mgath: 'gauntlet', mrevive: 's_key', gwood: 'wood', gstone: 'stone', giron: 'iron', magf: 't_dice', thunter: 's_box', bfire: 's_flame', bgain: 'coal', bred: 'greaves', bcd: 's_gauge', rspell: 's_bell', rmark: 't_sand', rslow: 't_anchor', rcd: 's_spring', pspell: 't_shells', pfly: 's_feather', pmag: 'blunder', prel: 'cog', pcd: 's_fuse', lspell: 't_blade', lcrit: 'lucky', loil: 's_oil', lhide: 's_moon', lcd: 's_candle' };
 // the four spell keys and the level that opens each one
 export const KEYS4 = ['Q', 'R', 'F', 'V'], SLOT_LVL = [1, 5, 10, 15];
 // the level that opens each spell, by its letter in the class lists
-export const KEY_LVL = { Q: 1, R: 5, F: 10, C: 12, X: 13, V: 15 }, CSPELLS = { boiler: BSPELLS, bell: RSPELLS, jack: JSPELLS, lamp: LSPELLS, test: [] };
+export const KEY_LVL = { Q: 1, R: 5, F: 10, C: 12, X: 13, V: 15 }, CSPELLS = { boiler: BSPELLS, bell: RSPELLS, jack: JSPELLS, lamp: LSPELLS, scrap: SSPELLS, hive: HSPELLS, test: [] };
 export const DUMMY = { n: 'Training Dummy', hp: 1, dmg: 0, spd: 0, r: .5, range: 0, pow: 1, kind: 'mech', ai: 'dummy', mass: 1e6, h: 1.9, step: 1 };
 // speeds in m/s. pow = threat cost used to build a wave
 export const EN = {
@@ -417,6 +443,40 @@ export const PATHS = {
     ['Dragon Breath', n => `Every shot sets monsters on fire for ${dm(70 + 12 * pn(n), 'burn')} and does full damage at any distance.`],
     ['Gun Dance', n => `You move ${40 + 4 * pn(n)}% faster and shoot by yourself at the closest monster. Hold the attack to aim yourself.`],
     ['Four Barrels', n => `Every shot also fires behind you and to both sides, for ${dm(50 + 8 * pn(n), 'legs')}.`]],
+  // ---- Scrapfather ----
+  wake: [
+    ['Twin Toms', n => `Two smaller Toms fight for you. Each one has ${60 + 4 * pn(n)}% of the damage and life.`],
+    ['Heavy Steps', n => `Every step Big Tom takes shakes the ground and does ${dm(35 + 8 * pn(n), 'sum')} around him.`],
+    ['Guard Dog', n => `Big Tom taunts every monster near him, and he takes ${50 + 4 * pn(n)}% of the damage that would hit you.`]],
+  fluid: [
+    ['Leaking Tank', n => `Big Tom leaves a trail of fluid where he walks. It stays 4s and does ${dm(50 + 10 * pn(n), 'sum/s')}. Empty, it is hot oil that does Physical damage.`],
+    ['Both Taps', n => `Cold and Poison run at the same time. Every hit does both, each with ${60 + 4 * pn(n)}% of the damage.`],
+    ['Pressure Blast', n => `The spray reaches 60% farther, always causes its effect${pn(n) ? ` and does ${20 * pn(n)}% more damage` : ''}.`]],
+  parts: [
+    ['Master Smith', n => `Every weapon gets better. The hammer stuns ${P1(.8 + .15 * pn(n))}s longer, the bardiche cuts all around him, and the cannon shoots 3 balls with ${50 + 5 * pn(n)}% damage each.`],
+    ['Quick Hands', n => `The next 3 hits after a switch do double damage, not only the first.${pn(n) ? ` They do ${10 * pn(n)}% more.` : ''}`],
+    ['Throw It Away', n => `Big Tom throws the old weapon at the monsters before he takes the new one. It does ${dm(300 + 60 * pn(n), 'sum')} around it.`]],
+  aboard: [
+    ['Full Steam', n => `You run ${20 + 4 * pn(n)}% faster inside, and every monster you run into takes ${dm(80 + 20 * pn(n), 'sum')} and flies away.`],
+    ['Eject', n => `At the end you fly out and Big Tom explodes for ${dm(600 + 120 * pn(n), 'sum')}. Then he is rebuilt at once, with full life.`],
+    ['Overtime', n => `Each kill adds ${P1(.5 + .1 * pn(n))}s, up to 15s more.`]],
+  // ---- Hivekeeper ----
+  swarm: [
+    ['Poison Cloud', n => `The swarm leaves a poison cloud for 4s. It does ${dm(100 + 20 * pn(n), 'sum/s')}.`],
+    ['Relentless', n => `Every wasp flies on to 2 more monsters and does ${60 + 6 * pn(n)}% of the damage to them.`],
+    ['Last Sting', n => `The wasps explode when they hit and are gone. They do ${150 + 30 * pn(n)}% more damage, and the explosions also hit the monsters next to them.`]],
+  wshell: [
+    ['Honey Armor', n => `While you have the shield, monsters that hit you are slowed by 40% and take ${dm(100 + 20 * pn(n), 'sum')}.`],
+    ['Burst Comb', n => `When the shield breaks or ends, it explodes for ${dm(60 + 12 * pn(n), 'sum')} for every wasp in it.`],
+    ['Royal Jelly', n => `Every wasp it uses also heals you for ${P1(3 + .6 * pn(n))}% of your max life.`]],
+  hnest: [
+    ['Ripening', n => `The poison gets ${30 + 5 * pn(n)}% stronger every second.`],
+    ['Big Family', n => `The curse jumps to ${4 + Math.floor(n / 2)} monsters and lasts ${P1(1 + .5 * pn(n))}s longer.`],
+    ['Honey Trap', n => `The monster takes ${50 + 6 * pn(n)}% more Poison damage from everything, and your wasps attack it first.`]],
+  hqueen: [
+    ['Two Queens', n => `Two Queens come. Each one does ${60 + 5 * pn(n)}% of the damage.`],
+    ['Royal Guard', n => `While the Queen is here, your wasps do ${50 + 10 * pn(n)}% more damage and sting 30% faster.`],
+    ['Long Live the Queen', n => `Each kill keeps her here ${P1(.5 + .1 * pn(n))}s longer, up to 15s more.`]],
   // ---- Lamplighter ----
   snuff: [
     ['Walking Shadow', n => `The darkness follows you, but it is ${35 - 5 * pn(n)}% smaller.`],

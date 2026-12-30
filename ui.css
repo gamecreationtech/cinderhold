@@ -154,3 +154,11 @@ button.pk,button.quiet.pk{border-color:var(--gold);background:#5a3a14;color:#ffe
 .mnl{display:flex;justify-content:space-between;color:#a8987c;font-size:var(--t2)}.mnb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 14px}.mnb button{display:grid;gap:1px;padding:8px}.mnb small{color:#b3a489;font-weight:500;font-size:var(--t2)}.mnb .on{border-color:#ffc98a}.mnt{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 22px}.mnt div{display:flex;justify-content:space-between}
 @media(max-width:700px){.mne{grid-template-columns:1fr 1fr;gap:8px}.mne b{grid-column:1/3;grid-row:1;font-size:32px}.mne>div{justify-content:center}.mne>div:last-child{justify-content:center}.touch .mne button{min-width:50px}.mnb button{padding:6px 3px;font-size:var(--t2)}}
 .pan.moon .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:700px){.pan.moon .tiles b{font-size:var(--t3)}}
+
+.svc i.scrap,.who i.scrap,.cls i.scrap{background-image:url(a/doll_s.webp)}.svc i.hive,.who i.hive,.cls i.hive{background-image:url(a/doll_h.webp)}.svc i.scrap,.who i.scrap{background-position:50% 4%;background-size:210% auto}.svc i.hive,.who i.hive{background-position:50% 4%;background-size:210% auto}
+.dolls{background:url(a/doll_s.webp) 50% 24px/auto 470px no-repeat,radial-gradient(#3b2410,#0c0806 72%)!important}.dollh{background:url(a/doll_h.webp) 50% 18px/auto 480px no-repeat,radial-gradient(#26330f,#0c0806 72%)!important}
+#title .b.wide:has(.cls){width:min(1500px,90vw)}.cls{grid-template-columns:repeat(6,minmax(0,1fr))}.cls i{height:min(330px,40vh);background-size:auto 96%}#title .cls button{padding:0 10px 14px}.cls span{font-size:clamp(13px,1.05vw,17px);min-height:7em}.cls s svg{width:30px;height:30px}
+@media(max-width:1100px){.cls{grid-template-columns:repeat(3,minmax(0,1fr))}.cls i{height:19vh}.cls span{font-size:13px}#title .cls button{padding-bottom:8px}.cls span{min-height:0}}
+.touch .cls{grid-template-columns:repeat(6,minmax(150px,1fr))}.touch .cls i{height:min(130px,32vh)}
+@media(orientation:portrait){.touch .cls{grid-template-columns:repeat(2,minmax(0,1fr))}.touch .cls i{height:min(150px,13vh)}}
+@media(max-width:700px) and (orientation:portrait){.touch .cls i{height:min(96px,12vh)!important}.touch .cls span{font-size:11.5px}.touch .cls s svg{width:17px;height:17px}}
