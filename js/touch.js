@@ -37,7 +37,7 @@ function cast(h) { const P = M.P, t = spellAim(h); I.aim = t; I.wx = t.x; I.wy =
 /* the buttons follow the skill bar of the class */
 const RING = [[182, 118], [151, 118], [120, 118], [89, 118]];
 export function sync() {
-  if (!I.touch) return; const L = UI.barNow(), k = L.map(s => s.icon + s.key + (s.off === 2)).join(); const box = $('tbs'); if (k !== key) { key = k; reset(); btns = []; box.innerHTML = ''; let n = 0;
+  if (!I.touch) return; const L = UI.barNow(), k = L.map(s => s.icon + s.key + (s.off === 2)).join(); const box = $('tbs'); if (k !== key) { key = k; const s0 = stick, m0 = I.sm; reset(); stick = s0; I.sm = m0; draw(); /* the buttons can change while you walk */ btns = []; box.innerHTML = ''; let n = 0;
     L.forEach((s, i) => { if (s.key === 'Passive') { const p = $('tpas'); p.innerHTML = s.icon; p.onclick = () => UI.tapTip('s', i, p); return; } const el = document.createElement('button'); el.className = 'tbn' + (s.key === 'LMB' ? ' big' : '') + (s.off === 2 ? ' lk' : ''); el.innerHTML = `${s.icon}<em></em>${s.key.length === 1 && UI.keyNo(s.key) ? `<kbd>${UI.keyNo(s.key)}</kbd>` : ''}<u></u>`; if (s.key !== 'LMB') { const [a, r] = RING[n++], q = a * Math.PI / 180; el.style.right = 14 - Math.cos(q) * r + 18 + 'px'; el.style.bottom = 14 + Math.sin(q) * r + 18 + 'px'; } box.append(el); const b = { el, i, s }; btns.push(b); bind(b); }); }
   for (const b of btns) { const s = L[b.i]; if (!s) continue; const t = `scaleY(${Math.min(1, s.cd)})`; if (b.t !== t) { b.t = t; b.el.querySelector('em').style.transform = t; } if (b.x !== s.text) { b.x = s.text; b.el.lastChild.textContent = s.text; } const o = s.off && s.off !== 2; if (b.o !== o) { b.o = o; b.el.classList.toggle('off', !!o); } }
 }

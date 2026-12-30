@@ -1,6 +1,10 @@
 // The change log. Newest version first: [title, date, [[heading, [lines]]]]
-export const VER = 'Beta 2.7';
+export const VER = 'Beta 2.8';
 export const LOG = [
+  ['Beta 2.8', 'December 2026', [
+    ['The Illusionist: new Nightmare', ['The Nightmare is a third bigger, and his claws and his bite reach further.', 'While you are the Nightmare, your other three keys are new spells. They are ready every time you change.', 'BOO!: an even bigger Nightmare rises behind you and screams. Everything around you is Petrified.', 'Bad Nightmares: 8 small nightmares come out and attack everyone.', 'Stay With Me: takes you and one monster into another world for 10 seconds, alone. Time stops outside, and you do 50% more damage to it.', 'These spells need no points. They get stronger with The Real Me.']],
+    ['New effect: Petrified', ['It has all the effects of Fear, but the monster cannot move at all.', 'Bosses are Petrified for a quarter of the time.']],
+  ]],
   ['Beta 2.7', 'December 2026', [
     ['New class: The Illusionist', ['A weak old beggar from another world, with very strong Shadow spells.', 'New effect, Fear: monsters walk around, do not see you and do not attack. They take 30% more Shadow damage.', '8 spells, more than any other class. You choose which 4 go on Q, R, F and V.', 'Boo, Paper Man, Panic, Sheep Trick, Wrong Face, Bad Dream and Closing Room.', 'The Real Me: he becomes the Nightmare. Wide claws, half the damage taken, and he eats small monsters whole to heal.', 'Passive: after Fear, monsters still do not see you for 1 second, and your first hit is a sure critical.']],
     ['For him', ['24 paths, 72 upgrades, 10 passives and 5 Cores.', 'You need a new hero to play him. Your old heroes did not change.']],

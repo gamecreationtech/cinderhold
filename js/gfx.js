@@ -42,6 +42,13 @@ void main(){ vec2 s=cam+(vec2(uv.x,1.-uv.y)-.5)*size; vec2 q=vec2(s.x/${ISO_X.to
 precision highp float; in vec2 uv; layout(location=0) out vec4 C; layout(location=1) out vec4 X; uniform vec2 cam,size; uniform float t; uniform sampler2D g0; ${NOISE}
 void main(){ vec2 s=cam*.86+(vec2(uv.x,1.-uv.y)-.5)*size; vec2 w=vec2(vn(s*.0045+vec2(t*.05,3.)),vn(s*.0045+vec2(9.,-t*.045)))-.5; vec2 T=vec2(3200.,1920.); vec2 a=(s+w*46.+vec2(t*15.,-t*3.))/T, b=(s*.93-w*46.+vec2(t*24.+1300.,t*2.+700.))/T;
  vec3 c=mix(texture(g0,a).rgb,texture(g0,b).rgb,smoothstep(.42,.6,fbm(s*.0016+vec2(t*.02,0.)))); float h=dot(c,vec3(.4,.35,.25)); c=pow(c,vec3(1.75))*(.50+.42*h); C=vec4(c,1.); X=vec4(.5,.80,.26,1.); }`);
+  // the other world of the Nightmare: a dark cracked floor that ends in mist
+  P.void = prog(FSQ, `#version 300 es
+precision highp float; in vec2 uv; layout(location=0) out vec4 C; layout(location=1) out vec4 X; uniform vec2 cam,size,cen; uniform float t,rad,k; ${NOISE}
+void main(){ vec2 s=cam+(vec2(uv.x,1.-uv.y)-.5)*size; vec2 q=vec2(s.x/${ISO_X.toFixed(5)},s.y/${ISO_Y.toFixed(5)}); vec2 w=vec2(q.x+q.y,q.y-q.x)*.5, p=w-cen; float d=length(p), n=fbm(w*.55+vec2(t*.12,-t*.07));
+ vec3 f=vec3(.17,.13,.24)*(.35+1.1*fbm(w*1.25)); float cr=1.-smoothstep(0.,.035,abs(vn(w*.85+vn(w*2.1)*.5)-.5)); float pu=.55+.45*sin(t*1.7-d*1.1); f=mix(f,vec3(.02,.01,.04),cr*.7); vec3 g=vec3(.45,.14,.95)*cr*pu*.75;
+ float e=smoothstep(rad-1.1,rad+1.3,d+(n-.5)*2.4); vec3 mist=vec3(.10,.035,.20)*pow(n,2.)*2.2*exp(-max(0.,d-rad)*.16); float rm=exp(-pow((d-rad)*1.5+(n-.5)*2.,2.));
+ vec3 c=mix(f+g,mist,e)+vec3(.38,.10,.85)*rm*(.35+.5*n); float em=mix(cr*pu*.8,.75,e)+rm*.7; C=vec4(c*k,1.); X=vec4(.5,.80,clamp(em,0.,1.),1.); }`);
   P.sprite = prog(`#version 300 es
 layout(location=0) in vec4 pr; layout(location=1) in vec4 lo; layout(location=2) in vec4 mt; layout(location=3) in vec4 uvr; layout(location=4) in vec4 tint; layout(location=5) in vec4 par;
 uniform vec2 cam,size; out vec2 uv; flat out vec4 tn; flat out vec4 pa; void main(){ vec2 k=vec2(gl_VertexID&1,(gl_VertexID>>1)&1); vec2 l=lo.xy+lo.zw*k; vec2 p=pr.xy+vec2(mt.x*l.x+mt.y*l.y,mt.z*l.x+mt.w*l.y); vec2 c=(p-cam)/size*2.; gl_Position=vec4(c.x,-c.y,0.,1.); uv=mix(uvr.xy,uvr.zw,k); tn=tint; pa=par; }`,
@@ -134,6 +141,7 @@ export function mesh(at, kind, yaw, pitch, roll, ph, sc, flap = .5) { const h = 
   gl.bindFramebuffer(gl.READ_FRAMEBUFFER, M3.ms); for (let i = 0; i < 2; i++) { gl.readBuffer(gl.COLOR_ATTACHMENT0 + i); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, at.fb[i]); gl.blitFramebuffer(0, 0, at.w, at.h, 0, 0, at.w, at.h, gl.COLOR_BUFFER_BIT, gl.NEAREST); } gl.disable(gl.SCISSOR_TEST); at.f = [0, 0, at.w, at.h, at.w / 2, at.h / 2]; at.k = 2 * hx / at.w; return at; }
 export function meshFree(at) { if (!at.c) return; gl.deleteTexture(at.c); gl.deleteTexture(at.n); at.fb.forEach(f => gl.deleteFramebuffer(f)); at.c = at.n = null; }
 export function begin(t, worldSize) {
+  if (look.void) { const v = look.void; time = t; pN = lN = sN = 0; slots = []; gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); go(fb.g.f, PW, PH); gl.useProgram(P.void.p); camU(P.void); gl.uniform1f(P.void.u.t, t % 1000); gl.uniform2f(P.void.u.cen, v.x, v.y); gl.uniform1f(P.void.u.rad, v.r); gl.uniform1f(P.void.u.k, v.k); gl.bindVertexArray(vaoE); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); return; }
   if (look.sky) { time = t; pN = lN = sN = 0; slots = []; gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); go(fb.g.f, PW, PH); gl.useProgram(P.sky.p); camU(P.sky); gl.uniform1f(P.sky.u.t, t % 4000); bindT(0, look.sky, P.sky.u.g0); gl.bindVertexArray(vaoE); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); return; }
   time = t; pN = lN = sN = 0; slots = []; gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); go(fb.g.f, PW, PH); gl.useProgram(P.ground.p); camU(P.ground); gl.uniform1f(P.ground.u.t, t % 1000); gl.uniform1f(P.ground.u.world, worldSize); gl.uniform1f(P.ground.u.del, look.del); { const [a, b, e, r] = look.pool; gl.uniform3fv(P.ground.u.pA, a); gl.uniform3fv(P.ground.u.pB, b); gl.uniform1f(P.ground.u.pE, e); gl.uniform3fv(P.ground.u.pR, r || [b[0] * .8, b[1] * .8, b[2] * .8]); }
   ['g0', 'g1', 'g2', 'g3', 'n0', 'n1', 'n2', 'n3'].forEach((n, i) => bindT(i, groundTex[i], P.ground.u[n])); bindT(8, splatTex, P.ground.u.splat); gl.bindVertexArray(vaoE); gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -148,7 +156,7 @@ export function sprite(at, f, sx, sy, r, g, b, a, flash, emis, shadow, m0, m1, m
 export function light(sx, sy, h, rad, r, g, b, i) { if (lN >= MAXL || i <= .001) return; if (sx + rad < view.x - view.w / 2 || sx - rad > view.x + view.w / 2 || sy + rad * .75 < view.y - view.h / 2 || sy - rad * .75 > view.y + view.h / 2) return; const o = lN++ * LF; lBuf[o] = sx; lBuf[o + 1] = sy; lBuf[o + 2] = h; lBuf[o + 3] = rad; lBuf[o + 4] = r; lBuf[o + 5] = g; lBuf[o + 6] = b; lBuf[o + 7] = i; }
 // kind: 0 glow 1 smoke 2 streak 3 ring 4 flame 5 slash 6 warn sector 7 warn lane 8 blob 9 beam
 export function part(kind, sx, sy, hw, hh, rot, sq, r, g, b, a, add, seed = 0, ex = 0) { if (pN >= MAXP || a <= .003) return; const o = pN++ * PF, B = pBuf; B[o] = sx; B[o + 1] = sy; B[o + 4] = hw; B[o + 5] = hh; B[o + 6] = rot; B[o + 7] = sq; B[o + 8] = r; B[o + 9] = g; B[o + 10] = b; B[o + 11] = a; B[o + 12] = kind; B[o + 13] = add; B[o + 14] = seed; B[o + 15] = ex; }
-export const POOL0 = [[.05, .10, .03], [.26, .42, .08], 1, [.2, .3, .05]]; export const look = { del: 0, pool: POOL0, sky: null }; // the Delirium look, 0 to 1
+export const POOL0 = [[.05, .10, .03], [.26, .42, .08], 1, [.2, .3, .05]]; export const look = { del: 0, pool: POOL0, sky: null, void: null }; // the Delirium look, 0 to 1
 export const night = { dk: [0, 0, 1, 0], dh: [1e9, 0, 1, 1], bk: 0 }; // darkness: one circle, or the whole map
 export function end(e) {
   flushS(); gl.bindVertexArray(vaoL); go(fb.l.f, fb.l.w, fb.l.h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.blendFunc(gl.ONE, gl.ONE);
