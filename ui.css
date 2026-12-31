@@ -187,3 +187,6 @@ button.pk,button.quiet.pk{border-color:var(--gold);background:#5a3a14;color:#ffe
 
 .mfx b{min-width:64px;text-align:right}.mfx button{min-width:76px}
 .ctab.four{grid-template-columns:repeat(4,1fr)}@media(max-width:480px){.ctab.four{grid-template-columns:1fr 1fr}.mfx>span{width:62px;flex:none}}
+.rbs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 12px}.rbs>*{min-height:44px;min-width:104px}.rbs span{display:grid;place-items:center;border:1px dashed #6b4a22;border-radius:4px;color:#a08b70;font:500 16px "Barlow Condensed",sans-serif}.rbs button[disabled]{opacity:.4}
+
+#title{align-content:safe center;overflow-y:auto}
