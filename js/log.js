@@ -1,4 +1,5 @@
 // The change log. Newest version first: [title, date, [[heading, [lines]]]]
+import { ADVENTURE } from './data.js';
 export const VER = 'Beta 2.12';
 export const LOG = [
   ['Beta 2.12', 'December 2026', [
@@ -157,4 +158,4 @@ export const LOG = [
     ['Artifacts and Links', ['New Bellringer Artifact: Ding Dong. Bells stack up to 3, and the third one explodes as Lightning damage.', 'New Link for every class: Holy Light. The full set shares your healing with everyone near you.', 'Eyes of Satan makes Leg Shot do Fire damage.']],
   ]],
 ];
-export const logHtml = () => LOG.map(([v, d, S]) => `<h3>${v} <small>${d}</small></h3>` + S.map(([h, L]) => `<h4>${h}</h4><ul>${L.map(t => `<li>${t}</li>`).join('')}</ul>`).join('')).join('');
+export const logHtml = () => LOG.map(([v, d, S]) => `<h3>${v} <small>${d}</small></h3>` + S.map(([h, L]) => `<h4>${h}</h4><ul>${L.filter(t => ADVENTURE || !/adventure/i.test(t)).map(t => `<li>${t}</li>`).join('')}</ul>`).join('')).join('');
