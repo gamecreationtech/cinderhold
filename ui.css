@@ -184,3 +184,6 @@ button.pk,button.quiet.pk{border-color:var(--gold);background:#5a3a14;color:#ffe
 #ask>b{display:block;font:600 24px/1.1 var(--h);color:#f0c987}#ask p{margin:4px 0 8px;font-size:16px;color:var(--dim)}#ask ul{list-style:none;padding:0;margin:0 0 10px}#ask li{display:flex;justify-content:space-between;padding:4px 2px;font-size:17px;border-bottom:1px solid #4b371f80}#ask li em{font-style:normal;color:var(--dim)}#ask li.ok em{color:#8fdc74}
 #ask>i{display:block;height:5px;background:#000;border-radius:3px;overflow:hidden}#ask u{display:block;height:100%;background:var(--brass)}#ask div{display:flex;gap:8px;margin-top:12px}#ask button{flex:1;min-height:46px;font-size:18px;pointer-events:auto}#ask div:empty{display:none}
 @media(max-height:480px){#ask{top:56px;padding:10px 12px 12px}#ask>b{font-size:20px}#ask p{margin:2px 0 4px}}
+
+.mfx b{min-width:64px;text-align:right}.mfx button{min-width:76px}
+.ctab.four{grid-template-columns:repeat(4,1fr)}@media(max-width:480px){.ctab.four{grid-template-columns:1fr 1fr}.mfx>span{width:62px;flex:none}}

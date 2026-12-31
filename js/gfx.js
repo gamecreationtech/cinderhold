@@ -149,13 +149,15 @@ export function begin(t, worldSize) {
 }
 function flushS() { if (!sN) { slots = []; return; } gl.useProgram(P.sprite.p); camU(P.sprite); const loc = P.sprite.u.T, ids = []; for (let i = 0; i < 7; i++) { const s = slots[i]; bindT(i * 2, s ? s.c : whiteTex); bindT(i * 2 + 1, s ? s.n : whiteTex); ids.push(i * 2, i * 2 + 1); } gl.uniform1iv(loc, ids); gl.bindVertexArray(vaoS); gl.bindBuffer(gl.ARRAY_BUFFER, vboS); gl.bufferSubData(gl.ARRAY_BUFFER, 0, sBuf, 0, sN * SF); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, sN); sN = 0; slots = []; }
 // at: atlas {c,n,w,h}. f: [x,y,w,h,ax,ay]. o: options
+export const fade = { a: 1 }; // everything drawn while this is under 1 is see-through: other players' spells and summons
 export function sprite(at, f, sx, sy, r, g, b, a, flash, emis, shadow, m0, m1, m2, m3) {
+  if (fade.a !== 1) { if (fade.a <= 0) return; a *= fade.a; }
   if (!at || !at.c || !f) return; let s = slots.indexOf(at); if (s < 0) { if (slots.length >= 7) flushS(); s = slots.push(at) - 1; } if (sN >= MAXS) { flushS(); slots = [at]; s = 0; }
   const o = sN++ * SF, B = sBuf; B[o] = sx; B[o + 1] = sy; B[o + 4] = -f[4]; B[o + 5] = -f[5]; B[o + 6] = f[2]; B[o + 7] = f[3]; B[o + 8] = m0; B[o + 9] = m1; B[o + 10] = m2; B[o + 11] = m3; B[o + 12] = f[0] / at.w; B[o + 13] = f[1] / at.h; B[o + 14] = (f[0] + f[2]) / at.w; B[o + 15] = (f[1] + f[3]) / at.h; B[o + 16] = r; B[o + 17] = g; B[o + 18] = b; B[o + 19] = a; B[o + 20] = s; B[o + 21] = shadow ? 1 : 0; B[o + 22] = flash; B[o + 23] = emis;
 }
-export function light(sx, sy, h, rad, r, g, b, i) { if (lN >= MAXL || i <= .001) return; if (sx + rad < view.x - view.w / 2 || sx - rad > view.x + view.w / 2 || sy + rad * .75 < view.y - view.h / 2 || sy - rad * .75 > view.y + view.h / 2) return; const o = lN++ * LF; lBuf[o] = sx; lBuf[o + 1] = sy; lBuf[o + 2] = h; lBuf[o + 3] = rad; lBuf[o + 4] = r; lBuf[o + 5] = g; lBuf[o + 6] = b; lBuf[o + 7] = i; }
+export function light(sx, sy, h, rad, r, g, b, i) { i *= fade.a; if (lN >= MAXL || i <= .001) return; if (sx + rad < view.x - view.w / 2 || sx - rad > view.x + view.w / 2 || sy + rad * .75 < view.y - view.h / 2 || sy - rad * .75 > view.y + view.h / 2) return; const o = lN++ * LF; lBuf[o] = sx; lBuf[o + 1] = sy; lBuf[o + 2] = h; lBuf[o + 3] = rad; lBuf[o + 4] = r; lBuf[o + 5] = g; lBuf[o + 6] = b; lBuf[o + 7] = i; }
 // kind: 0 glow 1 smoke 2 streak 3 ring 4 flame 5 slash 6 warn sector 7 warn lane 8 blob 9 beam
-export function part(kind, sx, sy, hw, hh, rot, sq, r, g, b, a, add, seed = 0, ex = 0) { if (pN >= MAXP || a <= .003) return; const o = pN++ * PF, B = pBuf; B[o] = sx; B[o + 1] = sy; B[o + 4] = hw; B[o + 5] = hh; B[o + 6] = rot; B[o + 7] = sq; B[o + 8] = r; B[o + 9] = g; B[o + 10] = b; B[o + 11] = a; B[o + 12] = kind; B[o + 13] = add; B[o + 14] = seed; B[o + 15] = ex; }
+export function part(kind, sx, sy, hw, hh, rot, sq, r, g, b, a, add, seed = 0, ex = 0) { a *= fade.a; if (pN >= MAXP || a <= .003) return; const o = pN++ * PF, B = pBuf; B[o] = sx; B[o + 1] = sy; B[o + 4] = hw; B[o + 5] = hh; B[o + 6] = rot; B[o + 7] = sq; B[o + 8] = r; B[o + 9] = g; B[o + 10] = b; B[o + 11] = a; B[o + 12] = kind; B[o + 13] = add; B[o + 14] = seed; B[o + 15] = ex; }
 export const POOL0 = [[.05, .10, .03], [.26, .42, .08], 1, [.2, .3, .05]]; export const look = { del: 0, pool: POOL0, sky: null, void: null }; // the Delirium look, 0 to 1
 export const night = { dk: [0, 0, 1, 0], dh: [1e9, 0, 1, 1], bk: 0 }; // darkness: one circle, or the whole map
 export function end(e) {
