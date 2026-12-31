@@ -1,6 +1,9 @@
 // The change log. Newest version first: [title, date, [[heading, [lines]]]]
-export const VER = 'Beta 2.9';
+export const VER = 'Beta 2.10';
 export const LOG = [
+  ['Beta 2.10', 'December 2026', [
+    ['Every class is alive', ['Boilerheart, Bellringer, Powderjack, Lamplighter, Scrapfather and Hivekeeper have all new movement, like the Illusionist.', 'Coats, robes, aprons, scarves, chains and beards follow the legs and the wind.', 'They breathe, walk with more steps, and attack and cast with more movement. They flinch when hit and fall when they die.', 'Stand still for a few seconds and each class does something of his own.', 'Fixed: the upper body of the Boilerheart vanished for a moment when he threw his Chain.']],
+  ]],
   ['Beta 2.9', 'December 2026', [
     ['The Illusionist is alive', ['New look for the old man: real cloth, warmer colors, old skin, a white beard, bare feet with bandages.', 'His robe, cape, beard, rope and blindfold move with him.', 'New animations: a bent walk with his staff, breathing, shaking his bowl when he stands still, whispering into the bowl, raising his staff to cast, getting hurt and dying.']],
   ]],
