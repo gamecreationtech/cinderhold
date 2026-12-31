@@ -1,7 +1,10 @@
 // The change log. Newest version first: [title, date, [[heading, [lines]]]]
 import { ADVENTURE } from './data.js';
-export const VER = 'Beta 2.13';
+export const VER = 'Beta 2.14';
 export const LOG = [
+  ['Beta 2.14', 'December 2026', [
+    ['New look for the monsters', ['The 11 monsters of the waves are rebuilt with the same detail as the heroes. Their size, moves and strength are the same.', 'Cogfang Hound: a skull head and open ribs with fire inside. Scuttler: eight eyes and a green tank that shows through its plates.', 'Scrap Raider: bandages, a half mask and a bloody saw. Stitched: sewn skins, an open belly and a machine arm.', 'Kettle Bomber: a furnace mouth full of teeth, and dynamite. Rifleman: a gas mask, a feathered hat and a long red coat.', 'Boiler Boar: striped plates, bristles and tusks. Brass Sentinel: knight armor with a crest and a torn cape.', 'Voltaic Acolyte: a long robe and sparks on his coil and staff. Tripod Gunner: one big glowing eye and claws. Piston Brute: more muscles, chains and a hydraulic fist.', 'Every move and every death is drawn again.']],
+  ]],
   ['Beta 2.13', 'December 2026', [
     ['New look for the heroes', ['All seven heroes are rebuilt with much more detail: real folds in the cloth, leather, stitches, dirt, rust, scratches, hands and faces. They keep their shapes, colors and weapons.', 'Boilerheart: torn robe, a real hood, bolted plates and iron fingers.', 'Bellringer: a real porcelain face, a coat with deep folds, a shoulder cape and a book.', 'Powderjack: a burnt coat with folds, messy hair, more pouches and tools.', 'Lamplighter: a short cape, a buttoned vest and more bars on the lantern.', 'Scrapfather: a real beard, strong arms, an apron with tools, big trousers and boots.', 'Hivekeeper: a woven straw hat, a gas mask with green eyes, a rope hive with honey, a patched coat.', 'The Illusionist: a longer beard, a new head wrap, a bag and an old crooked staff.', 'Every move is drawn again, and the pictures in the menus are new too.']],
   ]],
