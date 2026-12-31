@@ -11,7 +11,7 @@ import { VER, logHtml } from './log.js';
 // true once for players who had a character before Beta 1.0
 const seen = k => { try { return localStorage.getItem(k); } catch (e) { return 1; } }; const wasReset = () => !seen('cinderhold-b1-seen') && M.OLD_SAVES.some(k => seen(k));
 const $ = i => document.getElementById(i), K = M.input.k; let ready = false;
-try { const p = JSON.parse(localStorage.getItem('cinderhold-prefs')); if (p) { vol.sfx = p.sfx; vol.music = p.music; G.view.quality = p.q || 1; for (const k of ['sp', 'su']) if (p[k] >= 0 && p[k] <= 1) M.mateFx[k] = p[k]; } } catch (e) { }
+try { const p = JSON.parse(localStorage.getItem('cinderhold-prefs')); if (p) { vol.sfx = p.sfx; vol.music = p.music; G.view.quality = p.q || 1; for (const k of ['sp', 'su']) if (p[k] >= 0 && p[k] <= 1) M.mateFx[k] = p[k]; if (p.ol === 0) M.mine.ol = 0; } } catch (e) { }
 // the camera starts as far out as it goes
 let zoomU = .75, zoomT = .85; G.view.low = T.phone; function fit() { const d = Math.min(1.5, devicePixelRatio || 1); G.resize(innerWidth, innerHeight, d); G.setZoom(innerWidth, innerHeight, M.input.touch ? Math.max(.5, Math.min(1.1, Math.min(innerWidth, innerHeight) / 768)) * zoomT : Math.max(.55, Math.min(1.7, innerHeight / 960)) * zoomU); UI.sizeOv(); }
 const fail = t => { $('tb').innerHTML = `<p>${t}</p>`; };
