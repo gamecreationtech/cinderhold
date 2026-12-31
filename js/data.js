@@ -2,6 +2,8 @@
 export const RAR = [{ n: 'Common', c: '#cfc7b6', m: 1, rgb: [.8, .76, .68] }, { n: 'Rare', c: '#6aa8ff', m: 1.15, rgb: [.3, .55, 1] }, { n: 'Epic', c: '#c17bff', m: 1.3, rgb: [.65, .3, 1] }, { n: 'Legendary', c: '#ff9a2e', m: 1.55, rgb: [1, .5, .1] }, { n: 'Artifact', c: '#ff9ae0', m: 1.55, rgb: [1, .4, .8] }, { n: 'Set', c: '#1fe5cf', m: 1.55, rgb: [.1, 1, .85] }];
 // the Adventure mode is hidden everywhere while multiplayer is being made. Set this to true to bring it back; saved Adventure heroes are kept
 export const ADVENTURE = false;
+// the test build for several heroes: the menu starts a game with a robot next to you
+export const COOP_TEST = true;
 // one Core (class item) and four trinket places; any trinket fits any place
 export const SLOTS = [['core', 'Core'], ['t1', 'Trinket'], ['t2', 'Trinket'], ['t3', 'Trinket'], ['t4', 'Trinket']], TS = ['t1', 't2', 't3', 't4'];
 // damage values are at level 1 and grow 10% per level
