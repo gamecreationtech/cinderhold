@@ -247,7 +247,7 @@ export function loadSave(cls = 'test', a) { try { const d = JSON.parse(localStor
 /* ================= assets ================= */
 export const AT = {}; let decalAt = null; const meta = {};
 let metaP = null; export const allMeta = () => metaP || (metaP = fetch('a/meta.json').then(r => r.json()).catch(e => { metaP = null; throw e; }));
-const fetchA = n => meta[n] || (meta[n] = Promise.all([allMeta().then(m => m[n]), G.loadBitmap(`a/${n}.webp`), G.loadBitmap(`a/${n}_n.webp`)]).catch(e => { delete meta[n]; throw e; }));
+const fetchA = n => meta[n] || (meta[n] = allMeta().then(m => { const f = m[n].f || n; return Promise.all([m[n], G.loadBitmap(`a/${f}.webp`), G.loadBitmap(`a/${f}_n.webp`)]); }).catch(e => { delete meta[n]; throw e; }));
 let upN = 0; const upQ = [], upNext = () => { while (upQ.length && upN < (!G.view.low ? 8 : playing && !holding ? 1 : 2)) { upN++; upQ.shift()(); } };
 const slot = async f => { await new Promise(q => { upQ.push(q); upNext(); }); try { return await f(); } finally { upN--; upNext(); } };
 // Everything is ready before you play: the game waits behind a veil until no picture is missing, and shows each one once so the phone has it at hand
