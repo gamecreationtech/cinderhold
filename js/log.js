@@ -1,6 +1,9 @@
 // The change log. Newest version first: [title, date, [[heading, [lines]]]]
-export const VER = 'Beta 2.11';
+export const VER = 'Beta 2.12';
 export const LOG = [
+  ['Beta 2.12', 'December 2026', [
+    ['Smoother on phones', ['Everything your hero and the fight need is ready before you can move. Nothing is loaded in the middle of a fight anymore.', 'A short loading bar shows before the game starts, and before a wave if you leave town very fast. The wave time does not run while it shows.', 'In Adventure, the screen stays dark a moment longer between two places, and the monsters are ready when you arrive.', 'Fixed: monsters that fight for you could become invisible in the next wave.']],
+  ]],
   ['Beta 2.11', 'December 2026', [
     ['The big ones are alive too', ['Big Tom chugs and rocks when he stands, walks with his whole body, swings and shoots more smoothly, and is knocked back when hit. When he is bored, his head turns all the way round.', 'All Aboard: the Scrapfather moves inside Big Tom.', 'The Nightmare breathes and creeps, claws and bites more smoothly, and screams when he stands still. The small nightmares move the same way.', 'The Iron Giant (the robot Boilerheart) has the same new movement as the other heroes, and his own fall.']],
   ]],
