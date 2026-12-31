@@ -1,7 +1,10 @@
 // The change log. Newest version first: [title, date, [[heading, [lines]]]]
 import { ADVENTURE } from './data.js';
-export const VER = 'Beta 2.12';
+export const VER = 'Beta 2.13';
 export const LOG = [
+  ['Beta 2.13', 'December 2026', [
+    ['New look for the heroes', ['All seven heroes are rebuilt with much more detail: real folds in the cloth, leather, stitches, dirt, rust, scratches, hands and faces. They keep their shapes, colors and weapons.', 'Boilerheart: torn robe, a real hood, bolted plates and iron fingers.', 'Bellringer: a real porcelain face, a coat with deep folds, a shoulder cape and a book.', 'Powderjack: a burnt coat with folds, messy hair, more pouches and tools.', 'Lamplighter: a short cape, a buttoned vest and more bars on the lantern.', 'Scrapfather: a real beard, strong arms, an apron with tools, big trousers and boots.', 'Hivekeeper: a woven straw hat, a gas mask with green eyes, a rope hive with honey, a patched coat.', 'The Illusionist: a longer beard, a new head wrap, a bag and an old crooked staff.', 'Every move is drawn again, and the pictures in the menus are new too.']],
+  ]],
   ['Beta 2.12', 'December 2026', [
     ['Smoother on phones', ['Everything your hero and the fight need is ready before you can move. Nothing is loaded in the middle of a fight anymore.', 'A short loading bar shows before the game starts, and before a wave if you leave town very fast. The wave time does not run while it shows.', 'In Adventure, the screen stays dark a moment longer between two places, and the monsters are ready when you arrive.', 'Fixed: monsters that fight for you could become invisible in the next wave.']],
   ]],
