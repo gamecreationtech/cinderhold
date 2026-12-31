@@ -178,3 +178,4 @@ button.pk,button.quiet.pk{border-color:var(--gold);background:#5a3a14;color:#ffe
 @media(max-width:700px) and (orientation:portrait){.touch .cls button:last-child:nth-child(odd){grid-column:1/3}}
 
 #hold{position:fixed;inset:0;z-index:19;display:none;place-content:center;justify-items:center;gap:14px;background:#060403d9;text-align:center}#hold.on{display:grid}#hold p{font:600 var(--t5)/1.2 var(--h);color:#f6dfae;margin:0}#hold b{display:block;width:min(280px,60vw);height:6px;border:1px solid #6b4a22;background:#120c08}#hold i{display:block;height:100%;background:#d08a3a;transform-origin:left;transform:scaleX(0)}.touch #hold{bottom:calc(0px - var(--gap))}
+#title{align-content:safe center;overflow-y:auto}

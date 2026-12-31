@@ -1,7 +1,10 @@
 // The change log. Newest version first: [title, date, [[heading, [lines]]]]
 import { ADVENTURE } from './data.js';
-export const VER = 'Beta 2.14';
+export const VER = 'Beta 2.15';
 export const LOG = [
+  ['Beta 2.15', 'December 2026', [
+    ['Bug fixes', ['Holy Aura now also heals Big Tom.', 'Choosing a hero in a small computer window: the top row is no longer cut off.']],
+  ]],
   ['Beta 2.14', 'December 2026', [
     ['New look for the monsters', ['The 11 monsters of the waves are rebuilt with the same detail as the heroes. Their size, moves and strength are the same.', 'Cogfang Hound: a skull head and open ribs with fire inside. Scuttler: eight eyes and a green tank that shows through its plates.', 'Scrap Raider: bandages, a half mask and a bloody saw. Stitched: sewn skins, an open belly and a machine arm.', 'Kettle Bomber: a furnace mouth full of teeth, and dynamite. Rifleman: a gas mask, a feathered hat and a long red coat.', 'Boiler Boar: striped plates, bristles and tusks. Brass Sentinel: knight armor with a crest and a torn cape.', 'Voltaic Acolyte: a long robe and sparks on his coil and staff. Tripod Gunner: one big glowing eye and claws. Piston Brute: more muscles, chains and a hydraulic fist.', 'Every move and every death is drawn again.']],
   ]],
