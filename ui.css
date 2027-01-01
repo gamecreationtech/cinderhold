@@ -179,3 +179,23 @@ button.pk,button.quiet.pk{border-color:var(--gold);background:#5a3a14;color:#ffe
 
 #hold{position:fixed;inset:0;z-index:19;display:none;place-content:center;justify-items:center;gap:14px;background:#060403d9;text-align:center}#hold.on{display:grid}#hold p{font:600 var(--t5)/1.2 var(--h);color:#f6dfae;margin:0}#hold b{display:block;width:min(280px,60vw);height:6px;border:1px solid #6b4a22;background:#120c08}#hold i{display:block;height:100%;background:#d08a3a;transform-origin:left;transform:scaleX(0)}.touch #hold{bottom:calc(0px - var(--gap))}
 #title{align-content:safe center;overflow-y:auto}
+
+/* ---------- menus, January 2027 ---------- */
+.ic.ii{filter:grayscale(1) sepia(.55) hue-rotate(172deg) saturate(1.9) brightness(1.2)}
+#boss b{text-shadow:0 0 6px #000,0 0 3px #000,0 2px 4px #000;color:#ffc6a0}
+#ver:empty{display:none}#title p{text-wrap:balance}
+#tl{order:8;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px;margin-top:14px}#title.sub #tl,#title.load #tl,#title:has(#lt) #tl{display:none}#tl button{background:none;border:0;box-shadow:none;color:#d9c39a;font:600 var(--t3)/1 "Barlow Condensed",sans-serif;padding:9px 10px;text-shadow:0 1px 4px #000;border-radius:4px}#tl button:hover{color:#ffe6b4;background:#0006}#tl button+button:before{content:none}
+#title small#hint{order:9}#ver{order:10}
+#title.load #ver{display:none}#title.load h1~p{display:none}#title.load .b{margin-top:26px;align-items:center;justify-content:center}#title.load{align-content:center!important}#title.load .who{margin-bottom:16px}
+#lb{width:min(420px,80vw)!important;margin:0 auto!important}#lt{text-align:center;width:100%;margin-bottom:10px}#title .b:has(#lt){display:block!important;text-align:center}
+.set .ctab{margin-bottom:14px}#title .set button{font-size:var(--t3);padding:10px 14px}#title .set .ctab button{text-align:center}#title .b:has(.set){width:min(680px,94vw)!important}#title .set,#title .cred{background:#100b08f2;border:1px solid #6b4a22;border-radius:6px;padding:16px 18px;box-shadow:0 10px 30px #000a}.set .ptab{min-height:190px;text-align:left}#title .set p{text-align:left;margin:8px 0 14px;font-size:var(--t2)}
+#title .cred{margin:0;display:grid;gap:2px;text-align:center}.cred dt{color:var(--dim);font-size:var(--t2);margin-top:10px}.cred dt:first-child{margin-top:0}.cred dd{margin:0;color:#f3e6cb;font-weight:600;font-size:var(--t4);line-height:1.25}#title .b .thx{text-align:center;margin:10px 0 4px;font-size:var(--t3);color:#d3c3a3}
+#title .cls b{font-size:clamp(19px,1.72vw,31px);white-space:nowrap}
+#title .b:has(.md){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+@media(hover:hover) and (max-height:800px){.inv .kits{margin-top:8px}.inv .kits .ic{width:30px}.inv .hint{margin-top:4px}}
+.touch .eqs span{font-size:21px;color:#cdbb98}
+.vst .st>h4:first-child{margin-top:0!important}
+/* all seven heroes on a phone held sideways */
+@media(max-height:520px) and (orientation:landscape){.touch #title.pick:has(.pk7){padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}.touch #title .b.wide:has(.pk7){width:100%}.touch .cls.pk7{grid-template-columns:repeat(7,minmax(84px,1fr));gap:5px}.touch #title .pk7 button{padding:0 5px 8px}.touch #title .pk7 b{font-size:17px}.touch .pk7 i{height:min(118px,30vh)}.touch .pk7 span{font-size:12.5px;line-height:1.17}.touch .pk7 s{display:none}.touch .pk7 .df{font-size:12px;gap:2px;margin:1px 0 3px}.touch .pk7 .df u{width:7px;height:7px}.touch .pk7 .df u:first-of-type{margin-left:5px}
+.touch #title.load h1{display:block}.touch #title .b:has(.set) .ptab{min-height:120px}.touch #title .b:has(.set)>h2,.touch #title .b:has(.cred)>h2{margin-bottom:8px}.touch #tl{margin-top:8px}}
+@media(max-height:520px) and (orientation:landscape) and (max-width:780px){.touch #title .pk7 button{padding:0 3px 6px}.touch #title .pk7 b{font-size:15px}.touch .pk7 span{font-size:11.5px;line-height:1.13}.touch .pk7 i{height:min(96px,27vh)}.touch .pk7 .df{font-size:11px}.touch .pk7 .df u{width:6px;height:6px;margin-left:2px}}
