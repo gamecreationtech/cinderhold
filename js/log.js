@@ -1,7 +1,10 @@
 // The change log. Newest version first: [title, date, [[heading, [lines]]]]
 import { ADVENTURE } from './data.js';
-export const VER = 'Beta 2.21';
+export const VER = 'Beta 2.22';
 export const LOG = [
+  ['Beta 2.22', 'January 2027', [
+    ['New look for the people', ['The two mercenaries, the Mercenary Captain, the Healer, the Smith and the Trader are rebuilt with the same detail as the heroes. Their size and moves are the same.', 'Hank\u2019s iron ball has bands, bolts and bigger spikes. The one of Angry Hank has skulls and more cracks.']],
+  ]],
   ['Beta 2.21', 'January 2027', [
     ['New look for the big ones', ['Big Tom, the Nightmare, the Iron Giant, the Queen and the wasps are rebuilt with the same detail as the heroes. Their size, moves and strength are the same.', 'Big Tom: bolted plates from many dead machines, chains, pistons, real fingers and a bedroll. His three weapons are new too, and so is All Aboard.', 'The Nightmare: wet skin, open ribs, red veins, real horns, a long tongue and faces under his skin. He still wears the chain and the bandages of the old man.', 'The Iron Giant: riveted plates, rust, springs, spikes and a chain on his chest.', 'The Queen: a belly of honeycomb, a bigger crown and three stingers. The wasps have striped shells, fur and real wings.']],
   ]],
