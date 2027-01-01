@@ -1,7 +1,12 @@
 // The change log. Newest version first: [title, date, [[heading, [lines]]]]
 import { ADVENTURE } from './data.js';
-export const VER = 'Beta 2.19';
+export const VER = 'Beta 2.20';
 export const LOG = [
+  ['Beta 2.20', 'January 2027', [
+    ['Start screen', ['Settings are now on the start screen too.', 'Change log, Credits and Save for offline play are small links under the buttons.', 'On a phone held sideways, all 7 heroes fit on the screen.', 'New loading screen with your hero.']],
+    ['Menus', ['Passives: nothing covers the names anymore on a small computer window.', 'Inventory: the help line is no longer cut, and the Trinket labels are bigger on phones.', 'Trading Post: each price is shown once.', 'Iron looks like iron.']],
+    ['Texts', ['Big numbers are written the same way everywhere.', 'Clearer names and labels in many windows.', 'Dying in a wave no longer says that the wave before was cleared.']],
+  ]],
   ['Beta 2.19', 'January 2027', [
     ['Spells', ['Bellringer: the fire of Fire Alarm now does all the damage it says.', 'Lamplighter: the fire of Burning Fear now does all the damage it says.', 'Illusionist: the echo of Boo reaches 60% farther, so it hits the monsters that run away.']],
     ['Texts', ['Cluster Ball and Firecracker say Fire damage. Throw It Away shows its real damage. Critical Mass and Overload are clearer.', 'Hive: the explosion of One Spark is under Swarm in the recap after a wave.']],
