@@ -1,7 +1,10 @@
 // The change log. Newest version first: [title, date, [[heading, [lines]]]]
 import { ADVENTURE } from './data.js';
-export const VER = 'Beta 2.17';
+export const VER = 'Beta 2.18';
 export const LOG = [
+  ['Beta 2.18', 'January 2027', [
+    ['New look for the bosses', ['All 9 bosses of the waves and of Delirium are rebuilt with the same detail as the heroes. Their size, moves and strength are the same.', 'The Foundry Butcher: a pig face, a bloody apron, a chainsaw and a meat hook.', 'Mother of Cogs: a cracked doll face with a crown, and a green glass belly with her young inside.', 'The Colossus: armor plates, a furnace mouth with iron teeth and a horned helmet.', 'Hank and Angry Hank: a beard, straps, boots, old scars and a boiler on the back. Angry Hank has bones coming through his skin.', 'The Furnace: hard scales, belly plates, more horns and broken chains.', 'The Nightmare King: a skull face, a burning crown, open ribs, a fur cape and bigger wings.', 'Mother of Nightmares: a real eye, babies under the skin of her belly and tentacles.', 'The Hollow God: a mask with a hole in it, an eye inside his ribs and eight tentacles with eyes.']],
+  ]],
   ['Beta 2.17', 'December 2026', [
     ['Big Tom', ['Twin Toms with Power Cable now fight the same monster and try to stand on each side of it, so the cable goes through it.']],
     ['Phone', ['Your buffs are now next to the passive, and no longer in the middle of the screen.']],
