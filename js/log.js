@@ -1,7 +1,10 @@
 // The change log. Newest version first: [title, date, [[heading, [lines]]]]
 import { ADVENTURE } from './data.js';
-export const VER = 'Beta 2.24';
+export const VER = 'Beta 2.25';
 export const LOG = [
+  ['Beta 2.25', 'January 2027', [
+    ['The City of Ash', ['The town is now a dead city. Burnt houses and a wall of junk stand around it, and a dead giant sits in the middle.', 'There is only one way out: the gate with the bell. The other three gates are closed.', 'Every empty building spot is a ruin. Build there and the ruin is repaired.', 'Your buildings and the people are in the same places as before. The buildings do the same as before.', 'The town has the same new look in Delirium.']],
+  ]],
   ['Beta 2.24', 'January 2027', [
     ['Crashes', ['One small error can no longer freeze the whole game.', 'When a phone runs out of memory, your hero is saved and the game uses smaller pictures from then on. You can change that in Settings, under Graphics.']],
     ['Illusionist', ['Whisper is 24% slower. Boo does 33% less damage. Paper Man has 3 seconds more cooldown.', 'Face in the Dark is now an arc in front of you that you can see.', 'Blown Away throws monsters much farther back.', 'A kicked sheep flies to the closest monster by itself.', 'Panic: scared monsters always run first and then explode. Before, they exploded at once when they stood close together.', 'The Real Me: when you turn back, you are Silenced for 3 seconds.']],
