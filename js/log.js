@@ -1,7 +1,11 @@
 // The change log. Newest version first: [title, date, [[heading, [lines]]]]
 import { ADVENTURE } from './data.js';
-export const VER = 'Beta 2.16';
+export const VER = 'Beta 2.17';
 export const LOG = [
+  ['Beta 2.17', 'December 2026', [
+    ['Big Tom', ['Twin Toms with Power Cable now fight the same monster and try to stand on each side of it, so the cable goes through it.']],
+    ['Phone', ['Your buffs are now next to the passive, and no longer in the middle of the screen.']],
+  ]],
   ['Beta 2.16', 'December 2026', [
     ['New look for the Delirium monsters', ['The 11 monsters of Delirium are rebuilt with the same detail as the heroes. Their size, moves and strength are the same.', 'Nightmare Hound: open ribs and a skull face. Brood Eye: a real eye with veins, and a sac full of small eyes.', 'Horned Fiend: a face full of teeth and bone blades for hands. Screaming Skull: real purple fire and a hanging spine.', 'Void Hexer: a torn robe with glowing signs and a staff with a living eye. Weeping Husk: a starved body with glowing tears.', 'Abyss Ram: shell plates with light between them. Dread Reaper: dark armor, a torn cape and a bone scythe.', 'Dream Eater: a robe with gold edges and a spiked halo. The Watcher: red veins, a mouth full of teeth and suckers.', 'Pit Horror: a mouth in his belly, eyes on his chest and a shell on his back.']],
   ]],
