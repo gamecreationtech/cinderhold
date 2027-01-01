@@ -190,3 +190,5 @@ button.pk,button.quiet.pk{border-color:var(--gold);background:#5a3a14;color:#ffe
 .rbs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 12px}.rbs>*{min-height:44px;min-width:104px}.rbs span{display:grid;place-items:center;border:1px dashed #6b4a22;border-radius:4px;color:#a08b70;font:500 16px "Barlow Condensed",sans-serif}.rbs button[disabled]{opacity:.4}
 
 #title{align-content:safe center;overflow-y:auto}
+#net{position:fixed;right:calc(env(safe-area-inset-right,0px) + 14px);top:158px;z-index:5;font:600 14px "Barlow Condensed",sans-serif;color:#9fd88a;text-shadow:0 1px 2px #000;pointer-events:none}#net.mid{color:#f0c060}#net.bad{color:#f07050}.touch #net{top:calc(var(--st,0px) + 112px)}
+.lagt{margin:4px 0 6px!important;font-size:16px!important;color:var(--dim)}.lags button.on,.lagr button.on{border-color:var(--gold);color:var(--gold)}.lags button{font-size:16px!important;padding:8px 12px!important}.lagr{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}

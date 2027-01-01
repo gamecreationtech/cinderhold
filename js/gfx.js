@@ -3,7 +3,7 @@
 export const PPU = 80, ISO_X = PPU * Math.SQRT1_2, ISO_Y = PPU * Math.SQRT1_2 * .5, ISO_Z = PPU * .8660254;
 export const isoX = (x, y) => (x - y) * ISO_X, isoY = (x, y, z = 0) => (x + y) * ISO_Y - z * ISO_Z;
 export const toWorld = (sx, sy) => { const a = sx / ISO_X, b = sy / ISO_Y; return { x: (a + b) / 2, y: (b - a) / 2 }; };
-let gl, canvas, W = 0, H = 0, PW = 0, PH = 0, hdr = true;
+let gl, canvas, W = 0, H = 0, PW = 0, PH = 0, hdr = true; /* the server has no screen */ export const noScreen = x => { gl = x; };
 export const view = { x: 0, y: 0, w: 0, h: 0, zoom: 1, quality: 1, low: false };
 const FSQ = `#version 300 es
 const vec2 P[3]=vec2[3](vec2(-1.,-1.),vec2(3.,-1.),vec2(-1.,3.)); out vec2 uv; void main(){ gl_Position=vec4(P[gl_VertexID],0.,1.); uv=P[gl_VertexID]*.5+.5; }`;
