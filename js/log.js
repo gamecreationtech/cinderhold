@@ -1,7 +1,10 @@
 // The change log. Newest version first: [title, date, [[heading, [lines]]]]
 import { ADVENTURE } from './data.js';
-export const VER = 'Beta 2.20';
+export const VER = 'Beta 2.21';
 export const LOG = [
+  ['Beta 2.21', 'January 2027', [
+    ['New look for the big ones', ['Big Tom, the Nightmare, the Iron Giant, the Queen and the wasps are rebuilt with the same detail as the heroes. Their size, moves and strength are the same.', 'Big Tom: bolted plates from many dead machines, chains, pistons, real fingers and a bedroll. His three weapons are new too, and so is All Aboard.', 'The Nightmare: wet skin, open ribs, red veins, real horns, a long tongue and faces under his skin. He still wears the chain and the bandages of the old man.', 'The Iron Giant: riveted plates, rust, springs, spikes and a chain on his chest.', 'The Queen: a belly of honeycomb, a bigger crown and three stingers. The wasps have striped shells, fur and real wings.']],
+  ]],
   ['Beta 2.20', 'January 2027', [
     ['Start screen', ['Settings are now on the start screen too.', 'Change log, Credits and Save for offline play are small links under the buttons.', 'On a phone held sideways, all 7 heroes fit on the screen.', 'New loading screen with your hero.']],
     ['Menus', ['Passives: nothing covers the names anymore on a small computer window.', 'Inventory: the help line is no longer cut, and the Trinket labels are bigger on phones.', 'Trading Post: each price is shown once.', 'Iron looks like iron.']],
