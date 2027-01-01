@@ -1,8 +1,10 @@
 /* The Cinderhold server. Players connect here, make or find a room, and every room is a game on its own thread.
    Every message has a number, so a player who loses his connection for less than a minute comes back and gets what he missed.
    Line from a player:  n|json    Line to a player: n|json    "a|n" = I have everything up to n */
-import { WebSocketServer } from 'ws'; import http from 'node:http'; import { Worker } from 'node:worker_threads'; import { randomBytes, randomInt } from 'node:crypto';
+import { WebSocketServer } from 'ws'; import http from 'node:http'; import { Worker } from 'node:worker_threads'; import { randomBytes, randomInt } from 'node:crypto'; import fs from 'node:fs';
 const E = process.env, PORT = +(E.PORT || 8080), MAXROOMS = +(E.MAXROOMS || 30), AWAY = +(E.AWAY || 60) * 1000, PERIP = +(E.PERIP || 12), ORIGINS = (E.ORIGINS || 'https://gamecreationtech.github.io').split(',');
+// the game and the server have to be the same version
+const VER = /VER = '([^']+)'/.exec(fs.readFileSync(new URL('../js/log.js', import.meta.url), 'utf8'))[1];
 const rooms = new Map(), people = new Map(), ips = new Map(); const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const log = (...a) => console.log(new Date().toISOString().slice(0, 19), ...a);
 const clean = (t, n) => String(t ?? '').replace(/[^\p{L}\p{N} _.'-]/gu, '').trim().slice(0, n);
@@ -21,10 +23,10 @@ function forget(p) { out(p); people.delete(p.id); if (p.ws) p.ws.terminate(); }
 async function hear(p, t) {
   let m; try { m = JSON.parse(t); } catch { return; } if (!m || typeof m !== 'object') return; const k = m.t;
   if (k === 'p' || k === 'ping' || k === 'leave') { if (p.room) { if (k === 'p') p.seen = Date.now(); p.room.w.postMessage({ from: p.id, m: t }); if (k === 'leave') out(p); } else if (k === 'ping') say(p, { t: 'pong', c: +m.c || 0 }); else if (k === 'p') say(p, { t: 'gone' }); return; }
-  if (k === 'rooms') { say(p, { t: 'rooms', L: [...rooms.values()].filter(r => r.pub && r.who.size && r.who.size < 4).slice(0, 40).map(r => ({ id: r.id, name: r.name, wave: r.wave, n: r.who.size })) }); return; }
+  if (k === 'rooms') { say(p, { t: 'rooms', v: VER, L: [...rooms.values()].filter(r => r.pub && r.who.size && r.who.size < 4).slice(0, 40).map(r => ({ id: r.id, name: r.name, wave: r.wave, n: r.who.size })) }); return; }
   if (k === 'open' || k === 'into') { if (p.busy) return; p.busy = 1; try { out(p); let r; const name = clean(m.name, 16) || 'Player';
       if (k === 'open') { if (rooms.size >= MAXROOMS) return say(p, { t: 'noroom', why: 'The server is full. Try again in a few minutes.' }); r = openRoom(Math.max(1, Math.min(400, m.wave | 0)), !!m.pub, name); } else { r = rooms.get(clean(m.id, 5).toUpperCase()); if (!r) return say(p, { t: 'noroom', why: 'There is no room with that code.' }); if (r.who.size > 3) return say(p, { t: 'noroom', why: 'That room already has 4 players.' }); }
-      r.who.add(p); p.room = r; p.seen = Date.now(); try { await r.ready; } catch { close(r, ''); return say(p, { t: 'noroom', why: 'The room did not start.' }); } if (p.room !== r) return; p.name = name; say(p, { t: 'in', id: r.id, wave: r.wave, pub: r.pub }); } finally { p.busy = 0; } return; }
+      r.who.add(p); p.room = r; p.seen = Date.now(); try { await r.ready; } catch { close(r, ''); return say(p, { t: 'noroom', why: 'The room did not start.' }); } if (p.room !== r) return; p.name = name; say(p, { t: 'in', v: VER, id: r.id, wave: r.wave, pub: r.pub }); } finally { p.busy = 0; } return; }
   if (k === 'join' && p.room) { m.name = p.name; p.room.w.postMessage({ from: p.id, m: JSON.stringify({ t: 'join', name: p.name, kit: String(m.kit) }) }); } }
 const web = http.createServer((q, a) => { a.writeHead(q.url === '/health' ? 200 : 404, { 'content-type': 'text/plain' }); a.end(q.url === '/health' ? `ok rooms ${rooms.size} players ${people.size}` : ''); });
 const wss = new WebSocketServer({ server: web, maxPayload: 200000, perMessageDeflate: E.ZIP === '0' ? false : { threshold: 400, concurrencyLimit: 4, zlibDeflateOptions: { level: 1, memLevel: 7 }, serverNoContextTakeover: false }, verifyClient: ({ origin, req }, ok) => { const ip = ipOf(req); if (!ORIGINS.includes('*') && !ORIGINS.includes(origin)) return ok(false, 403); if ((ips.get(ip) || 0) >= PERIP) return ok(false, 429); ok(true); } });
@@ -42,4 +44,4 @@ wss.on('connection', (ws, q) => {
 });
 setInterval(() => { for (const ws of wss.clients) { if (!ws.alive) { ws.terminate(); continue; } ws.alive = false; ws.ping(); } const n = Date.now(); for (const p of people.values()) if (p.gone && n - p.gone > (p.room ? AWAY : 15000)) forget(p); for (const p of people.values()) if (p.room && n - p.seen > 90000) out(p); // in a room without playing
   for (const r of rooms.values()) if (r.on && r.who.size) r.w.postMessage({ from: [...r.who][0].id, m: '{"t":"room"}' }); }, 10000);
-web.listen(PORT, () => log('Cinderhold server on', PORT)); const bye = () => { for (const r of [...rooms.values()]) close(r, 'The server is restarting. Try again in a minute.'); setTimeout(() => process.exit(), 500); }; process.on('SIGTERM', bye); process.on('SIGINT', bye);
+web.listen(PORT, E.HOST || '0.0.0.0', () => log('Cinderhold server', VER, 'on', PORT, 'rooms', MAXROOMS)); const bye = () => { for (const r of [...rooms.values()]) close(r, 'The server is restarting. Try again in a minute.'); setTimeout(() => process.exit(), 500); }; process.on('SIGTERM', bye); process.on('SIGINT', bye);
