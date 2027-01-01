@@ -1,7 +1,12 @@
 // The change log. Newest version first: [title, date, [[heading, [lines]]]]
 import { ADVENTURE } from './data.js';
-export const VER = 'Beta 2.23';
+export const VER = 'Beta 2.24';
 export const LOG = [
+  ['Beta 2.24', 'January 2027', [
+    ['Crashes', ['One small error can no longer freeze the whole game.', 'When a phone runs out of memory, your hero is saved and the game uses smaller pictures from then on. You can change that in Settings, under Graphics.']],
+    ['Illusionist', ['Whisper is 24% slower. Boo does 33% less damage. Paper Man has 3 seconds more cooldown.', 'Face in the Dark is now an arc in front of you that you can see.', 'Blown Away throws monsters much farther back.', 'A kicked sheep flies to the closest monster by itself.', 'Panic: scared monsters always run first and then explode. Before, they exploded at once when they stood close together.', 'The Real Me: when you turn back, you are Silenced for 3 seconds.']],
+    ['Scrapfather', ['Wake Up is called Jump Up while Big Tom is awake, with its own line in the recap after a wave.']],
+  ]],
   ['Beta 2.23', 'January 2027', [
     ['Town Sets', ['10 new sets in green, with 28 new trinkets. Their parts drop in waves 1 to 100, at your own level.', 'For every class: Loose Change, Night Shift and Bad Weather.', 'For one class: Tea Kettle (Boilerheart), Sunday Service (Bellringer), Bouncy Boots (Powderjack), Lights Out (Lamplighter), Spare Bolts (Scrapfather), Picnic (Hivekeeper) and Puppet Show (Illusionist).', 'You only find parts your class can use. When you have started a set, its missing parts drop more often.']],
     ['Skip waves', ['Two very easy waves in a row, from wave 5 on? Then you can skip up to 4 waves, but never a boss.', 'You keep your level until you win the next wave. Then you get the missing levels and their points back.', 'You get half of the materials for every wave you skip, and no items.', 'If you die after a skip, you can go back to the wave that fits your level.', 'You can turn this off in Settings, under Controls.']],
