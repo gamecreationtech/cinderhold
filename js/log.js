@@ -1,7 +1,11 @@
 // The change log. Newest version first: [title, date, [[heading, [lines]]]]
 import { ADVENTURE } from './data.js';
-export const VER = 'Beta 2.18';
+export const VER = 'Beta 2.19';
 export const LOG = [
+  ['Beta 2.19', 'January 2027', [
+    ['Spells', ['Bellringer: the fire of Fire Alarm now does all the damage it says.', 'Lamplighter: the fire of Burning Fear now does all the damage it says.', 'Illusionist: the echo of Boo reaches 60% farther, so it hits the monsters that run away.']],
+    ['Texts', ['Cluster Ball and Firecracker say Fire damage. Throw It Away shows its real damage. Critical Mass and Overload are clearer.', 'Hive: the explosion of One Spark is under Swarm in the recap after a wave.']],
+  ]],
   ['Beta 2.18', 'January 2027', [
     ['New look for the bosses', ['All 9 bosses of the waves and of Delirium are rebuilt with the same detail as the heroes. Their size, moves and strength are the same.', 'The Foundry Butcher: a pig face, a bloody apron, a chainsaw and a meat hook.', 'Mother of Cogs: a cracked doll face with a crown, and a green glass belly with her young inside.', 'The Colossus: armor plates, a furnace mouth with iron teeth and a horned helmet.', 'Hank and Angry Hank: a beard, straps, boots, old scars and a boiler on the back. Angry Hank has bones coming through his skin.', 'The Furnace: hard scales, belly plates, more horns and broken chains.', 'The Nightmare King: a skull face, a burning crown, open ribs, a fur cape and bigger wings.', 'Mother of Nightmares: a real eye, babies under the skin of her belly and tentacles.', 'The Hollow God: a mask with a hole in it, an eye inside his ribs and eight tentacles with eyes.']],
   ]],

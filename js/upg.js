@@ -7,7 +7,7 @@ export const KIND = { p: ['Stronger', '#cdbb98'], s: ['Splits', '#ffc46a'], x: [
 export const UPG = {
   kickb: [
     [['Iron Ball', 'p', 'bullet', [.15, .3, .45], v => `Cannonball does ${pc(v)} more damage.`],
-     ['Cluster Ball', 's', 'burst', [4, 6, 8], v => `When you land, ${b(v)} small bombs fly out of you. Each one does ${dm(35, 'kickb')}.`],
+     ['Cluster Ball', 's', 'burst', [4, 6, 8], v => `When you land, ${b(v)} small bombs fly out of you. Each one does ${dm(35, 'kickb:fire')}.`],
      ['Comet', 'cold', 'drop', [.6, .9, 1.2], v => `You leave a path of ice for 3s. It does ${dm(P(v), 'sp:cold/s')} and slows monsters by 50%.`]],
     [['Wide Choke', 'p', 'swing', [.15, .25, .35], v => `Both blasts reach ${pc(v)} farther and wider.`],
      ['Split Shot', 's', 'bounce', [2, 3, 4], v => `Behind the first monster the bullets split and hit ${b(v)} more monsters for ${dm(40, 'kickb')}.`],
@@ -30,7 +30,7 @@ export const UPG = {
      ['Cluster Bombs', 's', 'shells', [2, 3, 4], v => `Every bomb splits into ${b(v)} small ones. Each one does 40% of the damage of the bomb.`],
      ['Storm Bombs', 'light', 'jump', [1, 2, 3], v => `The bombs and your landing do Lightning damage. Every bomb jumps to ${b(v)} more monster${v > 1 ? 's' : ''} for its full damage.`, 'light']],
     [['One More', 'p', 'bounce', [1, 2, 3], v => `You can jump ${b(v)} more time${v > 1 ? 's' : ''}.`],
-     ['Firecracker', 's', 'burst', [4, 6, 8], v => `Every landing throws ${b(v)} firecrackers around you. Each one does ${dm(25, 'skysh')}.`],
+     ['Firecracker', 's', 'burst', [4, 6, 8], v => `Every landing throws ${b(v)} firecrackers around you. Each one does ${dm(25, 'skysh:fire')}.`],
      ['Toxic Frog', 'pois', 'drain', [2, 3, 4], v => `Every landing leaves a poison pool for ${b(v + 's')}. It does ${dm(70, 'sp:pois/s')}.`]],
     [['Crater', 'p', 'ground', [.2, .35, .5], v => `Your landing is ${pc(v)} bigger.`],
      ['Earthquake', 's', 'pick', [3, 4, 5], v => `${b(v)} cracks run out from your landing and explode for ${dm(100, 'skysh')}. A monster can only be hit once.`],
@@ -362,7 +362,7 @@ export const UPG = {
      ['Breaking Crust', 'x', 'burst', [150, 225, 300], v => `When the shield breaks or runs out, it explodes for ${dm(v, 'sp:fire')}.`],
      ['Black Glass', 'shad', 'blade', [.1, .15, .2], v => `While the shield holds, your wrench does Shadow damage, and ${pc(v)} more of it.`]]],
   melt: [
-    [['Overload', 'p', 'gauge', [4, 5, 6], v => `Each kill makes the explosion ${b((v - 1) * 5 + '%')} stronger, up to ${b(v)} times.`],
+    [['Overload', 'p', 'gauge', [4, 5, 6], v => `Each kill makes the explosion ${b((v - 1) * 5 + '%')} stronger, up to ${b(v)} times the damage.`],
      ['Chain Reaction', 's', 'burst', [4, 6, 8], v => `After the big explosion, ${b(v)} smaller ones follow around you for ${dm(150, 'sp:fire')} each.`],
      ['Absolute Zero', 'cold', 'drop', [1, 2, 3], v => `Meltdown does Cold damage, and the explosion freezes everything for ${b(v + 's')}. Bosses are slowed.`, 'cold']],
     [['Hotter', 'p', 'flame', [.2, .35, .5], v => `The fire around you does ${pc(v)} more damage.`],

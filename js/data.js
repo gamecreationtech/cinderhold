@@ -412,7 +412,7 @@ export const PATHS = {
     ['Living Statue', n => `You cannot walk, but you take 90% less damage and every monster near you attacks you.${pn(n) ? ` The explosion does ${20 * pn(n)}% more damage.` : ''}`],
     ['Thick Crust', n => `No explosion. The armor turns into a shield of ${Math.round(15 * (1 + .1 * pn(n)))}% of your max life, more for every hit you took, up to ${Math.round(35 * (1 + .1 * pn(n)))}%. Lasts 8s.`]],
   melt: [
-    ['Critical Mass', n => `Ends in a giant explosion of ${dm(500 + 100 * pn(n), 'sp')}. Each kill makes it 10% stronger, up to 3 times.`],
+    ['Critical Mass', n => `Ends in a giant explosion of ${dm(500 + 100 * pn(n), 'sp')}. Each kill makes it 10% stronger, up to 3 times the damage.`],
     ['Endless Burn', n => `Each kill makes it last ${P1(.5 + .1 * pn(n))}s longer, up to 10s more.`],
     ['Phoenix', n => `Starts by itself when you would die and brings you back with ${30 + 5 * pn(n)}% life. It costs no life, but you cannot start it yourself.`]],
   // ---- Bellringer ----
@@ -459,7 +459,7 @@ export const PATHS = {
     ['Four Barrels', n => `Every shot also fires behind you and to both sides, for ${dm(50 + 8 * pn(n), 'legs')}.`]],
   // ---- The Illusionist ----
   boo: [
-    ['Echo', n => `He screams again 1.2s later. The echo does ${60 + 8 * pn(n)}% of the damage.`],
+    ['Echo', n => `He screams again 1.2s later. The echo does ${60 + 8 * pn(n)}% of the damage and reaches 60% farther.`],
     ['Long Night', n => `This Fear lasts ${P1(1.5 + .3 * pn(n))}s longer and reaches 15% farther.`],
     ['Face in the Dark', n => `Only scares what is in front of you, but reaches twice as far and does ${100 + 20 * pn(n)}% more damage.`]],
   paper: [
@@ -502,7 +502,7 @@ export const PATHS = {
   parts: [
     ['Master Smith', n => `Every weapon gets better. The hammer stuns ${P1(.8 + .15 * pn(n))}s longer, the bardiche cuts all around him, and the cannon shoots 3 balls with ${50 + 5 * pn(n)}% damage each.`],
     ['Quick Hands', n => `The next 3 hits after a switch do double damage, not only the first.${pn(n) ? ` They do ${10 * pn(n)}% more.` : ''}`],
-    ['Throw It Away', n => `Big Tom throws the old weapon at the monsters before he takes the new one. It does ${dm(300 + 60 * pn(n), 'sum')} around it.`]],
+    ['Throw It Away', n => `Big Tom throws the old weapon at the monsters before he takes the new one. It does ${dm(300 + 60 * pn(n), 'tom')} around it.`]],
   aboard: [
     ['Full Steam', n => `You run ${20 + 4 * pn(n)}% faster inside, and every monster you run into takes ${dm(80 + 20 * pn(n), 'sum')} and flies away.`],
     ['Eject', n => `At the end you fly out and Big Tom explodes for ${dm(600 + 120 * pn(n), 'sum')}. Then he is rebuilt at once, with full life.`],
