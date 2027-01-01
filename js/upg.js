@@ -156,7 +156,7 @@ export const UPG = {
      ['Heart Attack', 'x', 'heart', [120, 180, 240], v => `When this Fear ends, the monster takes ${dm(v, 'sp:shad')}.`],
      ['Black Veins', 'shad', 'drain', [60, 90, 120], v => `Monsters take ${dm(v, 'sp:shad/s')} while this Fear lasts.`]],
     [['Big Mouth', 'p', 'fang', [.25, .45, .65], v => `The scream does ${pc(v)} more damage.`],
-     ['Blown Away', 'n', 'wave', [.5, .8, 1.1], v => `The monsters fly back and are stunned for ${b(v + 's')}.`],
+     ['Blown Away', 'n', 'wave', [.5, .8, 1.1], v => `The monsters fly far back and are stunned for ${b(v + 's')}.`],
      ['Hell Breath', 'fire', 'flame', [80, 120, 160], v => `The scream burns monsters for 4s and does ${dm(v, 'sp:fire/s')}.`]]],
   paper: [
     [['Thick Paper', 'p', 'plate', [.25, .45, .65], v => `Every copy bursts for ${pc(v)} more damage.`],
