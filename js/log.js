@@ -1,7 +1,11 @@
 // The change log. Newest version first: [title, date, [[heading, [lines]]]]
 import { ADVENTURE } from './data.js';
-export const VER = 'Beta 2.22';
+export const VER = 'Beta 2.23';
 export const LOG = [
+  ['Beta 2.23', 'January 2027', [
+    ['Town Sets', ['10 new sets in green, with 28 new trinkets. Their parts drop in waves 1 to 100, at your own level.', 'For every class: Loose Change, Night Shift and Bad Weather.', 'For one class: Tea Kettle (Boilerheart), Sunday Service (Bellringer), Bouncy Boots (Powderjack), Lights Out (Lamplighter), Spare Bolts (Scrapfather), Picnic (Hivekeeper) and Puppet Show (Illusionist).', 'You only find parts your class can use. When you have started a set, its missing parts drop more often.']],
+    ['Skip waves', ['Two very easy waves in a row, from wave 5 on? Then you can skip up to 4 waves, but never a boss.', 'You keep your level until you win the next wave. Then you get the missing levels and their points back.', 'You get half of the materials for every wave you skip, and no items.', 'If you die after a skip, you can go back to the wave that fits your level.', 'You can turn this off in Settings, under Controls.']],
+  ]],
   ['Beta 2.22', 'January 2027', [
     ['New look for the people', ['The two mercenaries, the Mercenary Captain, the Healer, the Smith and the Trader are rebuilt with the same detail as the heroes. Their size and moves are the same.', 'Hank\u2019s iron ball has bands, bolts and bigger spikes. The one of Angry Hank has skulls and more cracks.']],
   ]],
