@@ -90,7 +90,7 @@ for (const k of EFK) { const e = EF[k], ty = e.ty;
 export const TYW = { test: { phys: 1, fire: 1, light: 1 }, boiler: { fire: 6, phys: 3, shad: 1 }, bell: { light: 6, phys: 3, cold: 2, shad: 1 }, jack: { phys: 1, fire: 1 }, lamp: { shad: 6, phys: 3, fire: 1 }, scrap: { phys: 3, cold: 3, pois: 3 }, hive: { pois: 8, phys: 2 }, illus: { shad: 9, fire: 1, cold: 1 } };
 // the type of every spell; the second part is for a path that changes it (null: no damage, no type)
 export const SPT = {
-  vent: ['fire'], schain: ['fire', { 0: 'phys', 1: 'phys' }], swallow: ['fire', { 2: 'phys' }], chimney: [null, { 1: 'shad' }], forge: ['fire', { 2: null }], melt: ['fire'],
+  vent: ['fire'], schain: ['fire', { 0: 'phys', 1: 'phys' }], swallow: ['fire', { 2: 'phys' }], belch: ['fire'], geyser: ['fire'], potato: ['fire'], forge: ['fire', { 2: null }], melt: ['fire'],
   shackle: ['light', { 2: 'cold' }], toll: ['light', { 0: 'shad', 1: 'cold' }], hour: [null, { 0: 'light', 2: 'light' }], hush: [null], rewind: ['light', { 1: 'cold' }], slowd: [null],
   legs: ['phys'], kickb: ['phys', { 2: 'fire' }], ptrail: ['fire'], skysh: ['phys', { 0: 'fire' }], lastb: [null, { 0: 'fire' }],
   wthrow: ['phys'], wake: ['phys'], fluid: ['phys'], parts: ['phys'], aboard: ['phys'], magnet: ['phys'], swap: ['phys'], roller: ['phys'], umbr: ['phys'], // Big Tom does the damage of the fluid that is in him, see tomTy in game.js
@@ -124,7 +124,7 @@ export const POWERS = {
   c_l1: ['Black Candle', 'Snuff is 30% wider and lasts 3 seconds longer.'], c_l2: ['New Moon', 'Each kill during Blackout makes it last 1 second longer, up to 6.'], c_l3: ['Twin Flame', 'Thrusts from the dark stab a second time for {{40|twin}}.'], c_l4: ['Golden Oil', 'Your oil never drops below half.'],
   c_j1: ['Double Load', '2 more shots before a reload.'], c_j2: ['Slow Match', 'Powder Trail burns twice as long.'], c_j3: ['Recoil Piston', 'Kickback is ready twice as fast.'], c_j4: ['Iron Feather', 'The flight bonus grows 50% faster and goes up to +150%.'],
   c_r1: ['Cathedral Bell', 'Toll rings a second time for {{60|toll2}}.'], c_r2: ['Tuning Fork', 'Your bell also marks monsters within 3m of the ones you hit.'], c_r3: ['Mainspring', 'When a marked monster dies, every spell gets 1 second back, not just one.'], c_r4: ['Winding Key', 'Rewind also takes the monster closest to your target.'],
-  c_b1: ['Furnace Grate', 'Vent leaves you 40% of your Heat.'], c_b2: ['Pressure Gauge', 'Full Heat protects you 10% more.'], c_b3: ['Molten Heart', 'Forgeskin explodes for double damage, at least {{100|forge}} (Thick Crust: 50% more shield), and heals 15% of your life.'], c_b4: ['Iron Lungs', 'The Chimney smoke is 30% wider and lasts 3 seconds longer.'],
+  c_b1: ['Furnace Grate', 'Vent leaves you 40% of your Heat.'], c_b2: ['Pressure Gauge', 'Full Heat protects you 10% more.'], c_b3: ['Molten Heart', 'Forgeskin explodes for double damage, at least {{100|forge}} (Thick Crust: 50% more shield), and heals 15% of your life.'], c_b4: ['Iron Lungs', 'Lava Belch makes its puddle 30% wider, and the lava stays 3 seconds longer.'],
 };
 export const PREF = ['Grim', 'Sooty', 'Riveted', 'Boiling', 'Ashen', 'Brazen', 'Cursed', 'Whirring', 'Scalding', 'Hollow', 'Gilded', 'Vile'], SUFF = ['of the Furnace', 'of Cinders', 'of the Black Guild', 'of Broken Clocks', 'of the Smog', 'of Rust', 'of the Deep Works', 'of Ruin', 'of the Tenth Bell', 'of Iron Prayers'];
 // a trinket's look means nothing: its stats, and the power of a Legendary one, are all random
@@ -155,7 +155,9 @@ export const TREE = [
 ];
 // ---- Boilerheart. Heat replaces steam: more Heat means less damage taken, and his spells burn it. ----
 Object.assign(SKILLS, {
-  vent: ['Vent', 'Blast out all your Heat at once. More Heat does more damage and hits wider: a 90 degree cone at 10% Heat, a full circle at 100%.', 5, 2], schain: ['Steamchain', 'Hooks one monster, then up to 4 more. All of them are taunted for 10 seconds.', 5, 2], swallow: ['Swallow Fire', 'A fire aura that eats every bullet and spell shot and turns them into Heat.', 5, 2], chimney: ['Chimney', 'Black smoke. Monsters inside are slowed and only see you up close.', 5, 2], forge: ['Forgeskin', 'Molten metal armor. When it ends it explodes into lava shards, stronger for every hit you took.', 5, 2], melt: ['Meltdown', 'For 5 seconds you cannot die and burn everything around you. Costs 5% of max life per second, each kill gives some back.', 5, 2],
+  vent: ['Vent', 'Blast out all your Heat at once. More Heat does more damage and hits wider: a 90 degree cone at 10% Heat, a full circle at 100%.', 5, 2], schain: ['Steamchain', 'Hooks one monster, then up to 4 more. All of them are taunted for 10 seconds.', 5, 2], swallow: ['Swallow Fire', 'A fire aura that eats every bullet and spell shot and turns them into Heat.', 5, 2], belch: ['Lava Belch', 'You burp a wide puddle of lava where you aim. Monsters in it burn and walk half as fast. More Heat makes a bigger puddle.', 5, 2],
+  geyser: ['Steam Geyser', 'You stomp, and hot steam shoots out under the 6 closest monsters, one after the other. It throws them in the air and stuns them. Bosses are not stunned.', 5, 2],
+  potato: ['Hot Potato', 'You throw a glowing coal that jumps from monster to monster 8 times. It does 15% more damage with each jump and explodes on the last one. A monster that is alone only takes a third. Each jump gives you 2 Heat.', 5, 2], forge: ['Forgeskin', 'Molten metal armor. When it ends it explodes into lava shards, stronger for every hit you took.', 5, 2], melt: ['Meltdown', 'For 5 seconds you cannot die and burn everything around you. Costs 5% of max life per second, each kill gives some back.', 5, 2],
   bgain: ['Hungry Furnace', '+15% Heat from hits', 5], bred: ['Thick Iron', '+3% damage reduction at full Heat', 5], bfire: ['White Fire', '+12% spell damage', 10], bcd: ['Quick Stoker', '-5% spell cooldowns', 4],
 });
 // ---- Bellringer. No resource, only cooldowns. Bell marks go on with the bell and spells spend them (Shackle keeps them). ----
@@ -209,7 +211,7 @@ export const CLASSES = { test: { n: 'TestClass', d: 'The original hero. His Core
 export const RSPELLS = [['shackle', 'KeyQ', 'Q'], ['toll', 'KeyR', 'R'], ['hour', 'KeyF', 'F'], ['hush', 'KeyC', 'C'], ['rewind', 'KeyX', 'X'], ['slowd', 'KeyV', 'V']];
 export const RPOW = { cog: '+20% damage to marked monsters.', valve: 'Kills cut all cooldowns by 1 second.', goggles: 'Critical hits of your basic attack cut all cooldowns by 0.3 seconds.' };
 export const RAFF = { regen: '+{}% bell mark duration' };
-export const BSPELLS = [['vent', 'KeyQ', 'Q'], ['schain', 'KeyR', 'R'], ['swallow', 'KeyF', 'F'], ['chimney', 'KeyC', 'C'], ['forge', 'KeyX', 'X'], ['melt', 'KeyV', 'V']];
+export const BSPELLS = [['vent', 'KeyQ', 'Q'], ['schain', 'KeyR', 'R'], ['swallow', 'KeyF', 'F'], ['belch', 'KeyH', 'H'], ['geyser', 'KeyC', 'C'], ['forge', 'KeyX', 'X'], ['potato', 'KeyG', 'G'], ['melt', 'KeyV', 'V']];
 export const BPOW = { cog: '+20% damage while above half Heat.', valve: 'Kills give 12 Heat.', goggles: 'Critical hits of your basic attack give 6 Heat.' };
 export const BAFF = { regen: '+{}% Heat gained' };
 export const ACTIVES = Object.keys(SKILLS).filter(k => SKILLS[k][3] === 1);
@@ -331,13 +333,13 @@ export const LINKS = {
 // ---- Boilerheart's own Artifacts and sets (Beta 1.5). nu: they share one drop chance with the older ones, see artShare in game.js. All damage numbers are parts of his spell damage
 export const BI = {
   tox: { dmg: 1, r: 3.2, max: 8, grow: .06, burst: 4 }, train: { t: 1, heat: 2, v: 12, turn: 2, hit: .4, drag: .25, max: 24 }, zero: { every: 6, r: 5.5, t: 2.5, hurt: .5 }, volc: { every: 3, n: 5, dmg: 2, r: 1.6, pool: 1.2, t: 4, slow: .1 },
-  pact: { vent: .06, chimney: .04, forge: .04, valve: .04, regen: .5 }, hook: { r: 13, dmg: .08, max: 25 }, hole: { life: .2, r: 3.4, max: 12, dmg: 3, br: 2.2 }, dead: { n: 10, boss: .05, t: 7, heal: .3, every: 60 }, leak: { oil: .4, lit: 1.6, pop: 1, t: 7, lt: 3.5, r: 1, max: 40 }, nuke: { dmg: 1.5, r: 2.3, gen: 3, sec: 14 },
+  pact: { vent: .06, belch: .05, geyser: .04, forge: .04, valve: .04, regen: .5 }, hook: { r: 13, dmg: .08, max: 25 }, hole: { life: .2, r: 3.4, max: 12, dmg: 3, br: 2.2 }, dead: { n: 10, boss: .05, t: 7, heal: .3, every: 60 }, leak: { oil: .4, lit: 1.6, pop: 1, t: 7, lt: 3.5, r: 1, max: 40 }, nuke: { dmg: 1.5, r: 2.3, gen: 3, sec: 14 },
   debt: { red: .5, t: 4, mul: 3, cap: .4, low: .35, od: 5, every: 12, back: .01, max: .12, kill: .5 }, bank: { max: .5, low: .3 }, doll: { life: .08, boss: .01, r: 8 }, fine: { heal: .5, n: 3 },
   plague: { x: 100, r: 2.8, k: .7, sec: 16, n: 10, boss: .05, pool: 1.2, pr: 2.1, t: 5 }, giant: { hp: 30, big: 1.5, quake: .9, r: 2.8 }, hell: { t: 50, run: 2, every: 6, n: 50, pan: 20, burn: 2.5 },
 };
 const pct = v => Math.round(v * 100), BA = (ic, base, fx, af, bad, t, x = {}) => ({ cls: 'boiler', nu: 1, ic, ...(base ? { base } : {}), p: [100, 100], fx, af, more: 3, neg: [], ...(bad ? { bad } : {}), t, ...x });
 Object.assign(ART, {
-  a_toxic: BA('art_toxic', [250, 350], { c_tox: [20, 40] }, ['c_tox', 'aoe'], 'Chimney no longer hides you', () => `Chimney becomes a toxic swamp that follows you until you die, for {{${pct(BI.tox.dmg)}|swamp/s}}. It grows with every monster that dies in it. Cast Chimney again to make it erupt for {{${pct(BI.tox.burst)}|swamp}}. All your Fire spells do Poison damage, and your Fire stats count for Poison.`, { ty: 'pois' }),
+  a_toxic: BA('art_toxic', [250, 350], { c_tox: [20, 40] }, ['c_tox', 'aoe'], 'Lava Belch no longer makes lava', () => `Lava Belch becomes a toxic swamp that follows you until you die, for {{${pct(BI.tox.dmg)}|swamp/s}}. It grows with every monster that dies in it. Cast Lava Belch again to make it erupt for {{${pct(BI.tox.burst)}|swamp}}. All your Fire spells do Poison damage, and your Fire stats count for Poison.`, { ty: 'pois' }),
   a_train: BA('art_train', [200, 300], { move: [10, 20] }, ['move', 'cdr'], 'You cannot stop during the ride, and you turn slowly', () => `Vent turns you into a train. You run over everything, drag the monsters with you and explode at the end. The more Heat you have, the longer the ride, up to ${BI.train.t + BI.train.heat} seconds. You take half damage while you ride.`),
   a_zero: BA('art_zero', [250, 350], { c_freeze: [5, 10] }, ['c_freeze', 'aoe'], 'Getting hit gives you half as much Heat', () => `Your Heat turns ice cold: everything you do is Cold damage, and all your damage stats count for Cold. At 100% Heat you freeze every monster around you, and again every ${BI.zero.every} seconds while you stay at 100%.`, { ty: 'cold' }),
   a_volc: BA('art_volc', [200, 300], { c_burn: [20, 40] }, ['c_burn', 'hpp'], `${pct(BI.volc.slow)}% slower`, () => `Forgeskin never ends. Every ${BI.volc.every} seconds you throw lava rocks at the monsters around you, {{${pct(BI.volc.dmg)}|fireb}} each. They leave burning pools. Cast Forgeskin to erupt.`),
@@ -384,7 +386,7 @@ export const LSI = Object.keys(BASES).filter(k => k.startsWith('ls_')); // their
 // waves that are too easy let you skip some. left: the part of the time that was left (boss: in a boss wave), lo: the least life you had, n: how many waves. row: easy waves in a row before it asks. from: the first wave that counts
 export const SKIP = { from: 5, row: 2, L: [{ left: .65, boss: .82, lo: .97, n: 4 }, { left: .6, boss: .78, lo: .88, n: 2 }], mats: .5 };
 // what a worn item changes about a spell, shown in the text of that spell
-export const SPNOTE = { a_toxic: { chimney: 'A toxic swamp that follows you until you die. Cast it again to make it erupt.' }, a_train: { vent: 'You turn into a train and explode at the end.' }, a_volc: { forge: 'It never ends. Cast it to erupt.' }, t_hook: { schain: 'Pulls every monster on the screen into one pile.' }, t_hole: { swallow: 'Eats weak monsters for your next Vent.', vent: 'Spits out the monsters you ate as bombs.' }, t_leak: { vent: 'Lights your trail of oil.' } };
+export const SPNOTE = { a_toxic: { belch: 'A toxic swamp that follows you until you die. Cast it again to make it erupt. Your path still counts: Hiccups makes it 25% bigger, Hard Crust turns monsters to stone when it erupts, and Lava Bath heals you in it.' }, a_train: { vent: 'You turn into a train and explode at the end.' }, a_volc: { forge: 'It never ends. Cast it to erupt.' }, t_hook: { schain: 'Pulls every monster on the screen into one pile.' }, t_hole: { swallow: 'Eats weak monsters for your next Vent.', vent: 'Spits out the monsters you ate as bombs.' }, t_leak: { vent: 'Lights your trail of oil.' } };
 export const HOLY = { loh: 25, lok: 25, heal: 1.15, r: 7 };
 Object.assign(BASES, Object.fromEntries([['lk_spur', 'Burning Spur'], ['lk_bag', 'Ember Satchel'], ['lk_seal', 'Sealed Contract'], ['lk_wing', 'Black Wing']].map(([k, name]) => [k, { slot: 't', name, imp: 'move', iv: 15, link: 'courier' }])), Object.fromEntries([['lk_halo', 'Saint\u2019s Halo'], ['lk_water', 'Holy Water'], ['lk_beads', 'Prayer Beads'], ['lk_bell', 'Angel\u2019s Bell']].map(([k, name]) => [k, { slot: 't', name, link: 'holy' }])), { lk_mag: { slot: 't', name: 'Scrap Magnet', link: 'scav' }, lk_crow: { slot: 't', name: 'Rusty Crowbar', link: 'scav' }, lk_sack: { slot: 't', name: 'Loot Sack', link: 'scav' }, lk_coin: { slot: 't', name: 'Magpie Coin', link: 'scav' }, lk_book: { slot: 't', name: 'Spellbook', imp: 'sdmg', iv: 25, link: 'caster' }, lk_hat: { slot: 't', name: 'Wizard Hat', imp: 'cdr', iv: 15, link: 'caster' }, lk_cense: { slot: 't', name: 'Incense', imp: 'aoe', iv: 15, link: 'caster' } });
 // items in Delirium: the chance that a monster drops one, and what it is. Better loot chance raises Epic and Legendary
@@ -431,10 +433,18 @@ export const PATHS = {
     ['Spit It Back', n => `Every shot you eat flies back at the monster that fired it, for ${dm(120 + 30 * pn(n), 'sp')}.`],
     ['Bonfire', n => `The fire is twice as big and burns ${150 + 40 * pn(n)}% harder, but eats no shots.`],
     ['Iron Stomach', n => `Every shot you eat also heals you for ${P1(2 + .5 * pn(n))}% of your max life.`]],
-  chimney: [
-    ['Walking Stack', n => `The smoke follows you, but it is ${30 - 5 * pn(n)}% smaller.`],
-    ['Choking Smog', n => `Monsters inside take ${dm(50 + 15 * pn(n), 'sp/s')} and miss ${50 + 5 * pn(n)}% of their attacks on you.`],
-    ['Furnace Draft', n => `You gain ${P1(1.2 + .3 * pn(n))}% Heat a second for each monster inside, up to 10 monsters.`]],
+  belch: [
+    ['Hiccups', n => `You hiccup 3 more small puddles, each under another monster. They do ${50 + 5 * pn(n)}% of the damage.`],
+    ['Hard Crust', n => `At the end the lava turns to stone. Monsters inside are stuck for 2s, then the stone breaks for ${dm(200 + 40 * pn(n), 'sp')}. Bosses are slowed.`],
+    ['Lava Bath', n => `Stand in it yourself: you heal ${P1(3 + .3 * pn(n))}% of your max life and gain 5 Heat every second.`]],
+  geyser: [
+    ['Long Crack', n => `The ground breaks open in a line where you aim: 10 wider geysers, one behind the other.${pn(n) ? ` They do ${8 * pn(n)}% more damage.` : ''}`],
+    ['Hot Spring', n => `Every hole keeps steaming for 4s. It does ${dm(40 + 8 * pn(n), 'sp/s')} to monsters on it.`],
+    ['Hard Landing', n => `Monsters fly twice as high. When they fall down, they and everyone around them take ${dm(100 + 20 * pn(n), 'sp:phys')}. Bosses do not fly.`]],
+  potato: [
+    ['Nobody Wants It', n => `It jumps 6 more times${pn(n) ? `, and each jump makes it ${P1(15 + 1.5 * pn(n))}% stronger` : ''}.`],
+    ['Play Catch', n => `At the end it flies back to you. Your next one within 15s starts as hot as this one ended, up to ${10 + pn(n)} jumps.`],
+    ['Mashed Potato', n => `At the end it breaks into 4 small ones. Each jumps 3 more times for ${50 + 5 * pn(n)}% of the damage.`]],
   forge: [
     ['Short Fuse', n => `Press it again to explode when you want.${pn(n) ? ` The explosion does ${15 * pn(n)}% more damage.` : ''}`],
     ['Living Statue', n => `You cannot walk, but you take 90% less damage and every monster near you attacks you.${pn(n) ? ` The explosion does ${20 * pn(n)}% more damage.` : ''}`],
