@@ -1,7 +1,10 @@
 // The change log. Newest version first: [title, date, [[heading, [lines]]]]
 import { ADVENTURE } from './data.js';
-export const VER = 'Beta 2.29';
+export const VER = 'Beta 2.30';
 export const LOG = [
+  ['Beta 2.30', 'January 2027', [
+    ['New look for Delirium', ['Eradium trees have screaming faces, and real emeralds break out of the Mythic stones.', 'The Divine gold is now bars and coins, with an angel mask, a cup or a skull.', 'The town crystal is held by claws and chains on an altar.', 'New crystals, ribs with a heart inside, demon hands and eyes. You see them in Dreams too.', 'Everything stands in the same place and gives the same loot.']],
+  ]],
   ['Beta 2.29', 'January 2027', [
     ['Boilerheart: 3 new spells', ['He now has 8 spells. Choose 4 of them for your buttons in the Skills window.', 'Lava Belch (level 11): you burp a puddle of lava. Monsters in it burn and walk half as fast. More Heat makes it bigger.', 'Steam Geyser (level 12): hot steam shoots out under the 6 closest monsters, throws them in the air and stuns them.', 'Hot Potato (level 14): a glowing coal jumps from monster to monster, gets hotter with each jump and explodes at the end.', 'Each one has 3 paths and 9 upgrades.']],
     ['Chimney is gone', ['You get back every spell point you put in it. If it was on one of your buttons, Lava Belch takes its place.', 'Iron Lungs now makes Lava Belch bigger and longer.', 'Toxic Waste Barrel now turns Lava Belch into the toxic swamp.']],
