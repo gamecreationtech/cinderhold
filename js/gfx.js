@@ -30,9 +30,14 @@ export function init(cv) {
 precision highp float; in vec2 uv; layout(location=0) out vec4 C; layout(location=1) out vec4 X;
 uniform vec2 cam,size; uniform float t,world,del,pE; uniform vec3 pA,pB,pR; uniform sampler2D g0,g1,g2,g3,n0,n1,n2,n3,splat; ${NOISE}
 void main(){ vec2 s=cam+(vec2(uv.x,1.-uv.y)-.5)*size; vec2 q=vec2(s.x/${ISO_X.toFixed(5)},s.y/${ISO_Y.toFixed(5)}); vec2 w=vec2(q.x+q.y,q.y-q.x)*.5;
- vec4 m=texture(splat,w/world+.5); vec2 T=w/8.; float nz=fbm(w*.9)*.75+vn(w*5.)*.25; vec3 a=texture(g0,T).rgb, na=texture(n0,T).rgb;
- a*=.45+.75*fbm(w*.13+4.); float kc=smoothstep(.42,.58,m.r+(nz-.5)*.5), kp=smoothstep(.45,.55,m.g+(nz-.5)*.35), ks=smoothstep(.35,.6,m.b+(nz-.5)*.4);
- a=mix(a,texture(g3,T*.9).rgb,ks); na=mix(na,texture(n3,T*.9).rgb,ks); a=mix(a,texture(g2,T).rgb,kp); na=mix(na,texture(n2,T).rgb,kp); a=mix(a,texture(g1,T*1.25).rgb*1.05,kc); na=mix(na,texture(n1,T*1.25).rgb,kc);
+ vec4 m=texture(splat,w/world+.5); vec2 T=w/8.; float nz=fbm(w*.9)*.75+vn(w*5.)*.25, v1=vn(w*.16+9.), rep=smoothstep(.42,.58,v1*.8+nz*.2); vec2 T2=T*.83+vec2(.37,.61);
+ // the same dirt at two places and sizes, mixed, so that you never see it repeat
+ vec3 a=mix(texture(g0,T).rgb,texture(g0,T2).rgb,rep), na=mix(texture(n0,T).rgb,texture(n0,T2).rgb,rep), q1=texture(n1,T*1.25).rgb, q2=texture(n2,T).rgb, q3=texture(n3,T*.9).rgb;
+ // blue of a normal map = height: high stones stay, low ones drown in the dirt. Old tiles have none
+ #define HT(q) (q.b<.02?nz:q.b*.7+nz*.3)
+ a*=.45+.75*(vn(w*.14+4.)*.6+vn(w*.37+7.)*.25+nz*.15); float kc=smoothstep(.45,.55,m.r+(HT(q1)-.5)*.62), kp=smoothstep(.47,.53,m.g+(nz-.5)*.3), ks=smoothstep(.42,.53,m.b+(HT(q3)-.5)*.5);
+ a=mix(a,texture(g3,T*.9).rgb,ks); na=mix(na,q3,ks); a=mix(a,texture(g2,T).rgb,kp); na=mix(na,q2,kp); a=mix(a,texture(g1,T*1.25).rgb*1.05,kc); na=mix(na,q1,kc);
+ { float k=max(max(kc,kp),ks); if(na.b>.02&&k>0.){ float d=smoothstep(.5,.7,vn(w*.3+21.)*.72+nz*.28)*k*(1.-smoothstep(.3,.95,HT(na))*.8); a=mix(a,vec3(.37,.34,.31)*(.8+.4*nz),d*.75); na.rg=mix(na.rg,vec2(.5),d*.6); } }
  float pool=smoothstep(.80,.86,m.b+(nz-.5)*.22), em=0., f1=0.; if(pool>0.){ vec2 pw=w*.8+vec2(t*.05,-t*.03); float w1=fbm(pw), fo, bu=0.; f1=fbm(pw*.85+w1*1.5+vec2(-t*.05,t*.06)); fo=smoothstep(.045,.0,abs(f1-.5))*.8;
   vec2 bq=w*2.6, bc=floor(bq); float bh=h21(bc), bt=fract(t*(.22+bh*.25)+bh*17.); if(bh>.66){ float bd=length(bq-bc-vec2(.35+.3*h21(bc+3.),.35+.3*h21(bc+8.))), br=.05+.2*bt; bu=(smoothstep(.045,.0,abs(bd-br))+.35*smoothstep(br,br*.3,bd)*(1.-bt))*(1.-bt*bt); }
   float rim=pool*(1.-smoothstep(.86,.95,m.b+(nz-.5)*.22)), dp=smoothstep(.84,1.,m.b); vec3 l=mix(pA,pB,smoothstep(.3,.72,f1)*(.85-.35*dp)); l+=(pR*.8+pB*.4)*(fo*.35+bu*.6)+pR*rim*.55; a=mix(a,l,pool); na=mix(na,vec3(.5+(w1-.5)*.4,.5+(f1-.5)*.4,0.),pool); em=pool*(.1+.2*rim+.16*fo+.25*bu)*pE; }
