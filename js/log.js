@@ -1,7 +1,11 @@
 // The change log. Newest version first: [title, date, [[heading, [lines]]]]
 import { ADVENTURE } from './data.js';
-export const VER = 'Beta 2.30';
+export const VER = 'Beta 2.31';
 export const LOG = [
+  ['Beta 2.31', 'January 2027', [
+    ['New look for the Boilerheart', ['The Runaway Train is now a train from hell: a horned skull with fire in its mouth, bones, chains and burning chimneys.', 'The giant pan of Hell\u2019s Kitchen has a devil face burning in it.', 'Their size, moves and damage are the same.']],
+    ['Smaller game', ['Old pictures that were never shown are gone. The download is 6.7 MB smaller.']],
+  ]],
   ['Beta 2.30', 'January 2027', [
     ['New look for Delirium', ['Eradium trees have screaming faces, and real emeralds break out of the Mythic stones.', 'The Divine gold is now bars and coins, with an angel mask, a cup or a skull.', 'The town crystal is held by claws and chains on an altar.', 'New crystals, ribs with a heart inside, demon hands and eyes. You see them in Dreams too.', 'Everything stands in the same place and gives the same loot.']],
   ]],
