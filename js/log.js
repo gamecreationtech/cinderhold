@@ -1,7 +1,10 @@
 // The change log. Newest version first: [title, date, [[heading, [lines]]]]
 import { ADVENTURE } from './data.js';
-export const VER = 'Beta 2.32';
+export const VER = 'Beta 2.33';
 export const LOG = [
+  ['Beta 2.33', 'January 2027', [
+    ['Townspeople', ['The Mercenary Captain, the Smith, the Trader and the Healer show their face when you talk to them, and they have something to say.', 'Fixed: the text of the Healer was squeezed into a narrow column when you had no spare items.']],
+  ]],
   ['Beta 2.32', 'January 2027', [
     ['Bellringer: 2 new spells', ['He now has 8 spells. Choose 4 of them for your buttons in the Skills window.', 'Bell Rope (level 11): you swing on a rope to where you aim, kick every monster on the way and mark it. Nothing can hit you while you swing.', 'Bell Drop (level 14): a giant bell falls where you aim and stuns monsters. It traps one marked monster inside, and hurts it again when it lifts.', 'Each one has 3 paths and 9 upgrades.']],
   ]],
