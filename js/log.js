@@ -1,7 +1,10 @@
 // The change log. Newest version first: [title, date, [[heading, [lines]]]]
 import { ADVENTURE } from './data.js';
-export const VER = 'Beta 2.25';
+export const VER = 'Beta 2.26';
 export const LOG = [
+  ['Beta 2.26', 'January 2027', [
+    ['New look for the wasteland', ['Everything outside the town now looks like the City of Ash. Everything stands in the same place as before.', 'The train is torn open and stuck in the ash. The walls are real broken houses, and the chimneys and tanks are falling apart.', 'Burnt trees with embers, a big horned skeleton, and ash on the ground.', 'The acid pools move like real liquid, with bubbles.', 'Iron is bright orange, so you can tell it apart from stone.']],
+  ]],
   ['Beta 2.25', 'January 2027', [
     ['The City of Ash', ['The town is now a dead city. Burnt houses and a wall of junk stand around it, and a dead giant sits in the middle.', 'There is only one way out: the gate with the bell. The other three gates are closed.', 'Every empty building spot is a ruin. Build there and the ruin is repaired.', 'Your buildings and the people are in the same places as before. The buildings do the same as before.', 'The town has the same new look in Delirium.']],
   ]],
