@@ -1,7 +1,11 @@
 // The change log. Newest version first: [title, date, [[heading, [lines]]]]
 import { ADVENTURE } from './data.js';
-export const VER = 'Beta 2.28';
+export const VER = 'Beta 2.29';
 export const LOG = [
+  ['Beta 2.29', 'January 2027', [
+    ['Boilerheart: 3 new spells', ['He now has 8 spells. Choose 4 of them for your buttons in the Skills window.', 'Lava Belch (level 11): you burp a puddle of lava. Monsters in it burn and walk half as fast. More Heat makes it bigger.', 'Steam Geyser (level 12): hot steam shoots out under the 6 closest monsters, throws them in the air and stuns them.', 'Hot Potato (level 14): a glowing coal jumps from monster to monster, gets hotter with each jump and explodes at the end.', 'Each one has 3 paths and 9 upgrades.']],
+    ['Chimney is gone', ['You get back every spell point you put in it. If it was on one of your buttons, Lava Belch takes its place.', 'Iron Lungs now makes Lava Belch bigger and longer.', 'Toxic Waste Barrel now turns Lava Belch into the toxic swamp.']],
+  ]],
   ['Beta 2.28', 'January 2027', [
     ['New ground', ['The street is made of real cut stones. Some are cracked, sunk or gone.', 'Big burnt stone slabs, rusty plates with holes and patches, and dirt with ash, stones and bits of brick.', 'Ash collects between the stones, and the street ends stone by stone.']],
   ]],
