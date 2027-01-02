@@ -93,7 +93,7 @@ export const SPT = {
   vent: ['fire'], schain: ['fire', { 0: 'phys', 1: 'phys' }], swallow: ['fire', { 2: 'phys' }], chimney: [null, { 1: 'shad' }], forge: ['fire', { 2: null }], melt: ['fire'],
   shackle: ['light', { 2: 'cold' }], toll: ['light', { 0: 'shad', 1: 'cold' }], hour: [null, { 0: 'light', 2: 'light' }], hush: [null], rewind: ['light', { 1: 'cold' }], slowd: [null],
   legs: ['phys'], kickb: ['phys', { 2: 'fire' }], ptrail: ['fire'], skysh: ['phys', { 0: 'fire' }], lastb: [null, { 0: 'fire' }],
-  wthrow: ['phys'], wake: ['phys'], fluid: ['phys'], parts: ['phys'], aboard: ['phys'], // Big Tom does the damage of the fluid that is in him, see tomTy in game.js
+  wthrow: ['phys'], wake: ['phys'], fluid: ['phys'], parts: ['phys'], aboard: ['phys'], magnet: ['phys'], swap: ['phys'], roller: ['phys'], umbr: ['phys'], // Big Tom does the damage of the fluid that is in him, see tomTy in game.js
   whisp: ['shad'], boo: ['shad'], paper: ['shad'], panic: ['shad'], sheep: ['shad'], wface: ['shad'], dream: ['shad'], room: ['shad'], realme: ['shad'], nboo: ['shad'], nbad: ['shad'], nstay: [null],
   stingr: ['phys'], swarm: ['pois'], wshell: [null, { 0: 'pois', 1: 'pois' }], hnest: ['pois'], hqueen: ['pois'],
   thrust: ['phys'], snuff: [null, { 2: 'shad' }], wick: ['shad'], flashp: [null, { 2: 'shad' }], blkout: [null, { 0: 'shad', 1: 'fire' }],
@@ -181,8 +181,12 @@ export const LPOW = { fist: 'Thrusts stun for 1 second.', axe: 'Each thrust thro
 export const LAFF = { regen: '+{}% oil duration' };
 // ---- Scrapfather. Big Tom fights for him: one machine with three fluids and three weapons. ----
 Object.assign(SKILLS, {
-  wthrow: ['Wrench Throw', 'Throw your wrench. Big Tom attacks the monster it hits.', 1, 2], wake: ['Wake Up', 'Wakes Big Tom. He fights for you until he breaks. If he is awake, this spell is Jump Up: he jumps where you aim and slams the ground.', 5, 2], fluid: ['Switch Fluid', 'Big Tom changes his fluid: empty, Cold, then Poison. The new one sprays out all around him. Empty, he does Physical damage, 20% more of it.', 5, 2], parts: ['Spare Parts', 'Big Tom changes his weapon: the hammer stuns, the bardiche cuts everyone in front, the cannon shoots. His next hit does double damage.', 5, 2], aboard: ['All Aboard', 'Climb inside Big Tom and drive him. You are the summon now: everything that helps summons helps you. You cannot die inside. Press it again to climb out.', 5, 2] });
-export const SSPELLS = [['wake', 'KeyQ', 'Q'], ['fluid', 'KeyR', 'R'], ['parts', 'KeyF', 'F'], ['aboard', 'KeyV', 'V']];
+  wthrow: ['Wrench Throw', 'Throw your wrench. Big Tom attacks the monster it hits.', 1, 2], wake: ['Wake Up', 'Wakes Big Tom. He fights for you until he breaks. If he is awake, this spell is Jump Up: he jumps where you aim and slams the ground.', 5, 2], fluid: ['Switch Fluid', 'Big Tom changes his fluid: empty, Cold, then Poison. The new one sprays out all around him. Empty, he does Physical damage, 20% more of it.', 5, 2], parts: ['Spare Parts', 'Big Tom changes his weapon: the hammer stuns, the bardiche cuts everyone in front, the cannon shoots. His next hit does double damage.', 5, 2], aboard: ['All Aboard', 'Climb inside Big Tom and drive him. You are the summon now: everything that helps summons helps you. You cannot die inside. Press it again to climb out.', 5, 2],
+  magnet: ['Magnet', 'Big Tom raises a giant magnet and pulls every monster to him. Then he slams the ground. Bosses are not pulled, but they take the hit.', 5, 2],
+  swap: ['Swap', 'You and Big Tom trade places. Hot steam bursts at both spots, and nothing can hurt you for half a second. With Twin Toms, you trade with the one you aim at.', 5, 2],
+  roller: ['Steam Roller', 'Big Tom becomes an iron ball and rolls where you aim, over everything. He takes half the damage while he rolls. You still walk, throw and cast.', 5, 2],
+  umbr: ['Umbrella', 'Big Tom stands over you with a giant iron umbrella. Bullets fly back at the monster that shot them, and every other attack hurts you 70% less.', 5, 2] });
+export const SSPELLS = [['wake', 'KeyQ', 'Q'], ['fluid', 'KeyR', 'R'], ['parts', 'KeyF', 'F'], ['magnet', 'KeyH', 'H'], ['swap', 'KeyC', 'C'], ['roller', 'KeyX', 'X'], ['umbr', 'KeyG', 'G'], ['aboard', 'KeyV', 'V']];
 export const SPOW = { cog: '+20% damage while you are inside Big Tom.', valve: 'Kills repair 3% of Big Tom\u2019s life.', goggles: 'Critical hits of your basic attack cut all cooldowns by 0.3 seconds.' };
 export const SAFF = { regen: '+{}% life for Big Tom' };
 // ---- Hivekeeper. His body is a hive: the wasps come by themselves, fight for him, and some spells use them up. ----
@@ -531,6 +535,22 @@ export const PATHS = {
     ['Full Steam', n => `You run ${20 + 4 * pn(n)}% faster inside, and every monster you run into takes ${dm(80 + 20 * pn(n), 'sum')} and flies away.`],
     ['Eject', n => `At the end you fly out and Big Tom explodes for ${dm(600 + 120 * pn(n), 'sum')}. Then he is rebuilt at once, with full life.`],
     ['Overtime', n => `Each kill adds ${P1(.5 + .1 * pn(n))}s, up to 15s more.`]],
+  magnet: [
+    ['Junkyard', n => `The scrap sticks to Big Tom for 8s. For each monster he pulls he does ${P1(4 + .4 * pn(n))}% more damage and takes 3% less, up to 10 times. A boss counts as 5.`],
+    ['Flip the Poles', n => `After the slam he throws them all away. Monsters that crash into each other take ${dm(150 + 30 * pn(n), 'sum')}.`],
+    ['Heavy Field', n => `The magnet stays on for 5s. Monsters close to it are slower and take ${20 + 2 * pn(n)}% more damage from everything.`]],
+  swap: [
+    ['Two Doors', n => `For 4s you can use it again and swap back, for free.${pn(n) ? ` The second swap does ${10 * pn(n)}% more damage.` : ''}`],
+    ['Hot Exchange', n => `Both spots burn for 4s. The fire does ${dm(80 + 16 * pn(n), 'sum:fire/s')}.`],
+    ['Scarecrow', n => `You leave a copy of yourself made of scrap. Monsters attack it for 3s, then it explodes for ${dm(250 + 50 * pn(n), 'sum')}.`]],
+  roller: [
+    ['Snowball', n => `He gets ${P1(5 + .5 * pn(n))}% bigger and stronger with every monster he hits, up to 10 times.`],
+    ['Pinball', n => `He bounces off walls and off every monster he hits. Each bounce makes his next hit ${100 + 10 * pn(n)}% stronger.`],
+    ['Hot Wheels', n => `He leaves a trail of the fluid that is in him. It stays 3s and does ${dm(40 + 8 * pn(n), 'sum/s')}. Empty, it is hot oil.`]],
+  umbr: [
+    ['Pop Open', n => `It opens with a blast that throws monsters away, and closes with a second one. Each does ${dm(200 + 40 * pn(n), 'sum')}.`],
+    ['Tea Time', n => `Under it, you and Big Tom heal ${P1(4 + .4 * pn(n))}% of your life every second.`],
+    ['Lightning Rod', n => `Every attack it blocks charges it. At the end lightning strikes once, and once more for each charge, up to 8 times. Each does ${dm(150 + 30 * pn(n), 'sum:light')}.`]],
   // ---- Hivekeeper ----
   swarm: [
     ['Poison Cloud', n => `The swarm leaves a poison cloud for 4s. It does ${dm(100 + 20 * pn(n), 'sum/s')}.`],

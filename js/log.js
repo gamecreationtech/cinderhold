@@ -1,7 +1,10 @@
 // The change log. Newest version first: [title, date, [[heading, [lines]]]]
 import { ADVENTURE } from './data.js';
-export const VER = 'Beta 2.26';
+export const VER = 'Beta 2.27';
 export const LOG = [
+  ['Beta 2.27', 'January 2027', [
+    ['Scrapfather: 4 new spells', ['He now has 8 spells. Choose 4 of them for your buttons in the Skills window.', 'Magnet (level 11): Big Tom pulls every monster to him and slams the ground.', 'Swap (level 12): you and Big Tom trade places, and hot steam bursts at both spots.', 'Steam Roller (level 13): Big Tom becomes an iron ball and rolls over everything. On a phone, hold the button and drag to steer him.', 'Umbrella (level 14): Big Tom covers you. Bullets fly back at the monster that shot them, and other attacks hurt you 70% less.', 'Each one has 3 paths and 9 upgrades. If Big Tom is asleep, the spell wakes him first.']],
+  ]],
   ['Beta 2.26', 'January 2027', [
     ['New look for the wasteland', ['Everything outside the town now looks like the City of Ash. Everything stands in the same place as before.', 'The train is torn open and stuck in the ash. The walls are real broken houses, and the chimneys and tanks are falling apart.', 'Burnt trees with embers, a big horned skeleton, and ash on the ground.', 'The acid pools move like real liquid, with bubbles.', 'Iron is bright orange, so you can tell it apart from stone.']],
   ]],

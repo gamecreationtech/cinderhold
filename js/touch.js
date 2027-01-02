@@ -11,7 +11,7 @@ export const phone = matchMedia('(hover:none) and (pointer:coarse)').matches;
 function set(v) { if (!!I.touch === v) return; I.touch = v; document.body.classList.toggle('touch', v); if (!v) { reset(); I.aim = I.show = null; } changed(); }
 // a move on the screen as a direction on the ground
 const ground = (dx, dy) => { const w = G.toWorld(dx, dy), l = hyp(w.x, w.y) || 1; return { x: w.x / l, y: w.y / l }; };
-function reset() { stick = null; I.sm = false; for (const c in held) if (held[c].hold) K[held[c].code] = false; held = {}; I.l = I.r = false; K.KeyE = false; I.show = null; for (const b of btns) b.el.classList.remove('dn'); draw(); }
+function reset() { stick = null; I.sm = false; for (const c in held) if (held[c].hold) K[held[c].code] = false; held = {}; I.l = I.r = false; I.rol = 0; K.KeyE = false; I.show = null; for (const b of btns) b.el.classList.remove('dn'); draw(); }
 function draw() { const s = $('stk'); s.classList.toggle('on', !!stick); s.style.left = stick ? stick.x0 + 'px' : ''; s.style.top = stick ? stick.y0 + 'px' : ''; s.firstChild.style.transform = stick ? `translate(${stick.kx}px,${stick.ky}px)` : ''; }
 function moveStick(e) { let dx = e.clientX - stick.x0, dy = e.clientY - stick.y0; const l = hyp(dx, dy), R = 46; if (l > R * 1.7) { const q = (l - R * 1.7) / l; stick.x0 += dx * q; stick.y0 += dy * q; dx = e.clientX - stick.x0; dy = e.clientY - stick.y0; } const m = hyp(dx, dy), c = Math.min(1, R / (m || 1)); stick.kx = dx * c; stick.ky = dy * c; I.sm = m > 9; if (I.sm) { dir = ground(dx, dy); const a = Math.atan2(dir.y, dir.x) + Math.PI / 4; I.sx = Math.cos(a); I.sy = Math.sin(a); } draw(); }
 
@@ -31,7 +31,7 @@ export function update() {
   if (!I.touch) return; const P = M.P, open = UI.isOpen(); if (open || P.dead) { if (stick || I.l || I.r || Object.keys(held).length) reset(); I.aim = at(dir, 5); return; }
   const a = held.LMB, r = held.RMB, h = a || r; I.l = !!a; I.r = !!r; I.show = null; I.aim = at(dir, 5);
   if (h) { if (h.drag) I.aim = at(ground(h.dx, h.dy), 7); else { const n = nearest(FAR.has(M.S.cls) ? 8.5 : M.noGun() && !M.isJ() ? 6 : 12), q = node(M.isJ() ? 5 : 2.4), t = q && !(n && n.d < 4.5) ? q : n; if (t) { I.aim = { x: t.e.x, y: t.e.y }; if (t === q && a && !M.noGun()) { I.l = false; I.r = true; } } } }
-  for (const c in held) { const s = held[c]; if (c === 'LMB' || c === 'RMB') continue; if (s.hold) I.aim = spellAim(s); else if (s.drag) I.show = dragAim(s, 9); }
+  for (const c in held) { const s = held[c]; if (c === 'LMB' || c === 'RMB') continue; if (s.rol) { I.rol = s.drag ? 1 : 0; if (s.drag) I.aim = dragAim(s, 9); } else if (s.hold) I.aim = spellAim(s); else if (s.drag) I.show = dragAim(s, 9); }
 }
 function cast(h) { const P = M.P, t = spellAim(h); I.aim = t; I.wx = t.x; I.wy = t.y; P.face = Math.atan2(t.y - P.y, t.x - P.x); use(h.code); }
 
@@ -43,9 +43,9 @@ export function sync() {
   for (const b of btns) { const s = L[b.i]; if (!s) continue; const t = `scaleY(${Math.min(1, s.cd)})`; if (b.t !== t) { b.t = t; b.el.querySelector('em').style.transform = t; } if (b.x !== s.text) { b.x = s.text; b.el.lastChild.textContent = s.text; } const o = s.off && s.off !== 2; if (b.o !== o) { b.o = o; b.el.classList.toggle('off', !!o); } }
 }
 function bind(b) {
-  const id = b.s.key, code = 'Key' + id; b.el.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; e.preventDefault(); try { b.el.setPointerCapture(e.pointerId); } catch (_) { } if (b.s.off === 2) { UI.tapTip('s', b.i, b.el); return; } if (UI.isOpen()) return; b.el.classList.add('dn'); const h = held[id] = { p: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, dy: 0, drag: false, code, k: b.s.k, hold: M.holds(b.s.k) }; if (h.hold) K[code] = true; });
+  const id = b.s.key, code = 'Key' + id; b.el.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; e.preventDefault(); try { b.el.setPointerCapture(e.pointerId); } catch (_) { } if (b.s.off === 2) { UI.tapTip('s', b.i, b.el); return; } if (UI.isOpen()) return; b.el.classList.add('dn'); const h = held[id] = { p: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, dy: 0, drag: false, code, k: b.s.k, hold: M.holds(b.s.k) }; if (h.hold) K[code] = true; if (h.k === 'roller') { h.rol = 1; cast(h); } });
   b.el.addEventListener('pointermove', e => { const h = held[id]; if (!h || h.p !== e.pointerId) return; h.dx = e.clientX - h.x; h.dy = e.clientY - h.y; if (hyp(h.dx, h.dy) > 18) h.drag = true; });
-  const up = ok => e => { const h = held[id]; if (!h || h.p !== e.pointerId) return; b.el.classList.remove('dn'); delete held[id]; if (h.hold) K[code] = false; else if (ok && id !== 'LMB' && id !== 'RMB') cast(h); };
+  const up = ok => e => { const h = held[id]; if (!h || h.p !== e.pointerId) return; b.el.classList.remove('dn'); delete held[id]; if (h.hold) K[code] = false; else if (h.rol) I.rol = 0; else if (ok && id !== 'LMB' && id !== 'RMB') cast(h); };
   b.el.addEventListener('pointerup', up(true)); b.el.addEventListener('pointercancel', up(false));
 }
 export function init(o) {
