@@ -91,7 +91,7 @@ export const TYW = { test: { phys: 1, fire: 1, light: 1 }, boiler: { fire: 6, ph
 // the type of every spell; the second part is for a path that changes it (null: no damage, no type)
 export const SPT = {
   vent: ['fire'], schain: ['fire', { 0: 'phys', 1: 'phys' }], swallow: ['fire', { 2: 'phys' }], belch: ['fire'], geyser: ['fire'], potato: ['fire'], forge: ['fire', { 2: null }], melt: ['fire'],
-  shackle: ['light', { 2: 'cold' }], toll: ['light', { 0: 'shad', 1: 'cold' }], hour: [null, { 0: 'light', 2: 'light' }], hush: [null], rewind: ['light', { 1: 'cold' }], slowd: [null],
+  shackle: ['light', { 2: 'cold' }], toll: ['light', { 0: 'shad', 1: 'cold' }], hour: [null, { 0: 'light', 2: 'light' }], hush: [null], rewind: ['light', { 1: 'cold' }], slowd: [null], brope: ['phys'], bdrop: ['phys'],
   legs: ['phys'], kickb: ['phys', { 2: 'fire' }], ptrail: ['fire'], skysh: ['phys', { 0: 'fire' }], lastb: [null, { 0: 'fire' }],
   wthrow: ['phys'], wake: ['phys'], fluid: ['phys'], parts: ['phys'], aboard: ['phys'], magnet: ['phys'], swap: ['phys'], roller: ['phys'], umbr: ['phys'], // Big Tom does the damage of the fluid that is in him, see tomTy in game.js
   whisp: ['shad'], boo: ['shad'], paper: ['shad'], panic: ['shad'], sheep: ['shad'], wface: ['shad'], dream: ['shad'], room: ['shad'], realme: ['shad'], nboo: ['shad'], nbad: ['shad'], nstay: [null],
@@ -162,6 +162,7 @@ Object.assign(SKILLS, {
 });
 // ---- Bellringer. No resource, only cooldowns. Bell marks go on with the bell and spells spend them (Shackle keeps them). ----
 Object.assign(SKILLS, {
+  brope: ['Bell Rope', 'You swing on a rope to where you aim, up to 8m. You kick every monster on the way and mark it. Nothing can hit you while you swing. Gives you a shield.', 5, 2], bdrop: ['Bell Drop', 'A giant bell falls where you aim and stuns everyone it hits for 1s. It uses up the mark of one monster and traps it inside. That monster takes the damage again when the bell lifts. Bosses cannot be trapped, but take 50% more damage if they are marked. Gives you a shield.', 5, 2],
   shackle: ['Shackle', 'Links and stuns marked monsters. For 5s they share 30% of the damage they take. Keeps the marks. Gives you a shield.', 5, 2], toll: ['Toll', 'Shockwave around you. Triple damage to marked monsters. Uses up the marks. Gives you a shield.', 5, 2], hour: ['Wrong Hour', 'Huge clock where you aim: 80% slower movement, 50% slower attacks. Uses up marks to freeze for 1s. Gives you a shield.', 5, 2], hush: ['Hush', 'Uses up every mark. Those monsters cannot attack or cast. Gives you a shield.', 5, 2], rewind: ['Rewind', 'The monster you aim at fights for you, then dies. Uses up its mark to hit 50% harder. Not on bosses. Gives you a shield.', 5, 2], slowd: ['Slowdown', 'Marks every monster on the map and slows them 50%. You, your mercenaries and your summons move 50% faster, and you get +100% Damage to summons. Gives you a big shield.', 5, 2],
   rspell: ['Resonance', '+12% spell damage', 10], rmark: ['Long Echo', '+0.6s bell mark duration', 5], rslow: ['Heavy Bell', 'Marks slow 5% more', 4], rcd: ['Clockwork Mind', '-5% cooldowns', 4],
 });
@@ -208,7 +209,7 @@ export const ISPELLS = [['boo', 'KeyQ', 'Q'], ['paper', 'KeyR', 'R'], ['panic', 
 export const IPOW = { cog: '+20% damage to scared monsters.', valve: 'Kills have a 25% chance to scare the closest monster.', goggles: 'Critical hits of your basic attack cut all cooldowns by 0.3 seconds.' };
 export const IAFF = { regen: '+{}% Fear time' };
 export const CLASSES = { test: { n: 'TestClass', d: 'The original hero. His Core is his gun. Runs on steam.' }, boiler: { n: 'Boilerheart', d: 'Close-range fire mage and tank. Getting hit fills him with Heat. Heat protects him and fuels his spells. Each kill heals him.' }, bell: { n: 'Bellringer', d: 'Melee controller. Every hit leaves a bell mark that slows. Spend the marks on his spells. Marked monsters that die cut a cooldown.' }, jack: { n: 'Powderjack', d: 'Long-range gunner with shotguns for legs. High damage, low life. Flying makes his next shot stronger. Double damage to a lone target.' }, lamp: { n: 'Lamplighter', d: 'Assassin with a lantern for a head. Hides in the dark, then kills with one huge hit. Oil gives critical chance and Shadow damage.' }, scrap: { n: 'Scrapfather', d: 'A small old man with one giant machine. Big Tom changes his weapon and his fluid, and you can climb inside him. Element effects happen three times as often.' }, hive: { n: 'Hivekeeper', d: 'His body is a beehive. A swarm of poison wasps fights for him, and every poisoned monster that dies gives him one more.' }, illus: { n: 'Illusionist', d: 'A weak old beggar from another world. His Shadow spells scare monsters until they no longer see him. Then he shows them his real face.' } };
-export const RSPELLS = [['shackle', 'KeyQ', 'Q'], ['toll', 'KeyR', 'R'], ['hour', 'KeyF', 'F'], ['hush', 'KeyC', 'C'], ['rewind', 'KeyX', 'X'], ['slowd', 'KeyV', 'V']];
+export const RSPELLS = [['shackle', 'KeyQ', 'Q'], ['toll', 'KeyR', 'R'], ['hour', 'KeyF', 'F'], ['brope', 'KeyH', 'H'], ['hush', 'KeyC', 'C'], ['rewind', 'KeyX', 'X'], ['bdrop', 'KeyG', 'G'], ['slowd', 'KeyV', 'V']];
 export const RPOW = { cog: '+20% damage to marked monsters.', valve: 'Kills cut all cooldowns by 1 second.', goggles: 'Critical hits of your basic attack cut all cooldowns by 0.3 seconds.' };
 export const RAFF = { regen: '+{}% bell mark duration' };
 export const BSPELLS = [['vent', 'KeyQ', 'Q'], ['schain', 'KeyR', 'R'], ['swallow', 'KeyF', 'F'], ['belch', 'KeyH', 'H'], ['geyser', 'KeyC', 'C'], ['forge', 'KeyX', 'X'], ['potato', 'KeyG', 'G'], ['melt', 'KeyV', 'V']];
@@ -474,6 +475,14 @@ export const PATHS = {
     ['Borrowed Army', n => `Takes 3 monsters at once. Each one does ${25 - 5 * pn(n) ? `${25 - 5 * pn(n)}% less damage` : 'full damage'}.`],
     ['Bodyguard', n => `The monster stays next to you and the others attack it first. It has ${3 + pn(n)} times its life.`],
     ['Bell Bearer', n => `Its hits put bell marks on monsters.${pn(n) ? ` It does ${15 * pn(n)}% more damage.` : ''}`]],
+  brope: [
+    ['Back and Forth', n => `For 3s after you land you can use it again to swing back to where you started, without a cooldown.${pn(n) ? ` The extra swings do ${10 * pn(n)}% more damage.` : ''}`],
+    ['Come Along', n => `You catch the first 3 monsters you kick and drop them in one pile where you land. Not bosses.${pn(n) ? ` The kicks do ${8 * pn(n)}% more damage.` : ''}`],
+    ['Ring Ring', n => `The rope hangs on a bell. It rings when you start and when you land. Each ring does ${dm(80 + 15 * pn(n), 'sp:light')} to everyone around you.`]],
+  bdrop: [
+    ['Hit It', n => `Hit the bell with your hammer. Each hit makes it ring for ${dm(60 + 10 * pn(n), 'sp:light')} to everyone around it.`],
+    ['Full House', n => `Up to 4 marked monsters fit inside.${pn(n) ? ` They take ${10 * pn(n)}% more damage when the bell lifts.` : ''}`],
+    ['Church Tower', n => `3 smaller bells fall on other marked monsters and use up their marks. Each does ${50 + 5 * pn(n)}% of the damage and stuns for 0.5s.`]],
   slowd: [
     ['Full Stop', n => `Every monster on the map is completely frozen for ${P1(5 + .5 * pn(n))}s, instead of slowed. Bosses for half of that.`],
     ['Funeral March', n => `Each kill makes it last ${P1(.5 + .1 * pn(n))}s longer, up to 10s more.`],
